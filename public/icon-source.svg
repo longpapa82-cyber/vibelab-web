@@ -1,0 +1,90 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 배경: 단일 방사형 (안정적) -->
+    <radialGradient id="bg" cx="0.3" cy="0.2" r="1.15">
+      <stop offset="0" stop-color="#9BA2FB"/>
+      <stop offset="0.45" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </radialGradient>
+    <radialGradient id="ripple" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.74" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="0.87" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 리본 윗면: 흰 → 민트 에너지 흐름 -->
+    <linearGradient id="faceTop" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#EAF6FF"/>
+      <stop offset="0.78" stop-color="#A7F3D0"/>
+      <stop offset="1" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <!-- 꼬임 뒷면: 어두운 라벤더 -->
+    <linearGradient id="faceUnder" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#A5B4FC"/>
+      <stop offset="1" stop-color="#8188E6"/>
+    </linearGradient>
+    <linearGradient id="subRibbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#A7F3D0"/>
+    </linearGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="dropS" x="-40%" y="-40%" width="180%" height="220%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#2A2673" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#ripple)"/>
+
+  <g transform="translate(0 18)">
+    <!-- 뒤 민트 서브 리본 (글로우) -->
+    <g filter="url(#glow)">
+      <path d="M 170 586
+               C 360 486, 450 646, 612 524
+               C 752 422, 828 484, 912 372
+               C 828 504, 706 528, 582 614
+               C 436 712, 346 564, 200 638 Z"
+            fill="url(#subRibbon)" opacity="0.82"/>
+    </g>
+
+    <!-- 메인 리본 (윗면, 흰→민트) + 그림자 -->
+    <g filter="url(#dropS)">
+      <path d="M 150 470
+               C 355 350, 450 545, 620 410
+               C 765 295, 845 360, 935 250
+               C 845 395, 715 420, 585 515
+               C 420 630, 330 455, 185 540 Z"
+            fill="url(#faceTop)"/>
+    </g>
+
+    <!-- 꼬임 접힘 (가운데 뒤로 넘어가는 어두운 면) -->
+    <path d="M 468 466
+             C 540 428, 592 450, 622 408
+             C 602 454, 560 492, 498 514
+             C 486 500, 475 483, 468 466 Z"
+          fill="url(#faceUnder)" opacity="0.5"/>
+
+    <!-- 리본 하단 엣지(두께) -->
+    <path d="M 185 540 C 330 455, 420 630, 585 515 L 585 528 C 420 643, 330 468, 188 553 Z"
+          fill="url(#faceUnder)" opacity="0.65"/>
+
+    <!-- 광택 스트릭 -->
+    <path d="M 205 452 C 380 345, 465 535, 625 405"
+          stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 250 480 C 400 395, 470 545, 600 445"
+          stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.38"/>
+  </g>
+
+  <!-- 끝점 에너지 코어 + 십자 스파클 -->
+  <circle cx="935" cy="268" r="40" fill="#FFFFFF" filter="url(#glow)" opacity="0.92"/>
+  <circle cx="935" cy="268" r="21" fill="#FFFFFF"/>
+  <path d="M 935 234 L 940 263 L 969 268 L 940 273 L 935 302 L 930 273 L 901 268 L 930 263 Z" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="876" cy="234" r="9" fill="#A7F3D0" opacity="0.9"/>
+  <circle cx="812" cy="266" r="6" fill="#FFFFFF" opacity="0.55"/>
+</svg>

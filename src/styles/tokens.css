@@ -1,0 +1,77 @@
+/**
+ * 디자인 토큰 — 바이브랩 앱 theme.tsx 에서 이식(앱-웹 시각 일관성).
+ * 아트 디렉션: 에디토리얼 × 글래스모피즘 (화이트 베이스 라이트 우선, 다크 지원).
+ * 극단적 스케일 대비(거대 헤드라인 vs 모노 키커) + 글래스 레이어 + 그레인 + 시그니처 메시.
+ * ⚠️ "목업 같다" 금지 — 균일 카드·회색온화이트·평면 금지. 고급스러움 필수.
+ */
+:root {
+  color-scheme: light;
+
+  /* 색상 — 앱 theme.tsx(light) 그대로 */
+  --color-background: #F6F7FB;   /* 앱 bg */
+  --color-surface: #FFFFFF;      /* 앱 surface */
+  --color-sunk: #EFF1F6;         /* 앱 sunk(살짝 들어간 면) */
+  --color-ink: #121419;          /* 앱 ink */
+  --color-ink-soft: #4F5765;     /* 앱 dim */
+  --color-ink-faint: #8A91A0;    /* 앱 faint */
+  --color-border: #E8EAEF;       /* 앱 border */
+  --color-border-hi: #D5D9E2;    /* 앱 borderHi */
+
+  /* 시그니처 — 앱 theme.tsx(light) 미러 */
+  --color-indigo: #6366F1;       /* accent */
+  --color-violet: #8B5CF6;       /* accent2 */
+  --color-mint: #34D399;         /* 포인트(spark·하이라이트) */
+  --color-indigo-tint: #EEF0FE;  /* accentWash (칩/뱃지) */
+  --color-like: #F43F6B;         /* 좋아요/트렌딩 (앱 like) */
+  /* 랭킹 위계 — 앱 C.rank (gold/silver/bronze, light) */
+  --color-rank-1: #C8921C;
+  --color-rank-2: #8A93A3;
+  --color-rank-3: #A66A3A;
+
+  /* 글래스 레이어 */
+  --glass-tint: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.70);
+  --glass-blur: 18px;
+  --grain-opacity: 0.035;
+
+  /* 타이포 — 앱 theme.tsx와 동일 폰트 패밀리 */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* 반응형 크기 — 에디토리얼 드라마(극단 스케일 대비). 앱 display의 웹 확장. */
+  --text-hero: clamp(2.8rem, 1.3rem + 4.2vw, 4.5rem);
+  --text-headline: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+  --text-body: 1.0625rem;                              /* 앱 body(15px)의 웹 버전 */
+  --text-eyebrow: 0.6875rem;                           /* 앱 meta(11px) — JetBrains Mono */
+
+  /* 간격 — 앱처럼 조밀하게(과한 여백 = 부실해 보임) */
+  --space-section: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+  --space-gutter: clamp(1.25rem, 1rem + 2vw, 2rem);
+
+  /* 반경 — 앱 R 토큰(sm:10 md:14 lg:18 pill) 그대로. 과한 둥글기 금지. */
+  --radius-sm: 10px;
+  --radius: 14px;      /* 앱 md */
+  --radius-lg: 18px;   /* 앱 lg */
+  --radius-full: 9999px;
+  /* 그림자 — 앱 elevation e1/e2(은은). 과장 그림자·광원 금지. */
+  --shadow-soft: 0 3px 10px rgba(26, 29, 38, 0.06);   /* 앱 e1 */
+  --shadow-e2: 0 8px 20px rgba(26, 29, 38, 0.10);     /* 앱 e2 */
+  --shadow-glow: 0 10px 24px rgba(99, 102, 241, 0.20); /* CTA·디바이스 한정 */
+
+  /* 모션 */
+  --duration: 500ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 다크 — 화이트 베이스의 반전. 글래스·그레인 강도 소폭 상향. */
+/* ⚠️ 밝은 컨셉 확정 — 사용자 요청으로 라이트 테마 고정(OS 다크여도 화이트 베이스 유지).
+   다크 토큰은 앱 theme.tsx(dark)에 보존되어 있으며, 필요 시 여기에 복원 가능. */
+
+/* 모바일: 섹션 상하 여백 축소 — 세로 스크롤에서 7vw 성분이 과도. */
+@media (max-width: 640px) {
+  :root {
+    --space-section: clamp(3rem, 2.2rem + 4vw, 4.5rem);
+  }
+}

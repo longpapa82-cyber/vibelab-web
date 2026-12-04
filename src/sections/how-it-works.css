@@ -1,0 +1,116 @@
+.how-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem);
+}
+.how-step {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 250ms var(--ease-out-expo), box-shadow 250ms var(--ease-out-expo);
+}
+.how-step:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-indigo);
+  box-shadow: var(--shadow-e2);
+}
+/* 거대 고스트 넘버 — 앱 "매거진 목차식 거대 랭크 넘버" 에디토리얼 문법 */
+.how-step::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -1.4rem;
+  right: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 6.5rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: var(--color-indigo);
+  opacity: 0.07;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-out-expo);
+}
+.how-step:hover::before { opacity: 0.14; }
+
+/* 아이콘 타일 + 번호 — 콤팩트하게(빈 4:3 박스 제거). 아이콘칩과 번호를 한 줄에. */
+.how-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.how-media-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 20px;
+  color: var(--color-indigo);
+  background:
+    radial-gradient(80% 70% at 70% 15%, color-mix(in oklab, var(--color-violet) 28%, transparent), transparent 72%),
+    var(--color-indigo-tint);
+  box-shadow: inset 0 1px 0 var(--glass-border);
+}
+.how-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-full);
+  background: var(--color-indigo);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-glow);
+}
+
+.how-step-title { font-size: 1.4rem; margin: 0.4rem 0 0; letter-spacing: -0.01em; }
+.how-step-desc { color: var(--color-ink-soft); margin: 0; line-height: 1.65; }
+
+/* 단계 사이 연결 화살표(데스크톱: 카드 오른쪽 중앙) */
+.how-arrow {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem) / 2);
+  transform: translate(50%, -50%);
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-indigo);
+  background: var(--color-background);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-soft);
+  z-index: 2;
+}
+.how-arrow svg { width: 1.2rem; height: 1.2rem; }
+
+@media (max-width: 760px) {
+  .how-grid { grid-template-columns: 1fr; }
+  /* 세로 스택: 화살표를 카드 아래 중앙, 아래 방향으로 */
+  .how-arrow {
+    top: auto;
+    right: 50%;
+    bottom: calc(-1 * clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem) / 2);
+    transform: translate(50%, 50%) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-step { transition: box-shadow 250ms; }
+}

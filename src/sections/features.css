@@ -1,0 +1,190 @@
+/* bento 그리드: 대표 타일(a) 크게 2×2, 나머지(b·c·d) 작게 */
+.feat-bento {
+  display: grid;
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(150px, auto));
+  grid-template-areas:
+    'a a b'
+    'a a c'
+    'd d d';
+}
+.feat-card--a { grid-area: a; }
+.feat-card--b { grid-area: b; }
+.feat-card--c { grid-area: c; }
+.feat-card--d { grid-area: d; }
+
+/* 앱 GlassCard 미러: 젖빛 유리 — 반투명 틴트 0.55 + blur + 상단 하이라이트 보더(radius 22) */
+.feat-card {
+  position: relative;
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  /* 스태거 리빌 */
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms var(--ease-out-expo), transform 500ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo), border-color 200ms var(--ease-out-expo);
+}
+.feat-bento--in .feat-card { opacity: 1; transform: none; }
+
+/* 호버: 앱 e2 수준의 은은한 떠오름(글로우 없음) + accent 보더 */
+.feat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-indigo);
+  box-shadow: var(--shadow-e2);
+}
+
+/* 아이콘 배지 — 앱 accentWash 사각(radius md) */
+.feat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--color-indigo-tint);
+  color: var(--color-indigo);
+  margin-bottom: 0.85rem;
+}
+.feat-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; margin: 0 0 0.35rem; }
+.feat-desc { color: var(--color-ink-soft); font-size: 0.925rem; line-height: 1.55; margin: 0; max-width: 34ch; }
+
+/* Features 섹션 — 글래스가 비칠 코너 광원(앱 MeshGlow 약화 버전) */
+#features.section {
+  background:
+    linear-gradient(135deg, rgba(129, 140, 248, 0.12), transparent 50%),
+    linear-gradient(315deg, rgba(196, 181, 253, 0.10), transparent 45%);
+}
+/* 대표 타일 — 글래스 위에 인디고 광원 한 점 */
+.feat-card--big {
+  background:
+    linear-gradient(135deg, rgba(129, 140, 248, 0.16), transparent 60%),
+    var(--glass-tint);
+}
+.feat-card--big .feat-icon { width: 54px; height: 54px; }
+.feat-card--big .feat-title { font-size: 1.65rem; }
+.feat-card--big .feat-desc { font-size: 1.02rem; max-width: none; }
+
+/* 대표 타일 내부: 좌 카피 + 우 미리보기 가로 배치(빈 공간 제거) */
+.feat-big-inner {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 42%);
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  align-items: center;
+  height: 100%;
+}
+.feat-big-copy { display: flex; flex-direction: column; }
+.feat-big-points {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.feat-big-points li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+}
+.feat-big-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-indigo-tint)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366F1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19 6.5'/%3E%3C/svg%3E")
+    center / 0.7rem no-repeat;
+}
+
+/* 대표 타일 before/after 크로스페이드 미리보기 */
+/* 랭킹 글래스 카드 스택 — 앱 피드 분위기(목업 금지: 실질 랭크 구성) */
+.feat-preview {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(80% 60% at 85% 10%, color-mix(in oklab, var(--color-indigo) 16%, transparent), transparent 70%),
+    var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.feat-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+.feat-preview-card { transition: transform 600ms var(--ease-out-expo); will-change: transform; }
+.feat-preview-card--1 { transform: translateX(4px); }
+.feat-preview-card--3 { transform: translateX(-4px); opacity: 0.9; }
+/* E8 액티브 타일 — 호버 시 02가 01을 추월(랭킹이 살아있다는 스토리) */
+.feat-card--big:hover .feat-preview-card--1 { transform: translateX(4px) translateY(calc(100% + 0.8rem)); }
+.feat-card--big:hover .feat-preview-card--2 { transform: translateY(calc(-100% - 0.8rem)); }
+@media (prefers-reduced-motion: reduce) {
+  .feat-preview-card { transition: none; }
+  .feat-card--big:hover .feat-preview-card--1,
+  .feat-card--big:hover .feat-preview-card--2 { transform: none; }
+}
+/* 랭크 넘버 — 앱 C.rank 위계(gold/silver/bronze) */
+.feat-preview-rank {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  min-width: 1.6em;
+}
+.feat-preview-card--1 .feat-preview-rank { color: var(--color-rank-1); }
+.feat-preview-card--2 .feat-preview-rank { color: var(--color-rank-2); }
+.feat-preview-card--3 .feat-preview-rank { color: var(--color-rank-3); }
+.feat-preview-bar {
+  flex: 1;
+  height: 0.6rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-indigo), var(--color-violet));
+  opacity: 0.6;
+}
+.feat-preview-card--2 .feat-preview-bar { width: 70%; flex: none; }
+.feat-preview-card--3 .feat-preview-bar { width: 50%; flex: none; background: linear-gradient(90deg, var(--color-violet), var(--color-mint)); }
+
+/* 태블릿: big을 위, 나머지 2열 */
+@media (max-width: 860px) {
+  .feat-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      'a a'
+      'b c'
+      'd d';
+  }
+}
+/* 대표 타일 가로배치는 좁아지면 세로 스택 */
+@media (max-width: 680px) {
+  .feat-big-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .feat-preview { max-width: 320px; }
+}
+/* 모바일: 1열 스택 */
+@media (max-width: 520px) {
+  .feat-bento { grid-template-columns: 1fr; grid-template-areas: 'a' 'b' 'c' 'd'; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feat-card { opacity: 1; transform: none; transition: box-shadow 250ms; }
+}

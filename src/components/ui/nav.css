@@ -1,0 +1,67 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: transparent;
+  transition: background var(--duration) var(--ease-out-expo), box-shadow var(--duration) var(--ease-out-expo);
+}
+/* 스크롤 시 글래스 바 — 앱 GlassBar(블러+틴트+하이라이트 보더) */
+.nav--scrolled {
+  background: var(--glass-tint);
+  backdrop-filter: saturate(160%) blur(var(--glass-blur));
+  -webkit-backdrop-filter: saturate(160%) blur(var(--glass-blur));
+  box-shadow: 0 1px 0 var(--glass-border), 0 8px 24px rgba(26, 29, 38, 0.05);
+}
+
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.9rem var(--space-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+.nav-brand:hover { color: var(--color-ink); }
+.nav-brand:hover .nav-brand-accent { color: var(--color-violet); }
+/* 브랜드 마크 "Lab" — 시그니처 인디고 (legal 사이트와 통일) */
+.nav-brand-accent { color: var(--color-indigo); transition: color 150ms var(--ease-out-expo); }
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+}
+.nav-links a {
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 150ms var(--ease-out-expo);
+}
+.nav-links a:hover { color: var(--color-indigo); }
+
+.nav-cta {
+  background: var(--color-indigo);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-glow);
+  /* FUN-3: 마그네틱(--mx/--my는 useMagnetic이 세팅) */
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 200ms var(--ease-out-expo), box-shadow 150ms var(--ease-out-expo);
+}
+.nav-cta:hover { box-shadow: 0 10px 26px rgba(99, 102, 241, 0.35); }
+
+/* 모바일: 앵커 링크 숨김(브랜드 + CTA만). 스크롤 앵커는 섹션 내부 CTA로 커버. */
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+}

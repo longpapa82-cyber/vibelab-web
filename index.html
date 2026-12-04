@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 파비콘 / 앱 아이콘 (바이브랩 에너지 파동 — 앱 preview/assets/icon.png에서 생성).
+         %BASE_URL%: Vite가 빌드 시 base(서브패스 /vibelab-web/) 주입 →
+         서브패스 배포 시에도 아이콘·manifest가 올바른 경로를 가리킴. -->
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+    <meta name="theme-color" content="#6366F1" />
+
+    <!--
+      CSP — GitHub Pages는 서버 헤더가 없어 meta http-equiv로 적용.
+      애널리틱스(GA/네이버)·Google Fonts를 화이트리스트. W1에서 SRI 대신 약속한 방어책.
+      ⚠️ 커스텀 도메인·실제 애널리틱스 도입 후 origin 재점검 필요.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://wcs.naver.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://wcs.naver.net; base-uri 'self'; object-src 'none'"
+    />
+    <title>바이브랩(VibeLab) — AI로 만든 작품을 공유하는 곳</title>
+    <meta name="description" content="바이브코딩으로 만든 웹·앱을 세상에 보여주세요. 투표와 댓글로 소통하고, 오늘의 랭킹에 도전하세요. AI 시대의 메이커를 위한 쇼케이스 커뮤니티." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://longpapa82-cyber.github.io/vibelab-web/" />
+    <meta name="keywords" content="바이브랩, VibeLab, 바이브코딩, AI 메이커, 앱 공유, 사이드프로젝트, 쇼케이스, 인디해커, 커서, 포트폴리오" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="바이브랩" />
+    <meta property="og:title" content="바이브랩 — AI로 만든 작품을 공유하는 곳" />
+    <meta property="og:description" content="바이브코딩으로 만든 웹·앱을 올리고, 투표·댓글·랭킹으로 소통하는 메이커 쇼케이스 커뮤니티." />
+    <!-- og:url·og:image 는 크롤러가 JS 없이 읽으므로 반드시 "현재 살아있는" 절대 URL이어야 함.
+         커스텀 도메인 연결 시 SITE_ORIGIN env만 바꾸면 빌드 시 자동 치환(vite originPlugin).
+         ?v=1 은 메신저 캐시 무효화용(OG 배너 갱신 시 v 증가). -->
+    <meta property="og:url" content="https://longpapa82-cyber.github.io/vibelab-web/" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://longpapa82-cyber.github.io/vibelab-web/assets/og-banner.jpg?v=1" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="바이브랩 — AI 메이커 쇼케이스 커뮤니티" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="바이브랩 — AI로 만든 작품을 공유하는 곳" />
+    <meta name="twitter:description" content="바이브코딩으로 만든 웹·앱을 올리고, 투표·댓글·랭킹으로 소통하세요." />
+    <meta name="twitter:image" content="https://longpapa82-cyber.github.io/vibelab-web/assets/og-banner.jpg?v=1" />
+
+    <!-- 검색엔진 인증 (TODO: 실제 코드로 교체) -->
+    <!-- <meta name="google-site-verification" content="..." /> -->
+    <!-- <meta name="naver-site-verification" content="..." /> -->
+
+    <!-- 폰트: 앱 theme.tsx와 동일 — Space Grotesk(디스플레이)·Inter(본문)·JetBrains Mono(메타).
+         한글 본문은 Inter 폴백(Pretendard/시스템). 앱-웹 타이포 일치가 "같은 제품" 인상의 핵심. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 구조화 데이터: WebSite + Organization + MobileApplication
+         ⚠️ 커스텀 도메인 연결 시 url·logo 를 실제 origin 으로 교체. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "바이브랩",
+            "alternateName": "VibeLab",
+            "url": "https://longpapa82-cyber.github.io/vibelab-web/",
+            "inLanguage": "ko-KR"
+          },
+          {
+            "@type": "Organization",
+            "name": "에이아이소프트",
+            "url": "https://longpapa82-cyber.github.io/vibelab-web/",
+            "logo": "https://longpapa82-cyber.github.io/vibelab-web/assets/og-banner.jpg"
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "바이브랩",
+            "operatingSystem": "iOS",
+            "applicationCategory": "SocialNetworkingApplication",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>바이브랩(VibeLab) — AI로 만든 작품을 공유하는 메이커 쇼케이스 커뮤니티. 자바스크립트를 켜면 전체 사이트를 볼 수 있습니다.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

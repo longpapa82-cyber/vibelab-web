@@ -1,0 +1,72 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  position: relative; /* 문서 전체 배경 옷 레이어(.bg-apparel absolute)의 컨테이닝 블록 */
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-ink);
+  /* 앱과 동일한 단색 배경(#F6F7FB). 분위기는 그레인+국소 MeshGlow가 담당(앱 문법). */
+  background: var(--color-background);
+}
+/* 그레인 오버레이 — 앱 Grain(0.035) 미러. 플랫함을 깨는 종이 질감. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { transition: none; }
+}
+
+/* 본문 콘텐츠는 grain/톤오버레이 위로 */
+#main, header, footer { position: relative; z-index: 1; }
+
+/* 한국어 어절 단위 줄바꿈(keep-all) — 단어 중간 깨짐("작품/을") 방지 */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; word-break: keep-all; }
+p { word-break: keep-all; }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* HQ-5: 마이크로 인터랙션 통일 — 일관된 코랄 포커스 링(접근성) + 인터랙티브 요소 트랜지션 */
+a, button, summary, [role='tab'] {
+  outline: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role='tab']:focus-visible {
+  outline: 3px solid var(--color-indigo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* 눌림 손맛: 인터랙티브 요소 액티브 시 살짝 축소 */
+button:active, a:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) {
+  button:active, a:active { transform: none; }
+}
+
+/* 접근성: 스킵 링크 */
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--color-indigo); color: #fff; padding: 0.75rem 1rem; border-radius: var(--radius);
+}
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 100; }

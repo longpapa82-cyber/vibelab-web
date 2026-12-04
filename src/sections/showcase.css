@@ -1,0 +1,286 @@
+/* Showcase — 살아있는 피드 월. 앱 GlassCard + FeaturedCard 문법. */
+
+.sc-note {
+  margin: -1.5rem 0 2rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-faint);
+}
+
+/* 4열 bento — 피처드 2×2 + 와이드 2장으로 리듬 변주(균일 그리드 금지). dense로 빈틈 패킹. */
+.sc-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: dense;
+  gap: 0.9rem;
+}
+/* E3 커서 스포트라이트 — 커서를 따라다니는 인디고 광원(useSpotlight가 --mx/--my 주입) */
+.sc-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    280px circle at var(--mx, -9999px) var(--my, -9999px),
+    rgba(99, 102, 241, 0.55),
+    transparent 70%
+  );
+}
+
+/* E4 스크롤-연동 리빌 v2 — 네이티브 animation-timeline: view() (2026 전 브라우저 표준).
+   지원 브라우저: 스크롤 진행도에 비례해 떠오름 / 미지원: 기존 Reveal(IO) 폴백. */
+@supports (animation-timeline: view()) {
+  .sc-grid .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: scView linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 55%;
+  }
+  @keyframes scView {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-grid .reveal { animation: none; }
+  }
+}
+.sc-card--feat { grid-column: span 2; grid-row: span 2; }
+.sc-card--wide { grid-column: span 2; }
+.sc-card--wide .sc-cover { aspect-ratio: 16 / 7; }
+
+/* 카드 — 앱 GlassCard(젖빛 유리 + 상단 하이라이트, r22) */
+.sc-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo);
+}
+.sc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-e2); }
+
+/* 커버 — 앱과 동일한 실사진(Unsplash). 그라데이션은 로딩 전 배경. */
+.sc-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.7rem 0.8rem;
+  overflow: hidden;
+}
+.sc-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 600ms var(--ease-out-expo);
+  will-change: transform;
+}
+/* 모션: 호버 시 커버 줌 — 작품을 "들여다보는" 느낌 */
+.sc-card:hover .sc-cover-img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .sc-cover-img { transition: none; }
+  .sc-card:hover .sc-cover-img { transform: none; }
+}
+/* 상·하 스크림 — 실사진 위 칩/배지 가독성 */
+.sc-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(10, 11, 15, 0.35), transparent 32%),
+    linear-gradient(to top, rgba(10, 11, 15, 0.38), transparent 36%);
+}
+.sc-cover > .sc-type, .sc-cover > .sc-tags { position: relative; z-index: 2; }
+.sc-cover > .sc-badge1 { z-index: 2; } /* absolute 유지(top/right) */
+
+/* E2 액티브 벤토 — 호버 시 "보러가기 ↗" 레이어 공개(2026 active bento) */
+.sc-go {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  z-index: 2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 220ms var(--ease-out-expo), transform 220ms var(--ease-out-expo);
+}
+.sc-card:hover .sc-go { opacity: 1; transform: none; }
+/* 터치 기기(hover 없음): 상시 노출 폴백 */
+@media (hover: none) {
+  .sc-go { opacity: 1; transform: none; }
+}
+.sc-card--feat .sc-cover { aspect-ratio: auto; flex: 1; min-height: 220px; }
+.sc-cover--a { background: linear-gradient(140deg, #17162B, #3B3680 55%, #6366F1); }   /* PixelForge — 픽셀 다크 */
+.sc-cover--b { background: linear-gradient(140deg, #4338CA, #818CF8 60%, #C4B5FD); }   /* Flowboard — 인디고 보드 */
+.sc-cover--c { background: linear-gradient(140deg, #8B5CF6, #EC4899 70%, #F59E0B); }   /* Prism UI — 그라데이션 킷 */
+.sc-cover--d { background: linear-gradient(140deg, #047857, #34D399 65%, #A7F3D0); }   /* Lumina — 레시피 그린 */
+.sc-cover--e { background: linear-gradient(140deg, #0E7490, #22D3EE 70%, #A5F3FC); }   /* Breathe — 호흡 시안 */
+.sc-cover--f { background: linear-gradient(140deg, #B45309, #F59E0B 65%, #FDE68A); }   /* Habitual — 스트릭 앰버 */
+.sc-cover--g { background: linear-gradient(140deg, #831843, #EC4899 60%, #F9A8D4); }   /* Moodwave — 무드 핑크 */
+.sc-cover--h { background: linear-gradient(140deg, #1E3A8A, #3B82F6 65%, #93C5FD); }   /* Snaplytics — 데이터 블루 */
+.sc-cover--i { background: linear-gradient(140deg, #374151, #6B7280 65%, #D1D5DB); }   /* Daily — 미니멀 그레이 */
+
+.sc-type {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+.sc-tags { display: flex; gap: 0.3rem; }
+.sc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+/* 🏆 #1 배지 — 앱 badge1(JetBrainsMonoBold 11) */
+.sc-badge1 {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.sc-body { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.85rem 0.95rem 0.95rem; }
+.sc-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--color-ink);
+}
+.sc-card--feat .sc-title { font-size: 1.5rem; }
+.sc-tagline {
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 0.4rem; }
+.sc-maker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-ink-faint);
+}
+.sc-maker--hover { cursor: pointer; }
+.sc-maker--hover:hover, .sc-maker--hover:focus-visible { color: var(--color-indigo); outline: none; }
+
+/* E6 미니 프로필 팝오버 — 글래스 */
+.sc-pop {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 5;
+  width: 11rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-e2);
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transform-origin: bottom left;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+  font-family: var(--font-body);
+}
+.sc-maker--hover:hover .sc-pop, .sc-maker--hover:focus-visible .sc-pop { opacity: 1; transform: none; }
+.sc-pop-top { display: flex; align-items: center; gap: 0.5rem; }
+.sc-pop-avatar { width: 1.8rem; height: 1.8rem; border-radius: var(--radius-full); background: linear-gradient(140deg, var(--color-indigo), var(--color-violet)); flex: none; }
+.sc-pop-name { display: flex; flex-direction: column; font-size: 0.78rem; font-weight: 700; color: var(--color-ink); }
+.sc-pop-role { font-family: var(--font-mono); font-size: 0.56rem; font-weight: 500; color: var(--color-ink-faint); }
+.sc-pop-stats { display: flex; gap: 0.9rem; font-size: 0.68rem; color: var(--color-ink-soft); }
+.sc-pop-stats b { font-family: var(--font-display); color: var(--color-indigo); font-size: 0.82rem; }
+.sc-pop-note { font-size: 0.54rem; color: var(--color-ink-faint); }
+.sc-avatar {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(140deg, var(--color-indigo), var(--color-violet));
+}
+.sc-stats { display: inline-flex; gap: 0.6rem; font-size: 0.72rem; font-weight: 700; }
+.sc-vote { color: var(--color-indigo); }
+.sc-cmt { color: var(--color-ink-faint); font-weight: 600; }
+
+/* 커뮤니티 버블 — 앱 온보딩 3번 슬라이드 문구, 글래스 말풍선 */
+.sc-bubbles { display: flex; gap: 0.7rem; justify-content: flex-end; margin-top: 1.1rem; flex-wrap: wrap; }
+.sc-bubble {
+  font-size: 0.82rem;
+  color: var(--color-ink);
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  padding: 0.55rem 0.95rem;
+  border-radius: 16px 16px 4px 16px;
+}
+.sc-bubble--alt { color: var(--color-indigo); border-radius: 16px 16px 16px 4px; }
+/* 버블 부유 — 대화가 살아있는 느낌 */
+.sc-bubble { animation: bubbleFloat 5s ease-in-out infinite; }
+.sc-bubble--alt { animation-delay: -2.5s; }
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) { .sc-bubble { animation: none; } }
+
+@media (max-width: 960px) {
+  .sc-grid { grid-template-columns: repeat(2, 1fr); }
+  .sc-card--feat { grid-column: span 2; grid-row: span 1; }
+  .sc-card--feat .sc-cover { min-height: 180px; }
+}
+@media (max-width: 540px) {
+  .sc-grid { grid-template-columns: 1fr; }
+  .sc-card--feat { grid-column: span 1; }
+}

@@ -1,0 +1,29 @@
+/* 벨트 티커 — 잉크 밴드 + 모노 흐름. 높이 ≤48px(elevation 가드레일). */
+.ticker {
+  overflow: hidden;
+  background: var(--color-ink);
+  padding: 0.8rem 0;
+}
+.tk-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: tkScroll 28s linear infinite;
+  will-change: transform;
+}
+@keyframes tkScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.tk-item {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0 0.6rem;
+}
+.tk-spark { color: var(--color-mint); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-track { animation: none; }
+}

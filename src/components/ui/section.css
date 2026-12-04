@@ -1,0 +1,75 @@
+.section {
+  padding: var(--space-section) var(--space-gutter);
+  /* sticky GNB(약 64px)가 앵커 이동 시 섹션 제목을 가리지 않도록 여백 보정. */
+  scroll-margin-top: 72px;
+}
+.section--default { background: transparent; }
+/* tint 섹션 = 앱 surface(흰 패널)로 배경과 대비. 과한 색 페이드 제거. */
+.section--tint {
+  position: relative;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+/* dark 섹션 = 앱 ink 패널 + 숨쉬는 인디고 광원 */
+.section--dark {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: #fff;
+}
+.section--dark::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: 80%;
+  height: 90%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(99, 102, 241, 0.35), transparent 70%);
+  filter: blur(50px);
+  animation: darkBreathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes darkBreathe {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { .section--dark::before { animation: none; } }
+
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+/* 에디토리얼 헤더 — 앱 FeedScreen처럼 좌측 정렬(중앙 정렬 = 템플릿 문법 회피). */
+.section-head { text-align: left; margin-bottom: clamp(2rem, 1.2rem + 3vw, 3.5rem); }
+/* 앱 meta(JetBrains Mono 11/+0.6) 키커 — 장식 라인 최소화(앱 톤). */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-indigo);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-eyebrow-line {
+  width: 1.5rem;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--color-indigo));
+}
+.section-eyebrow-line:last-child { background: linear-gradient(90deg, var(--color-indigo), transparent); }
+.section--dark .section-eyebrow { color: rgba(255, 255, 255, 0.85); }
+.section--dark .section-eyebrow-line { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6)); }
+.section--dark .section-eyebrow-line:last-child { background: linear-gradient(90deg, rgba(255,255,255,0.6), transparent); }
+/* 앱 display(SpaceGroteskBold 700, lh 타이트) */
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-headline);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-weight: 700;
+}

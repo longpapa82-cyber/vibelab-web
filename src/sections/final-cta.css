@@ -1,0 +1,47 @@
+.final-inner { position: relative; z-index: 1; text-align: center; max-width: 720px; margin: 0 auto; }
+/* 거대 브랜드 워터마크 — 에디토리얼 클로징(잉크 패널 바닥) */
+#download.section::after {
+  content: 'VIBELAB';
+  position: absolute;
+  left: 50%;
+  bottom: -0.18em;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 14vw, 13rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #fff;
+  opacity: 0.045;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.final-eyebrow {
+  display: inline-block;
+  color: var(--color-mint);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.final-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+  color: #fff;
+}
+.final-sub { color: rgba(255, 255, 255, 0.82); margin: 0 0 2.25rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.6; }
+.final-cta { display: flex; justify-content: center; }
+
+/* dark 톤 위 스토어 버튼: 대비 확보 */
+.section--dark .store-btn--soon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.section--dark .store-btn--live { background: #fff; color: var(--color-ink); }

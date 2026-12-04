@@ -1,0 +1,42 @@
+.legal { min-height: 100vh; background: var(--color-background); }
+
+/* GNB(<Nav/>)가 sticky라 레이아웃 공간을 차지 → 본문은 그 아래에서 시작. */
+.legal-main { max-width: 760px; margin: 0 auto; padding: 1.5rem var(--space-gutter) 5rem; }
+
+/* 임베드(앱 인앱 브라우저) — GNB 없이 바로 본문. 앱 브라우저 자체 헤더가 있으므로
+   상단 여백만 살짝 확보하고 나머지는 동일. */
+.legal--embed .legal-main { padding-top: 2rem; }
+
+.legal-crumb { font-size: 0.9rem; color: var(--color-ink-soft); margin-bottom: 1.5rem; }
+.legal-crumb a:hover { color: var(--color-indigo); }
+
+.legal-title { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); margin: 0 0 2rem; }
+
+.legal-article h2 { font-size: 1.3rem; margin: 2.5rem 0 0.75rem; }
+.legal-article h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+.legal-article p { color: var(--color-ink); line-height: 1.8; margin: 0 0 1rem; }
+.legal-article ul { padding-left: 1.25rem; margin: 0 0 1.25rem; }
+.legal-article li { line-height: 1.8; margin-bottom: 0.4rem; }
+.legal-article strong { color: var(--color-ink); }
+.legal-article a { color: var(--color-indigo); text-decoration: underline; }
+
+/* 수집항목·국외이전 표 — 넓은 표는 모바일에서 가로 스크롤 */
+.legal-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; display: block; overflow-x: auto; }
+.legal-table th, .legal-table td { text-align: left; padding: 0.7rem 0.9rem; border: 1px solid var(--color-border); vertical-align: top; }
+.legal-table th { background: var(--color-indigo-tint); font-weight: 700; white-space: nowrap; }
+.legal-table code { background: var(--color-indigo-tint); color: var(--color-indigo); padding: 0.1em 0.4em; border-radius: 6px; font-size: 0.9em; }
+
+/* 삭제 안내 콜아웃(blockquote) — 시그니처 좌측 바 */
+.legal-callout {
+  margin: 1.4rem 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--color-indigo);
+  background: var(--color-indigo-tint);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+}
+
+.legal-meta { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-indigo-tint); color: var(--color-ink-soft); font-size: 0.9rem; }
+.legal-meta p { margin: 0.25rem 0; color: var(--color-ink-soft); }
+.legal-draft { color: var(--color-indigo) !important; font-weight: 600; margin-top: 1rem !important; }
