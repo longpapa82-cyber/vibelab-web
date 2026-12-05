@@ -28,7 +28,7 @@ export function PrivacyPage({ showChrome = true }: { showChrome?: boolean }) {
           <tr><td><strong>작품 게시 정보</strong></td><td>작품 제목·설명·링크(URL), 업로드한 스크린샷 이미지, 태그</td><td>이용자가 작품을 등록할 때</td></tr>
           <tr><td><strong>커뮤니티 활동 정보</strong></td><td>댓글, 투표(좋아요), 팔로우 관계</td><td>이용자가 댓글·투표·팔로우할 때</td></tr>
           <tr><td><strong>신고·차단 정보</strong></td><td>신고 대상, 신고 사유, 차단 관계</td><td>이용자가 콘텐츠·이용자를 신고·차단할 때</td></tr>
-          <tr><td><strong>서비스 이용 기록</strong></td><td>기기 정보, 접속 로그, 서비스 이용 기록(조회·탐색 등)</td><td>서비스 이용 시 자동 생성</td></tr>
+          <tr><td><strong>접속 로그</strong></td><td>접속 로그(IP 등 네트워크 정보)</td><td>서비스 제공 과정에서 인프라(Supabase·호스팅)에 자동 기록</td></tr>
         </tbody>
       </table>
       <ul>
@@ -55,7 +55,7 @@ export function PrivacyPage({ showChrome = true }: { showChrome?: boolean }) {
           <tr><td><strong>회원 정보(프로필·이메일)</strong></td><td>회원 탈퇴 시까지 (탈퇴 처리 방식은 4항 참조)</td></tr>
           <tr><td><strong>작품·댓글·투표·팔로우 등 활동 데이터</strong></td><td>이용자가 삭제하거나 계정 삭제 시까지. 계정 삭제 시 연동 삭제(<code>on delete cascade</code>)</td></tr>
           <tr><td><strong>업로드 이미지</strong></td><td>작품·계정 삭제 시 스토리지에서 함께 삭제</td></tr>
-          <tr><td><strong>서비스 이용 기록·로그</strong></td><td>서비스 운영 목적 달성 시까지 보관 후 정기적으로 파기</td></tr>
+          <tr><td><strong>접속 로그(인프라 자동 기록)</strong></td><td>서비스 운영 목적 달성 시까지 보관 후 정기적으로 파기</td></tr>
         </tbody>
       </table>
       <p><strong>법령에 따른 보존:</strong> 향후 유료 서비스(인앱 결제 등)를 도입하는 경우, 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조 및 동법 시행령에 따라 대금결제·청약철회 기록(5년), 소비자 불만·분쟁처리 기록(3년) 등을 보존할 수 있으며, 도입 시 본 방침을 갱신합니다.</p>
@@ -76,6 +76,7 @@ export function PrivacyPage({ showChrome = true }: { showChrome?: boolean }) {
         <thead><tr><th>이전받는 자</th><th>이전 국가</th><th>이전 일시·방법</th><th>이전 항목</th><th>이용 목적</th><th>보유·이용 기간</th></tr></thead>
         <tbody>
           <tr><td>Supabase, Inc.</td><td>미국(한국 리전 운영)</td><td>서비스 이용 시 네트워크 전송</td><td>이메일, 프로필, 작품·댓글·투표 등 게시 콘텐츠, 업로드 이미지</td><td>데이터베이스·인증·스토리지</td><td>위탁계약 종료 또는 회원 탈퇴 시까지</td></tr>
+          <tr><td>Google LLC</td><td>미국</td><td>회원가입 이메일 인증 시 전송</td><td>이메일 주소</td><td>가입 인증코드 발송(Gmail SMTP)</td><td>발송 처리 후 지체 없이 파기(수탁계약 종료 시까지)</td></tr>
         </tbody>
       </table>
       <table className="legal-table">
@@ -84,6 +85,7 @@ export function PrivacyPage({ showChrome = true }: { showChrome?: boolean }) {
           <tr><td><strong>Supabase</strong></td><td>회원 인증, 데이터베이스, 이미지 파일 저장, 서버 기능 실행</td><td>이메일, 프로필, 게시 콘텐츠 등 서비스 전반의 데이터</td></tr>
           <tr><td><strong>Apple (Sign in with Apple)</strong></td><td>소셜 로그인 인증</td><td>Apple 계정 인증 정보(identityToken), 이메일·이름</td></tr>
           <tr><td><strong>Google (OAuth)</strong></td><td>소셜 로그인 인증</td><td>Google 계정 인증 정보(ID 토큰), 이메일·이름</td></tr>
+          <tr><td><strong>Google (Gmail SMTP)</strong></td><td>회원가입 이메일 인증코드 발송</td><td>이메일 주소</td></tr>
         </tbody>
       </table>
       <ul>

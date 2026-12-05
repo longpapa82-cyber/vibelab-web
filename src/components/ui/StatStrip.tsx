@@ -18,7 +18,7 @@ interface Stat {
 const STATS: Stat[] = [
   { target: 1, suffix: '분', label: '스크린샷 + 링크면 등록 끝' },
   { target: 2, suffix: '배', label: '댓글은 투표의 2배로 랭킹 반영' },
-  { target: 0, prefix: '₩', suffix: '', label: '등록·투표·댓글 영구 무료' },
+  { target: 0, prefix: '₩', suffix: '', label: '등록·투표·댓글 핵심 기능 무료' },
 ];
 
 function StatItem({ stat }: { stat: Stat }) {
