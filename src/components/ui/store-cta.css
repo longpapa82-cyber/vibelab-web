@@ -40,6 +40,14 @@
 /* live(다크) 배경에선 애플 로고 흰색 */
 .store-btn--live .apple-wrap { color: #fff; }
 
+/* 다크 섹션(FinalCTA) 안에서는 live 버튼 배경이 섹션 배경(--color-ink)과 같아
+   버튼이 보이지 않음 → 흰 버튼으로 반전해 또렷한 대비 확보(App Store 배지 다크배경 권장안). */
+.section--dark .store-btn--live {
+  background: #fff;
+  color: var(--color-ink);
+}
+.section--dark .store-btn--live .apple-wrap { color: var(--color-ink); }
+
 .store-btn--soon {
   background: var(--color-surface);
   color: var(--color-ink-soft);
