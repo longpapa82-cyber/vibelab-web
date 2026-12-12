@@ -33,7 +33,7 @@ export const STORES = {
     // App Store Connect 앱 생성 완료(ascAppId 6841915325) · 번들 com.hoonjaepark.vibelab.
     // 지역 세그먼트 생략 → Apple이 사용자 기기 지역으로 자동 라우팅.
     url: 'https://apps.apple.com/app/id6841915325',
-    status: 'coming-soon', // iOS 심사·출시 전
+    status: 'live', // iOS 출시 완료(2026-12, appId 6841915325 App Store 라이브 확인)
   },
   android: {
     // TODO: Android 빌드·Play 출시는 iOS 안정화 후(P2).

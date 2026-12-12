@@ -14,6 +14,11 @@
     <link rel="manifest" href="%BASE_URL%site.webmanifest" />
     <meta name="theme-color" content="#6366F1" />
 
+    <!-- iOS Smart App Banner — iOS Safari 상단에 Apple 공식 "앱에서 열기" 배너.
+         설치됨: 앱으로 이동 / 미설치: App Store(id6841915325)로. AASA·딥링크 설정 불필요.
+         GitHub Pages 서브패스라 Universal Link 불가 → Smart Banner 로 대체. -->
+    <meta name="apple-itunes-app" content="app-id=6841915325" />
+
     <!--
       CSP — GitHub Pages는 서버 헤더가 없어 meta http-equiv로 적용.
       애널리틱스(GA/네이버)·Google Fonts를 화이트리스트. W1에서 SRI 대신 약속한 방어책.
