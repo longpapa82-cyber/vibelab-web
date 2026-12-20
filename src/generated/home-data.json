@@ -1,0 +1,143 @@
+{
+  "featured": {
+    "title": "PixelForge",
+    "tagline": "텍스트로 픽셀 아트를 생성하는 캔버스",
+    "maker": "dev_bear",
+    "votes": 412,
+    "comments": 67,
+    "tags": [
+      "게임",
+      "Canvas"
+    ],
+    "type": "web",
+    "cover": "a",
+    "img": "1550745165-9bc0b252726f",
+    "works": 7,
+    "followers": 1240,
+    "isSample": true
+  },
+  "works": [
+    {
+      "title": "Flowboard",
+      "tagline": "칸반 + AI 자동 분류 태스크 보드",
+      "maker": "yuna.codes",
+      "votes": 341,
+      "comments": 51,
+      "tags": [
+        "AI",
+        "Next"
+      ],
+      "type": "web",
+      "cover": "b",
+      "img": "1611224923853-80b023f02d71",
+      "isSample": true
+    },
+    {
+      "title": "Prism UI",
+      "tagline": "복붙하는 그라데이션 컴포넌트 킷",
+      "maker": "leo.design",
+      "votes": 298,
+      "comments": 45,
+      "tags": [
+        "디자인",
+        "CSS"
+      ],
+      "type": "web",
+      "cover": "c",
+      "img": "1618005182384-a83a8bd57fbe",
+      "isSample": true
+    },
+    {
+      "title": "Lumina",
+      "tagline": "AI 레시피 추천 — 냉장고 재료로 요리 완성",
+      "maker": "jiwon.dev",
+      "votes": 284,
+      "comments": 42,
+      "tags": [
+        "AI",
+        "React"
+      ],
+      "type": "web",
+      "cover": "d",
+      "img": "1495195134817-aeb325a55b65",
+      "wide": true,
+      "isSample": true
+    },
+    {
+      "title": "Breathe",
+      "tagline": "호흡 애니메이션 명상 타이머",
+      "maker": "minho",
+      "votes": 224,
+      "comments": 29,
+      "tags": [
+        "웰니스"
+      ],
+      "type": "app",
+      "cover": "e",
+      "img": "1506126613408-eca07ce68773",
+      "isSample": true
+    },
+    {
+      "title": "Habitual",
+      "tagline": "스트릭 시각화 습관 추적기",
+      "maker": "dana_w",
+      "votes": 203,
+      "comments": 27,
+      "tags": [
+        "생산성"
+      ],
+      "type": "app",
+      "cover": "f",
+      "img": "1484480974693-6ca0a78fb36b",
+      "isSample": true
+    },
+    {
+      "title": "Moodwave",
+      "tagline": "감정 기반 음악 큐레이션 플레이어",
+      "maker": "sora_kim",
+      "votes": 198,
+      "comments": 23,
+      "tags": [
+        "음악",
+        "RN"
+      ],
+      "type": "app",
+      "cover": "g",
+      "img": "1511379938547-c1f69419868d",
+      "wide": true,
+      "isSample": true
+    },
+    {
+      "title": "Snaplytics",
+      "tagline": "한 줄 코드로 붙이는 실시간 분석",
+      "maker": "alex_p",
+      "votes": 189,
+      "comments": 34,
+      "tags": [
+        "데이터",
+        "JS"
+      ],
+      "type": "web",
+      "cover": "h",
+      "img": "1551288049-bebda4e38f71",
+      "isSample": true
+    },
+    {
+      "title": "Daily",
+      "tagline": "3초 만에 기록하는 미니멀 가계부",
+      "maker": "coin_fox",
+      "votes": 156,
+      "comments": 18,
+      "tags": [
+        "생산성"
+      ],
+      "type": "app",
+      "cover": "i",
+      "img": "1554224155-6726b3ff858f",
+      "isSample": true
+    }
+  ],
+  "hasSample": true,
+  "realCount": 0,
+  "generatedHint": "build-time snapshot"
+}
