@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["VC5L9S5QPX.com.hoonjaepark.vibelab"],
+        "components": [
+          { "/": "/post/*", "comment": "작품 상세 딥링크" },
+          { "/": "/u/*", "comment": "메이커 프로필 딥링크" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["VC5L9S5QPX.com.hoonjaepark.vibelab"]
+  }
+}

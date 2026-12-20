@@ -6,13 +6,13 @@
  */
 
 // 사이트 기본 정보 ──────────────────────────────────────────────
-// 배포 origin: 빌드 시 SITE_ORIGIN env로 주입(SSOT). 미설정 시 플레이스홀더.
-//  - GitHub Pages 기본 URL: SITE_ORIGIN=https://<user>.github.io/<repo>
-//  - 커스텀 도메인:          SITE_ORIGIN=https://vibelab.app
+// 배포 origin: 빌드 시 SITE_ORIGIN env로 주입(SSOT). 미설정 시 커스텀 도메인 기본값.
+//  - 커스텀 도메인(현행):   SITE_ORIGIN=https://vibelab.link  (Cloudflare Pages, BASE_PATH=/)
+//  - GitHub Pages 레거시:   SITE_ORIGIN=https://<user>.github.io/<repo>
 // (Node 빌드스크립트는 process.env, 브라우저는 빌드타임에 이미 확정된 값 사용)
 const ORIGIN =
   (typeof process !== 'undefined' && process.env && process.env.SITE_ORIGIN) ||
-  'https://longpapa82-cyber.github.io/vibelab-web';
+  'https://vibelab.link';
 
 export const SITE = {
   name: '바이브랩',

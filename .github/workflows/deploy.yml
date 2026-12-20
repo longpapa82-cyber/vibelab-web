@@ -1,12 +1,11 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (legacy fallback — manual only)
 
-# main push 시 빌드 → GitHub Pages 배포 (독립 저장소, 루트 기준).
-# GitHub Pages 기본 URL(user.github.io/<repo>/) 기준 BASE_PATH·SITE_ORIGIN 자동 설정.
-# 커스텀 도메인 사용 시: BASE_PATH='/', SITE_ORIGIN=도메인, public/CNAME 추가.
+# ⚠️ 2026-12-20: 운영 배포는 Cloudflare Pages(커스텀 도메인 vibelab.link, Git 연동 자동배포)로 이전.
+# 이 워크플로우는 레거시 백업용으로만 남기며 자동(push) 트리거를 제거(수동 실행만).
+# CF Pages 빌드 env는 CF 대시보드에서 관리: BASE_PATH=/ · SITE_ORIGIN=https://vibelab.link
+# 수동 실행 시에도 올바른 vibelab.link URL이 나오도록 아래 env를 static으로 고정.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -29,10 +28,10 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build
-        # 보안: repo name·owner는 GitHub 관리 불변값이며 env로 주입 → 셸 injection 없음.
+        # 운영 도메인(vibelab.link) 기준 static 값. 루트 배포이므로 BASE_PATH=/.
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_ORIGIN: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          BASE_PATH: /
+          SITE_ORIGIN: https://vibelab.link
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

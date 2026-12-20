@@ -20,9 +20,9 @@ function analyticsPlugin(): Plugin {
 // ── origin 치환 플러그인 ──────────────────────────────────────
 // index.html의 절대 URL(canonical·og·twitter)을 SITE_ORIGIN env로 치환.
 // GitHub Pages 서브패스/커스텀도메인 어디든 빌드 시 정확한 URL로.
-// 미설정 시 플레이스홀더(https://fitsnap.app) 유지.
+// ⚠️ DEFAULT는 index.html 템플릿에 실제로 박힌 URL과 반드시 일치해야 치환이 동작한다.
 function originPlugin(): Plugin {
-  const DEFAULT = 'https://longpapa82-cyber.github.io/vibelab-web';
+  const DEFAULT = 'https://vibelab.link';
   const origin = (process.env.SITE_ORIGIN ?? DEFAULT).replace(/\/$/, '');
   return {
     name: 'inject-origin',

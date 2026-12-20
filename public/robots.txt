@@ -5,4 +5,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://longpapa82-cyber.github.io/vibelab-web/sitemap.xml
+Sitemap: https://vibelab.link/sitemap.xml
