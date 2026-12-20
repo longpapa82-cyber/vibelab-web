@@ -41,12 +41,37 @@ function clip(s, n = 160) {
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 }
 
+// <script> 안(JSON-LD)에 JSON 을 박을 때는 </script> 조기종료·XSS 를 막아야 한다.
+// UGC(작품 제목 등)에 '<','>','&' 나 U+2028/2029 가 섞이면 스크립트 컨텍스트가 깨짐.
+function safeJson(v) {
+  return JSON.stringify(v)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+// href/src/og:image 에 쓸 URL 은 http(s) 스킴만 허용(javascript:, data: 등 차단).
+// UGC(link_url·thumbnail_url)는 신뢰 불가 — 파싱 실패/비http 는 null 로 폴백.
+function safeUrl(raw) {
+  try {
+    const u = new URL(String(raw));
+    if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+  } catch {
+    /* 상대경로·잘못된 URL → null */
+  }
+  return null;
+}
+
 function pageHtml(post, makerName) {
   const title = esc(post.title);
   const desc = clip(post.description || `${makerName}님이 바이브코딩으로 만든 작품`);
-  const ogImage = post.thumbnail_url ? esc(post.thumbnail_url) : FALLBACK_OG;
+  // UGC URL 은 스킴 검증 후 사용. 통과 못 하면 썸네일은 기본 배너, 링크는 작품페이지 자신으로 폴백.
+  const safeThumb = safeUrl(post.thumbnail_url);
+  const ogImage = safeThumb ? esc(safeThumb) : FALLBACK_OG;
   const url = `${origin}/post/${post.id}`;
-  const workLink = esc(post.link_url);
+  const workLink = esc(safeUrl(post.link_url) || url);
   const maker = esc(makerName);
   const typeLabel = post.post_type === 'app' ? 'APP' : 'WEB';
   const appStoreUrl = STORES?.ios?.url || `https://apps.apple.com/app/id${APP_STORE_ID}`;
@@ -82,10 +107,10 @@ function pageHtml(post, makerName) {
       {
         "@context": "https://schema.org",
         "@type": "CreativeWork",
-        "name": ${JSON.stringify(post.title)},
+        "name": ${safeJson(post.title)},
         "url": "${url}",
-        "creator": { "@type": "Person", "name": ${JSON.stringify(makerName)} }${
-          post.thumbnail_url ? `,\n        "image": ${JSON.stringify(post.thumbnail_url)}` : ''
+        "creator": { "@type": "Person", "name": ${safeJson(makerName)} }${
+          safeThumb ? `,\n        "image": ${safeJson(safeThumb)}` : ''
         }
       }
     </script>
@@ -171,7 +196,7 @@ function pageHtml(post, makerName) {
   <body>
     <main class="card">
       <div class="brand"><span class="dot"></span>vibe<span class="accent">Lab</span></div>
-      <div class="thumb"${post.thumbnail_url ? ` style="background-image:url('${esc(post.thumbnail_url)}')"` : ''}></div>
+      <div class="thumb"${safeThumb ? ` style="background-image:url('${esc(safeThumb)}')"` : ''}></div>
       <div class="body">
         <span class="type">${typeLabel}</span>
         <h1>${title}</h1>
