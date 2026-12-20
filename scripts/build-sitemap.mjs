@@ -2,7 +2,7 @@
  * sitemap.xml 생성 — dist/ 의 정적 페이지를 스캔해 URL 목록 작성.
  * W0: 홈만. W5(블로그) 추가 시 dist/blog/ 재귀 스캔 확장.
  */
-import { writeFile, readdir } from 'node:fs/promises';
+import { writeFile, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SITE } from '../src/constants/site.shared.mjs';
 
@@ -27,14 +27,26 @@ async function blogUrls() {
   }
 }
 
-/** dist/post/{id}/index.html 작품 페이지들을 URL 로 추가(각 작품 0.8·daily). */
+/** dist/post/{id}/ 작품 페이지들을 URL 로 추가(각 작품 0.8·daily).
+ *  generate-post-pages 가 남긴 _manifest.json 에서 lastmod(작품 created_at) 를 읽는다. */
 async function postUrls() {
   try {
-    const ids = await readdir(join(DIST, 'post'));
+    const entries = await readdir(join(DIST, 'post'), { withFileTypes: true });
+    // 작품 id = 디렉터리만(_manifest.json 같은 파일 제외).
+    const ids = entries.filter((e) => e.isDirectory()).map((e) => e.name);
+    // lastmod 맵 로드(없어도 됨).
+    let lastmodById = {};
+    try {
+      const raw = await readFile(join(DIST, 'post', '_manifest.json'), 'utf8');
+      for (const m of JSON.parse(raw)) if (m.id && m.lastmod) lastmodById[m.id] = m.lastmod;
+    } catch {
+      /* 매니페스트 없음 → lastmod 생략 */
+    }
     return ids.map((id) => ({
       loc: `${origin}/post/${id}`,
       priority: '0.8',
       changefreq: 'daily',
+      lastmod: lastmodById[id],
     }));
   } catch {
     return [];
@@ -51,10 +63,10 @@ const xml =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls
-    .map(
-      (u) =>
-        `  <url><loc>${u.loc}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
-    )
+    .map((u) => {
+      const lastmod = u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : '';
+      return `  <url><loc>${u.loc}</loc>${lastmod}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`;
+    })
     .join('\n') +
   `\n</urlset>\n`;
 

@@ -226,9 +226,10 @@ async function main() {
   });
 
   // 공개 작품 + 작성자 닉네임. RLS(anon)가 active 공개분만 허용.
+  // created_at·updated_at 은 sitemap lastmod(SEO 신선도 신호)용.
   const { data, error } = await supabase
     .from('posts')
-    .select('id, title, description, thumbnail_url, link_url, post_type, author_id, profiles:author_id(nickname)')
+    .select('id, title, description, thumbnail_url, link_url, post_type, author_id, created_at, profiles:author_id(nickname)')
     .eq('status', 'active')
     .order('created_at', { ascending: false })
     .limit(MAX_POSTS);
@@ -243,14 +244,20 @@ async function main() {
   }
 
   let count = 0;
+  const manifest = []; // sitemap lastmod 용 {id, lastmod}
   for (const post of data) {
     const makerName = post.profiles?.nickname || '익명 메이커';
     const dir = join(DIST, 'post', post.id);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, 'index.html'), pageHtml(post, makerName), 'utf8');
+    // created_at(ISO) → lastmod. 날짜 파싱 실패 시 생략.
+    const lastmod = typeof post.created_at === 'string' ? post.created_at.slice(0, 10) : null;
+    manifest.push({ id: post.id, lastmod });
     count++;
   }
-  console.log(`✓ 작품 페이지 ${count}개 생성 (dist/post/{id}/index.html)`);
+  // sitemap 빌더가 읽을 매니페스트(Supabase 재조회 없이 lastmod 제공).
+  await writeFile(join(DIST, 'post', '_manifest.json'), JSON.stringify(manifest), 'utf8');
+  console.log(`✓ 작품 페이지 ${count}개 생성 + _manifest.json (dist/post/)`);
 }
 
 await main();
