@@ -27,9 +27,24 @@ async function blogUrls() {
   }
 }
 
+/** dist/post/{id}/index.html 작품 페이지들을 URL 로 추가(각 작품 0.8·daily). */
+async function postUrls() {
+  try {
+    const ids = await readdir(join(DIST, 'post'));
+    return ids.map((id) => ({
+      loc: `${origin}/post/${id}`,
+      priority: '0.8',
+      changefreq: 'daily',
+    }));
+  } catch {
+    return [];
+  }
+}
+
 const urls = [
   { loc: `${origin}/`, priority: '1.0', changefreq: 'weekly' },
   ...(await blogUrls()),
+  ...(await postUrls()),
 ];
 
 const xml =

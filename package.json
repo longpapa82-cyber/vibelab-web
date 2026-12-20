@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && npm run build:client && npm run build:ssr && node scripts/prerender.mjs && npm run build:sitemap",
+    "build": "tsc --noEmit && npm run build:client && npm run build:ssr && node scripts/prerender.mjs && node scripts/generate-post-pages.mjs && npm run build:sitemap",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "build:sitemap": "node scripts/build-sitemap.mjs",
@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
