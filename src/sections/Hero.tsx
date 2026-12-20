@@ -2,10 +2,22 @@ import { useRef } from 'react';
 import { StoreCTA } from '../components/ui/StoreCTA';
 import { Reveal } from '../components/ui/Reveal';
 import { useTilt } from '../hooks/useTilt';
+import homeData from '../generated/home-data.json';
 import './hero.css';
 
-// 앱 data.ts Unsplash 헬퍼 미러 — 리더보드 썸네일도 앱과 동일 실사진
+// 예시 카드의 Unsplash 헬퍼(실작품은 Storage 썸네일 사용)
 const u = (id: string, w = 160) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+
+// 디바이스 미리보기 데이터 — Showcase 와 동일한 빌드타임 실작품(home-data.json).
+// 랭킹 상위 4개 = featured + works 앞 3개. 썸네일은 실작품 Storage, 예시는 Unsplash.
+interface HWork { id?: string; title: string; maker: string; votes: number; type: 'web' | 'app'; img?: string; thumb?: string | null; }
+const HF = homeData.featured as HWork;
+const HW = homeData.works as HWork[];
+const RANK = [HF, ...HW].slice(0, 4);
+const UPLOAD_PREVIEW = RANK[0]; // 업로드 "방금 게시됨" 미리보기에 쓸 작품(최상위)
+// 커뮤니티 슬라이드에 쓸 메이커 이름(실데이터 우선). 중복 제거 후 앞 3명.
+const MAKERS = Array.from(new Set(RANK.map((w) => w.maker)));
+const hThumb = (w: HWork, w2 = 160) => w.thumb || (w.img ? u(w.img, w2) : '');
 
 /**
  * Hero — 에디토리얼 좌/우 분할. 좌: 모노 키커 + 거대 헤드라인 + CTA / 우: 실제 앱 화면.
@@ -71,10 +83,14 @@ export function Hero() {
                     <div className="ph-slide ph-slide--1">
                       <div className="ph-board">
                         <span className="ph-board-kicker">🏆 TODAY'S BEST</span>
-                        <div className="ph-row"><span className="ph-rank ph-rank--on">01</span><img className="ph-thumb" src={u('1554224155-6726b3ff858f')} alt="" loading="eager" /><span className="ph-row-body"><span className="ph-row-title">Daily</span><span className="ph-row-maker">coin_fox</span></span><span className="ph-row-vote">▲ 156</span></div>
-                        <div className="ph-row"><span className="ph-rank">02</span><img className="ph-thumb" src={u('1495195134817-aeb325a55b65')} alt="" loading="eager" /><span className="ph-row-body"><span className="ph-row-title">Lumina</span><span className="ph-row-maker">jiwon.dev</span></span><span className="ph-row-vote">▲ 284</span></div>
-                        <div className="ph-row"><span className="ph-rank">03</span><img className="ph-thumb" src={u('1550745165-9bc0b252726f')} alt="" loading="eager" /><span className="ph-row-body"><span className="ph-row-title">PixelForge</span><span className="ph-row-maker">dev_bear</span></span><span className="ph-row-vote">▲ 412</span></div>
-                        <div className="ph-row"><span className="ph-rank">04</span><img className="ph-thumb" src={u('1611224923853-80b023f02d71')} alt="" loading="eager" /><span className="ph-row-body"><span className="ph-row-title">Flowboard</span><span className="ph-row-maker">yuna.codes</span></span><span className="ph-row-vote">▲ 341</span></div>
+                        {RANK.map((w, i) => (
+                          <div className="ph-row" key={w.id ?? w.title}>
+                            <span className={`ph-rank${i === 0 ? ' ph-rank--on' : ''}`}>{String(i + 1).padStart(2, '0')}</span>
+                            {hThumb(w) ? <img className="ph-thumb" src={hThumb(w)} alt="" loading="eager" /> : <span className="ph-thumb" aria-hidden />}
+                            <span className="ph-row-body"><span className="ph-row-title">{w.title}</span><span className="ph-row-maker">{w.maker}</span></span>
+                            <span className="ph-row-vote">▲ {w.votes}</span>
+                          </div>
+                        ))}
                       </div>
                       <div className="ph-copy"><span className="ph-copy-kicker">RANKING</span><span className="ph-copy-title">매일 가장 빛나는<br /><span className="ph-copy-em">작품이 랭킹에</span></span></div>
                     </div>
@@ -85,12 +101,12 @@ export function Hero() {
                         <div className="ph-field">작품 제목</div>
                         <div className="ph-field">https://my-project.app</div>
                         <div className="ph-chips"><span className="ph-chip ph-chip--on">AI</span><span className="ph-chip">web</span><span className="ph-chip">+</span></div>
-                        {/* 게시 미리보기 — 올리면 이렇게 보여요 */}
+                        {/* 게시 미리보기 — 올리면 이렇게 보여요(실작품) */}
                         <div className="ph-preview">
-                          <img className="ph-thumb" src={u('1554224155-6726b3ff858f')} alt="" loading="lazy" />
+                          {hThumb(UPLOAD_PREVIEW) ? <img className="ph-thumb" src={hThumb(UPLOAD_PREVIEW)} alt="" loading="lazy" /> : <span className="ph-thumb" aria-hidden />}
                           <span className="ph-preview-body">
-                            <span className="ph-preview-title">Daily</span>
-                            <span className="ph-preview-sub">방금 게시됨 · web</span>
+                            <span className="ph-preview-title">{UPLOAD_PREVIEW.title}</span>
+                            <span className="ph-preview-sub">방금 게시됨 · {UPLOAD_PREVIEW.type}</span>
                           </span>
                           <span className="ph-preview-ok">✓</span>
                         </div>
@@ -100,20 +116,20 @@ export function Hero() {
                     {/* 슬라이드 3 — COMMUNITY (앱 CommunityPreview: 메이커 카드 + 대화) */}
                     <div className="ph-slide ph-slide--3">
                       <div className="ph-chat">
-                        {/* 메이커 팔로우 카드 — 앱 makerCard 미러 */}
+                        {/* 메이커 팔로우 카드 — 실제 메이커 이름(가짜 수치는 제거). 대화는 예시 흐름. */}
                         <div className="ph-maker-card">
                           <span className="ph-avatar-md" aria-hidden />
                           <span className="ph-maker-body">
-                            <span className="ph-maker-name">dev_bear</span>
-                            <span className="ph-maker-sub">maker · 412 likes</span>
+                            <span className="ph-maker-name">{MAKERS[0]}</span>
+                            <span className="ph-maker-sub">maker</span>
                           </span>
                           <span className="ph-follow">팔로우</span>
                         </div>
                         <div className="ph-bubble ph-bubble--in">어떤 스택으로 만드셨어요?</div>
                         <div className="ph-bubble ph-bubble--out">Next + Supabase로 만들었어요 ✨</div>
                         <div className="ph-bubble ph-bubble--in">이 UI 레퍼런스로 저장했어요</div>
-                        <div className="ph-vote-row"><span className="ph-avatar-sm" aria-hidden />minho 님이 투표했어요 <span className="ph-vote-up">▲</span></div>
-                        <div className="ph-vote-row"><span className="ph-avatar-sm ph-avatar-sm--2" aria-hidden />yuna.codes 님이 팔로우해요</div>
+                        <div className="ph-vote-row"><span className="ph-avatar-sm" aria-hidden />{MAKERS[1] ?? MAKERS[0]} 님이 투표했어요 <span className="ph-vote-up">▲</span></div>
+                        <div className="ph-vote-row"><span className="ph-avatar-sm ph-avatar-sm--2" aria-hidden />{MAKERS[2] ?? MAKERS[0]} 님이 팔로우해요</div>
                       </div>
                       <div className="ph-copy"><span className="ph-copy-kicker">COMMUNITY</span><span className="ph-copy-title">혼자 만들던 게<br /><span className="ph-copy-em">대화가 돼요</span></span></div>
                     </div>
