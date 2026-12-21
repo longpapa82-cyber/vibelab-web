@@ -53,10 +53,35 @@ async function postUrls() {
   }
 }
 
+/** dist/u/{author_id}/ 프로필 페이지들을 URL 로 추가(각 프로필 0.7·weekly).
+ *  generate-profile-pages 가 남긴 _manifest.json 에서 lastmod(최근 작품일) 를 읽는다. */
+async function profileUrls() {
+  try {
+    const entries = await readdir(join(DIST, 'u'), { withFileTypes: true });
+    const ids = entries.filter((e) => e.isDirectory()).map((e) => e.name);
+    let lastmodById = {};
+    try {
+      const raw = await readFile(join(DIST, 'u', '_manifest.json'), 'utf8');
+      for (const m of JSON.parse(raw)) if (m.id && m.lastmod) lastmodById[m.id] = m.lastmod;
+    } catch {
+      /* 매니페스트 없음 → lastmod 생략 */
+    }
+    return ids.map((id) => ({
+      loc: `${origin}/u/${id}`,
+      priority: '0.7',
+      changefreq: 'weekly',
+      lastmod: lastmodById[id],
+    }));
+  } catch {
+    return [];
+  }
+}
+
 const urls = [
   { loc: `${origin}/`, priority: '1.0', changefreq: 'weekly' },
   ...(await blogUrls()),
   ...(await postUrls()),
+  ...(await profileUrls()),
 ];
 
 const xml =

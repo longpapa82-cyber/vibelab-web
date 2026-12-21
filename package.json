@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/fetch-home-data.mjs && tsc --noEmit && npm run build:client && npm run build:ssr && node scripts/prerender.mjs && node scripts/generate-post-pages.mjs && npm run build:sitemap",
+    "build": "node scripts/fetch-home-data.mjs && tsc --noEmit && npm run build:client && npm run build:ssr && node scripts/prerender.mjs && node scripts/generate-post-pages.mjs && node scripts/generate-profile-pages.mjs && npm run build:sitemap",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "build:sitemap": "node scripts/build-sitemap.mjs",
