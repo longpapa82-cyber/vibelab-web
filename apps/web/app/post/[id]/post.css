@@ -1,3 +1,11 @@
+/* 작품 상세 문서에서만 세로 rubber-band(overscroll bounce) 차단.
+   키보드 위 고정 댓글 바가 bounce 중 밀려 뒤 콘텐츠가 비치던 문제 해결(codex 진단 B안).
+   html:has(main.pd) 로 /post DOM 이 있을 때만 적용 → 다른 라우트(피드 등)엔 영향 없음.
+   피드 무한스크롤은 IntersectionObserver 라 bounce 에 의존하지 않아 안전. */
+html:has(main.pd) {
+  overscroll-behavior-y: none;
+}
+
 /* 작품 상세 — 에디토리얼 여백 + 글래스 카드 */
 .pd {
   max-width: 760px;
