@@ -11,25 +11,34 @@ const ICONS: Record<FeatureIcon, (p: { className?: string }) => React.ReactEleme
   layers: IconLayers,
 };
 
-/** 기능 소개 — 서비스가 무엇을 주는지. 라인 아이콘 + 에디토리얼 카드. */
+/** 기능 소개 — 에디토리얼 번호 행(zigzag 비대칭). 대형 인덱스 + 호버 인터랙션. */
 export function Features() {
   return (
     <section className="sec sec-features" aria-labelledby="features-title">
       <div className="sec-inner">
+        <p className="sec-eyebrow">
+          <span className="sec-eyebrow-rule" aria-hidden />
+          WHY VIBELAB
+        </p>
         <h2 id="features-title" className="sec-title">
           혼자 만들던 작업이, <span className="sec-accent">대화</span>가 됩니다
         </h2>
-        <div className="feat-grid">
+        <div className="feat-list">
           {FEATURES.map((f, i) => {
             const Icon = ICONS[f.icon];
             return (
-              <div key={f.title} className="feat-card" style={{ ['--i' as string]: i }}>
+              <article key={f.title} className="feat-row" style={{ ['--i' as string]: i }}>
+                <span className="feat-index" aria-hidden>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <span className="feat-icon" aria-hidden>
                   <Icon className="feat-icon-svg" />
                 </span>
-                <h3 className="feat-card-title">{f.title}</h3>
-                <p className="feat-card-body">{f.body}</p>
-              </div>
+                <div className="feat-text">
+                  <h3 className="feat-row-title">{f.title}</h3>
+                  <p className="feat-row-body">{f.body}</p>
+                </div>
+              </article>
             );
           })}
         </div>
@@ -43,15 +52,23 @@ export function HowItWorks() {
   return (
     <section className="sec sec-how" aria-labelledby="how-title">
       <div className="sec-inner">
+        <p className="sec-eyebrow">
+          <span className="sec-eyebrow-rule" aria-hidden />
+          HOW IT WORKS
+        </p>
         <h2 id="how-title" className="sec-title">
-          만들었다면, 보여줄 차례
+          만들었다면, <span className="sec-accent">보여줄</span> 차례
         </h2>
         <ol className="how-list">
-          {HOW_IT_WORKS.map((s) => (
-            <li key={s.step} className="how-item">
-              <span className="how-step">{s.step}</span>
-              <h3 className="how-item-title">{s.title}</h3>
-              <p className="how-item-body">{s.body}</p>
+          {HOW_IT_WORKS.map((s, i) => (
+            <li key={s.step} className="how-item" style={{ ['--i' as string]: i }}>
+              <span className="how-step" aria-hidden>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="how-text">
+                <h3 className="how-item-title">{s.title}</h3>
+                <p className="how-item-body">{s.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -69,8 +86,14 @@ export function FinalCTA() {
         VibeLab
       </span>
       <div className="sec-inner cta-inner">
+        <p className="cta-eyebrow">
+          <span className="cta-eyebrow-rule" aria-hidden />
+          START NOW
+        </p>
         <h2 id="cta-title" className="cta-title">
-          웹에서 시작하고, 앱으로 이어가세요
+          웹에서 시작하고,
+          <br />
+          앱으로 이어가세요
         </h2>
         <p className="cta-sub">
           작품 공유·탐색·좋아요·댓글·팔로우 — VibeLab의 모든 기능을 웹과 앱 어디서나 그대로.
