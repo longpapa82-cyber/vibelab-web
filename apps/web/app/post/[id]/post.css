@@ -116,11 +116,17 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  /* 자식 댓글이 어떤 이유로든 가로로 넘치지 않게 가드(가로 스크롤 방지). */
+  max-width: 100%;
+  overflow-x: clip;
 }
 .cm {
   display: flex;
   gap: 12px;
   border-radius: var(--radius);
+  /* 긴 내용이 flex 행을 밀어내 가로 overflow 를 만들지 않게. */
+  max-width: 100%;
+  min-width: 0;
   transition: background 0.4s var(--ease-out-expo);
 }
 /* 새로 등록된 댓글 하이라이트(등록 확인 쉽게) */

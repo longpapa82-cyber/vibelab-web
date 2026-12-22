@@ -15,8 +15,6 @@ const COMMENT_MAX = 1000;
 // 주소창 접힘/스크롤로 인한 작은 변화와 키보드 등장을 구분한다.
 const KEYBOARD_MIN_SHRINK = 150;
 
-// textarea 아래쪽이 키보드 위로 이 여백만큼만 떨어지도록 스크롤한다(작게 — 과한 스크롤 방지).
-const SCROLL_GAP = 8;
 
 export function CommentComposer({
   postId,
@@ -41,21 +39,6 @@ export function CommentComposer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /**
-   * 키보드 등장으로 가려진 textarea를 보이는 영역 안으로 스크롤할지 결정한다.
-   *
-   * @param textareaBottom  textarea 하단의 화면 기준 y좌표 (getBoundingClientRect().bottom)
-   * @param visibleBottom   키보드에 가리지 않은 '보이는 영역'의 하단 y좌표
-   *                        (visualViewport.offsetTop + visualViewport.height)
-   * @returns  스크롤이 필요하면 아래로 내려야 할 픽셀 수(양수), 필요 없으면 0.
-   */
-  function scrollAmountToReveal(textareaBottom: number, visibleBottom: number): number {
-    // textarea 하단이 보이는 영역에 실제로 가려졌을 때만 스크롤(이미 보이면 0 — 과한 스크롤 방지).
-    // 가려진 양만큼 + 작은 여백(SCROLL_GAP)만 내려 textarea 하단이 키보드 바로 위에 딱 붙게.
-    const hidden = textareaBottom - visibleBottom;
-    return hidden > 0 ? hidden + SCROLL_GAP : 0;
-  }
-
   function onViewportResize() {
     const vv = window.visualViewport;
     const ta = taRef.current;
@@ -64,10 +47,10 @@ export function CommentComposer({
     const shrink = baseHeightRef.current - vv.height;
     if (shrink < KEYBOARD_MIN_SHRINK) return;
 
-    const rect = ta.getBoundingClientRect();
-    const visibleBottom = vv.offsetTop + vv.height;
-    const delta = scrollAmountToReveal(rect.bottom, visibleBottom);
-    if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
+    // scrollIntoView(block:'nearest') = 요소가 보이도록 '최소한만' 스크롤.
+    // 이미 보이면 안 움직이고, 키보드에 가려졌으면 딱 보일 만큼만 올려 입력창이
+    // 키보드 바로 위에 붙게 한다(과한 스크롤로 화면 상단까지 올라가던 문제 제거).
+    ta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   // 모바일 키보드가 올라올 때 입력창이 가려지지 않게 —
