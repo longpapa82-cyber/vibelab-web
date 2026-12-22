@@ -84,7 +84,7 @@ export async function deletePostAction(postId: string): Promise<Result> {
   try {
     const { db, user } = await requireAuth();
     if (!user) return { ok: false, error: '로그인이 필요해요.' };
-    await deletePost(db, postId);
+    await deletePost(db, postId, user.id); // 본인 작품만 삭제(서버 소유권 가드)
     revalidatePath('/'); // 홈 피드에서 삭제된 작품 제거(필요). /post/{id} 는 삭제 후 404 라 재검증 불필요.
     return { ok: true };
   } catch (e) {
@@ -133,7 +133,7 @@ export async function deleteCommentAction(commentId: string, postId: string): Pr
   try {
     const { db, user } = await requireAuth();
     if (!user) return { ok: false, error: '로그인이 필요해요.' };
-    await deleteComment(db, commentId);
+    await deleteComment(db, commentId, user.id); // 본인 댓글만 삭제(서버 소유권 가드)
     return { ok: true };
   } catch (e) {
     return { ok: false, error: msg(e, '댓글 삭제에 실패했어요.') };

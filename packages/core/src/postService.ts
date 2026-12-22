@@ -166,6 +166,7 @@ export async function updatePost(
       thumbnail_url: nextThumb,
     })
     .eq('id', postId)
+    .eq('author_id', user.id) // 심층방어: 본인 작품만 수정(RLS 외 서버 레벨 소유권 가드)
     .select(POST_SELECT)
     .single();
   if (error) throw error;
@@ -173,14 +174,20 @@ export async function updatePost(
   return toPost(data as unknown as RawPost);
 }
 
-/** 작품 삭제(소유자/관리자 RLS). 삭제 후 Storage 고아 썸네일 정리(#26). */
-export async function deletePost(db: SupabaseClient, postId: string): Promise<void> {
+/**
+ * 작품 삭제 — ownerId(본인) 조건으로 서버 레벨 소유권 가드(RLS 외 심층방어).
+ * 썸네일 정리를 위해 본인 소유 행만 먼저 조회하고, 그 행이 있을 때만 삭제한다.
+ * (DELETE 는 RLS 로 0행 삭제돼도 error 가 없어 '성공'으로 응답하는 함정 → 조회로 소유 확인.)
+ */
+export async function deletePost(db: SupabaseClient, postId: string, ownerId: string): Promise<void> {
   const { data: row } = await db
     .from('posts')
     .select('thumbnail_url')
     .eq('id', postId)
+    .eq('author_id', ownerId)
     .maybeSingle();
-  const { error } = await db.from('posts').delete().eq('id', postId);
+  if (!row) throw new Error('삭제 권한이 없거나 이미 삭제된 작품이에요.');
+  const { error } = await db.from('posts').delete().eq('id', postId).eq('author_id', ownerId);
   if (error) throw error;
   await removeByUrl(db, (row as { thumbnail_url: string | null } | null)?.thumbnail_url ?? null);
 }
@@ -237,9 +244,9 @@ export async function addComment(
   return toComment(data as unknown as RawComment);
 }
 
-/** 댓글 삭제(본인/관리자 RLS 강제). */
-export async function deleteComment(db: SupabaseClient, commentId: string): Promise<void> {
-  const { error } = await db.from('comments').delete().eq('id', commentId);
+/** 댓글 삭제 — ownerId(본인) 조건으로 서버 레벨 소유권 가드(RLS 외 심층방어). */
+export async function deleteComment(db: SupabaseClient, commentId: string, ownerId: string): Promise<void> {
+  const { error } = await db.from('comments').delete().eq('id', commentId).eq('user_id', ownerId);
   if (error) throw error;
 }
 
