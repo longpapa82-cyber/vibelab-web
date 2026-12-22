@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -17,10 +18,13 @@ export const revalidate = 60; // ISR — 실시간성↔비용 균형(NFR-04)
 
 type Params = { params: Promise<{ id: string }> };
 
+// generateMetadata 와 PostPage 가 같은 요청에서 각각 getById 를 부르면 쿼리 2회.
+// React cache() 로 요청 범위 메모이제이션 → 2번째 호출은 네트워크 없이 캐시 반환.
+const getPostCached = cache((id: string) => createClient().then((db) => getById(db, id)));
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
-  const db = await createClient();
-  const post = await getById(db, id);
+  const post = await getPostCached(id);
   if (!post) return { title: 'VibeLab' };
 
   const desc = clip(post.tagline || `${post.maker}님이 바이브코딩으로 만든 작품`);
@@ -46,8 +50,9 @@ export default async function PostPage({ params }: Params) {
   const db = await createClient();
 
   // 작품·댓글·세션을 병렬 조회(직렬 대기 제거 → 로딩 체감 개선)
+  // getPostCached 로 generateMetadata 와 쿼리 공유(요청 범위 메모이제이션).
   const [post, comments, { data: { user } }] = await Promise.all([
-    getById(db, id),
+    getPostCached(id),
     listComments(db, id),
     db.auth.getUser(),
   ]);
@@ -61,10 +66,11 @@ export default async function PostPage({ params }: Params) {
   let likedCommentIds: string[] = [];
   if (user) {
     const commentIds = comments.map((c) => c.id);
+    // user.id 를 넘겨 각 함수 내부의 getUser() 원격 왕복 3회 제거(성능).
     const [voted, savedIds, likedComments] = await Promise.all([
-      votedSet(db, [id]),
-      savedSet(db, [id]),
-      likedCommentSet(db, commentIds),
+      votedSet(db, [id], user.id),
+      savedSet(db, [id], user.id),
+      likedCommentSet(db, commentIds, user.id),
     ]);
     liked = voted.has(id);
     saved = savedIds.has(id);

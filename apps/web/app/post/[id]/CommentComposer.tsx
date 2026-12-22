@@ -4,12 +4,19 @@
  * 댓글 작성 — 로그인 시 입력, 비로그인은 로그인 유도.
  * 작성 성공 시 onAdded 로 부모에 즉시 반영(낙관적, router.refresh 왕복 제거).
  */
-import { useState, useTransition } from 'react';
+import { useState, useRef, useTransition, useEffect } from 'react';
 import { useAuth } from '@/app/providers';
 import type { Comment } from '@vibelab/core/types';
 import { addCommentAction } from '@/app/(write)/actions';
 
 const COMMENT_MAX = 1000;
+
+// 키보드가 떴다고 판단하는 최소 뷰포트 축소량(px).
+// 주소창 접힘/스크롤로 인한 작은 변화와 키보드 등장을 구분한다.
+const KEYBOARD_MIN_SHRINK = 150;
+
+// textarea 아래쪽이 키보드 위로 이 여백만큼 떨어지도록 스크롤한다.
+const SCROLL_GAP = 16;
 
 export function CommentComposer({
   postId,
@@ -22,6 +29,63 @@ export function CommentComposer({
   const [body, setBody] = useState('');
   const [error, setError] = useState('');
   const [pending, startTransition] = useTransition();
+  const taRef = useRef<HTMLTextAreaElement>(null);
+  // 포커스 당시의 레이아웃 뷰포트 높이 — 키보드 등장으로 얼마나 줄었는지 비교 기준.
+  const baseHeightRef = useRef(0);
+
+  // visualViewport 리스너는 언마운트 시 반드시 해제(중복 등록·누수 방지).
+  useEffect(() => {
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+    if (!vv) return;
+    return () => vv.removeEventListener('resize', onViewportResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /**
+   * 키보드 등장으로 가려진 textarea를 보이는 영역 안으로 스크롤할지 결정한다.
+   *
+   * @param textareaBottom  textarea 하단의 화면 기준 y좌표 (getBoundingClientRect().bottom)
+   * @param visibleBottom   키보드에 가리지 않은 '보이는 영역'의 하단 y좌표
+   *                        (visualViewport.offsetTop + visualViewport.height)
+   * @returns  스크롤이 필요하면 아래로 내려야 할 픽셀 수(양수), 필요 없으면 0.
+   */
+  function scrollAmountToReveal(textareaBottom: number, visibleBottom: number): number {
+    // textarea 하단이 보이는 영역 하단보다 아래면 가려진 상태.
+    // 가려진 양(textareaBottom - visibleBottom)에 여백을 더해 스크롤.
+    const hidden = textareaBottom - visibleBottom;
+    return hidden > -SCROLL_GAP ? Math.max(0, hidden + SCROLL_GAP) : 0;
+  }
+
+  function onViewportResize() {
+    const vv = window.visualViewport;
+    const ta = taRef.current;
+    if (!vv || !ta) return;
+    // 키보드 등장 판별: 포커스 기준 높이 대비 의미있게 줄었는가.
+    const shrink = baseHeightRef.current - vv.height;
+    if (shrink < KEYBOARD_MIN_SHRINK) return;
+
+    const rect = ta.getBoundingClientRect();
+    const visibleBottom = vv.offsetTop + vv.height;
+    const delta = scrollAmountToReveal(rect.bottom, visibleBottom);
+    if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
+  }
+
+  // 모바일 키보드가 올라올 때 입력창이 가려지지 않게 —
+  // 포커스 시점 뷰포트 높이를 기준으로 잡고, 키보드 등장(resize)을 감지해 스크롤.
+  function onFocus() {
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+    if (!vv) {
+      // visualViewport 미지원(구형 브라우저) 폴백: 기존 방식 유지.
+      setTimeout(() => {
+        taRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+      return;
+    }
+    baseHeightRef.current = vv.height;
+    // 리스너를 중복 없이 한 번만 등록(제거 후 재등록).
+    vv.removeEventListener('resize', onViewportResize);
+    vv.addEventListener('resize', onViewportResize);
+  }
 
   if (!user) {
     return (
@@ -53,8 +117,10 @@ export function CommentComposer({
   return (
     <form onSubmit={submit} style={{ marginBottom: '1.25rem' }}>
       <textarea
+        ref={taRef}
         value={body}
         onChange={(e) => setBody(e.target.value)}
+        onFocus={onFocus}
         maxLength={COMMENT_MAX}
         rows={2}
         placeholder="댓글을 남겨보세요"

@@ -259,17 +259,22 @@ export async function toggleCommentLike(
   if (result.error) throw result.error;
 }
 
-/** 내가 좋아요한 postId 집합(viewer 오버레이, 앱 fetchVotedIds). 배치 1회 조회. */
-export async function votedSet(db: SupabaseClient, postIds: string[]): Promise<Set<string>> {
+/**
+ * 내가 좋아요한 postId 집합(viewer 오버레이, 앱 fetchVotedIds). 배치 1회 조회.
+ * userId 가 주어지면 getUser() 원격 왕복을 생략(호출부가 이미 세션을 알 때 — 성능).
+ */
+export async function votedSet(
+  db: SupabaseClient,
+  postIds: string[],
+  userId?: string,
+): Promise<Set<string>> {
   if (postIds.length === 0) return new Set();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) return new Set();
+  const uid = userId ?? (await db.auth.getUser()).data.user?.id;
+  if (!uid) return new Set();
   const { data, error } = await db
     .from('likes')
     .select('post_id')
-    .eq('user_id', user.id)
+    .eq('user_id', uid)
     .in('post_id', postIds);
   if (error) throw error;
   return new Set((data ?? []).map((r: { post_id: string }) => r.post_id));
@@ -322,36 +327,43 @@ export async function listFollowing(db: SupabaseClient): Promise<Post[]> {
   return ((data ?? []) as unknown as RawPost[]).map(toPost);
 }
 
-/** 내가 좋아요한 commentId 집합(viewer 오버레이, 앱 fetchLikedCommentIds). 배치 1회. */
+/**
+ * 내가 좋아요한 commentId 집합(viewer 오버레이, 앱 fetchLikedCommentIds). 배치 1회.
+ * userId 가 주어지면 getUser() 원격 왕복을 생략(호출부가 이미 세션을 알 때 — 성능).
+ */
 export async function likedCommentSet(
   db: SupabaseClient,
   commentIds: string[],
+  userId?: string,
 ): Promise<Set<string>> {
   if (commentIds.length === 0) return new Set();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) return new Set();
+  const uid = userId ?? (await db.auth.getUser()).data.user?.id;
+  if (!uid) return new Set();
   const { data, error } = await db
     .from('comment_likes')
     .select('comment_id')
-    .eq('user_id', user.id)
+    .eq('user_id', uid)
     .in('comment_id', commentIds);
   if (error) throw error;
   return new Set((data ?? []).map((r: { comment_id: string }) => r.comment_id));
 }
 
-/** 내가 저장한 postId 집합(viewer 오버레이). 배치 1회 조회. */
-export async function savedSet(db: SupabaseClient, postIds: string[]): Promise<Set<string>> {
+/**
+ * 내가 저장한 postId 집합(viewer 오버레이). 배치 1회 조회.
+ * userId 가 주어지면 getUser() 원격 왕복을 생략(호출부가 이미 세션을 알 때 — 성능).
+ */
+export async function savedSet(
+  db: SupabaseClient,
+  postIds: string[],
+  userId?: string,
+): Promise<Set<string>> {
   if (postIds.length === 0) return new Set();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) return new Set();
+  const uid = userId ?? (await db.auth.getUser()).data.user?.id;
+  if (!uid) return new Set();
   const { data, error } = await db
     .from('saves')
     .select('post_id')
-    .eq('user_id', user.id)
+    .eq('user_id', uid)
     .in('post_id', postIds);
   if (error) throw error;
   return new Set((data ?? []).map((r: { post_id: string }) => r.post_id));

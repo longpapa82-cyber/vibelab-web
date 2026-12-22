@@ -61,11 +61,8 @@ function CommentRow({
   }
 
   function handleDelete() {
-    // confirm 은 지원 시에만(모바일 인앱 브라우저서 무시될 수 있어 삭제를 막지 않음)
-    if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
-      if (!window.confirm('댓글을 삭제할까요?')) return;
-    }
-    // 부모가 낙관적으로 즉시 제거 + 서버 실패 시 복원(모바일 반응성 확보)
+    // confirm 제거 — 모바일 인앱 브라우저서 confirm 이 무시/차단돼 삭제가 '무반응'으로 보이는 문제.
+    // 파괴적이지만 낙관적 복원(서버 실패 시 되돌림)이 있어 즉시 삭제가 안전·반응성↑.
     onDelete?.(c.id, () => deleteCommentAction(c.id, postId));
   }
 

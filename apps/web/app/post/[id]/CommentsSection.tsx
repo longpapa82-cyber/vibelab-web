@@ -43,6 +43,14 @@ export function CommentsSection({
   function onDelete(id: string, run: () => Promise<{ ok: boolean }>) {
     const snapshot = comments;
     setComments((prev) => prev.filter((c) => c.id !== id));
+    // 삭제로 콘텐츠가 짧아지면 스크롤 위치가 문서 끝보다 아래로 남아 하단 여백이 생긴다.
+    // DOM 반영 후(다음 프레임) 끝을 넘어선 스크롤이면 끝으로 당겨 여백 제거.
+    requestAnimationFrame(() => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY > maxScroll) {
+        window.scrollTo({ top: Math.max(0, maxScroll), behavior: 'smooth' });
+      }
+    });
     run().then((res) => {
       if (!res.ok) setComments(snapshot); // 실패 시 복원
     });

@@ -26,6 +26,19 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(errorUrl);
   }
 
+  // 비로그인 공개열람 가속 — 세션 쿠키가 하나도 없으면 확실한 비로그인.
+  // 공개 읽기 경로면 getUser() 원격 왕복·needsConsent RPC 를 통째로 생략하고 즉시 통과.
+  // (로그인 사용자=쿠키 있음은 100% 아래 기존 경로를 타므로 세션 갱신·동의 게이트 그대로.)
+  const earlyPath = request.nextUrl.pathname;
+  const PUBLIC_READ = ['/', '/explore', '/search', '/post', '/u', '/health'];
+  const isPublicRead = PUBLIC_READ.some(
+    (p) => p === earlyPath || earlyPath.startsWith(p + '/') || earlyPath.startsWith(p + '?'),
+  );
+  const hasSessionCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token'));
+  if (isPublicRead && !hasSessionCookie) return response;
+
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
@@ -82,8 +95,9 @@ function redirectWithCookies(
 }
 
 export const config = {
-  // 정적 자산 제외 — 나머지 모든 경로에서 세션 갱신.
+  // 정적 자산 + .well-known 제외 — 나머지 모든 경로에서 세션 갱신.
+  // .well-known(AASA)은 Apple 이 리다이렉트/가공을 불허하므로 미들웨어를 반드시 우회(직접 200 JSON).
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp|gif|ico)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|\\.well-known|.*\\.(?:svg|png|jpg|jpeg|webp|gif|ico)$).*)',
   ],
 };
