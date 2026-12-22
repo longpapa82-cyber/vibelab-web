@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FEATURES, HOW_IT_WORKS, SITE, type FeatureIcon } from '@/lib/site-content';
+import { FEATURES, HOW_IT_WORKS, SITE, BUSINESS, type FeatureIcon } from '@/lib/site-content';
 import { StoreBadges } from './StoreBadges';
 import { IconAudience, IconSpark, IconTrophy, IconLayers } from './icons';
 import './sections.css';
@@ -111,7 +111,7 @@ export function FinalCTA() {
   );
 }
 
-/** 푸터 — 소개·법적 링크·앱 배지. */
+/** 푸터 — 소개·법적 링크·사업자 정보·앱 배지. */
 export function Footer() {
   return (
     <footer className="ft">
@@ -126,7 +126,18 @@ export function Footer() {
           <Link href="/terms">이용약관</Link>
           <Link href="/privacy">개인정보처리방침</Link>
         </nav>
-        <p className="ft-copy">© 2026 에이아이소프트 · {SITE.name}</p>
+        <div className="ft-biz">
+          <p className="ft-biz-line">
+            {BUSINESS.company} · 대표 {BUSINESS.ceo} · 사업자등록번호 {BUSINESS.regNo}
+          </p>
+          <p className="ft-biz-line">
+            문의:{' '}
+            <a href={`mailto:${BUSINESS.email}`} className="ft-biz-mail">
+              {BUSINESS.email}
+            </a>
+          </p>
+          <p className="ft-copy">© 2026 {BUSINESS.company}. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );

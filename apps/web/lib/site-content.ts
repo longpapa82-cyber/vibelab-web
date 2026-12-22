@@ -11,6 +11,14 @@ export const SITE = {
     '바이브코딩으로 만든 웹·앱을 세상에 보여주세요. 투표와 댓글로 소통하고, 오늘의 랭킹에 도전하세요. AI 시대의 메이커를 위한 쇼케이스 커뮤니티.',
 } as const;
 
+// 사업자 정보(전자상거래법 신원정보 표시) — 에이아이소프트 타 서비스와 일관.
+export const BUSINESS = {
+  company: '에이아이소프트',
+  ceo: '박훈재',
+  regNo: '411-18-92743',
+  email: 'longpapa82@gmail.com',
+} as const;
+
 type StoreStatus = 'live' | 'coming-soon';
 interface Store {
   url: string;

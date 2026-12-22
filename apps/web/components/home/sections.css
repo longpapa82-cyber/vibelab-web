@@ -455,11 +455,29 @@
 .ft-links a:hover {
   color: var(--color-accent);
 }
-.ft-copy {
+/* 사업자 정보 블록 */
+.ft-biz {
   width: 100%;
-  color: var(--color-ink-faint);
-  font-size: 0.8rem;
-  margin: 0;
-  padding-top: 8px;
+  padding-top: 14px;
+  margin-top: 6px;
   border-top: 1px solid var(--color-border);
+}
+.ft-biz-line {
+  color: var(--color-ink-faint);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  margin: 0 0 2px;
+}
+.ft-biz-mail {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+.ft-biz-mail:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.ft-copy {
+  color: var(--color-ink-faint);
+  font-size: 0.78rem;
+  margin: 8px 0 0;
 }
