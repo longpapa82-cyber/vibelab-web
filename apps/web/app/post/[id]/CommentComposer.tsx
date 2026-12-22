@@ -15,8 +15,8 @@ const COMMENT_MAX = 1000;
 // 주소창 접힘/스크롤로 인한 작은 변화와 키보드 등장을 구분한다.
 const KEYBOARD_MIN_SHRINK = 150;
 
-// textarea 아래쪽이 키보드 위로 이 여백만큼 떨어지도록 스크롤한다.
-const SCROLL_GAP = 16;
+// textarea 아래쪽이 키보드 위로 이 여백만큼만 떨어지도록 스크롤한다(작게 — 과한 스크롤 방지).
+const SCROLL_GAP = 8;
 
 export function CommentComposer({
   postId,
@@ -50,10 +50,10 @@ export function CommentComposer({
    * @returns  스크롤이 필요하면 아래로 내려야 할 픽셀 수(양수), 필요 없으면 0.
    */
   function scrollAmountToReveal(textareaBottom: number, visibleBottom: number): number {
-    // textarea 하단이 보이는 영역 하단보다 아래면 가려진 상태.
-    // 가려진 양(textareaBottom - visibleBottom)에 여백을 더해 스크롤.
+    // textarea 하단이 보이는 영역에 실제로 가려졌을 때만 스크롤(이미 보이면 0 — 과한 스크롤 방지).
+    // 가려진 양만큼 + 작은 여백(SCROLL_GAP)만 내려 textarea 하단이 키보드 바로 위에 딱 붙게.
     const hidden = textareaBottom - visibleBottom;
-    return hidden > -SCROLL_GAP ? Math.max(0, hidden + SCROLL_GAP) : 0;
+    return hidden > 0 ? hidden + SCROLL_GAP : 0;
   }
 
   function onViewportResize() {

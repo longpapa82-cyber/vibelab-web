@@ -162,6 +162,9 @@
 }
 .cm-body {
   flex: 1;
+  /* flex 자식 기본 min-width:auto 는 긴 내용이 축소를 거부해 부모를 밀어낸다(가로 overflow).
+     0 으로 낮춰 cm-text 가 컨테이너 안에서 줄바꿈되게 한다. */
+  min-width: 0;
 }
 .cm-head {
   display: flex;
@@ -180,6 +183,10 @@
   margin: 2px 0 0;
   line-height: 1.55;
   font-size: 0.95rem;
+  /* 공백 없는 긴 문자열(URL·연속 영문)도 컨테이너 안에서 강제 줄바꿈 — 가로 넘침·잘림 방지.
+     전역 word-break:keep-all(한글 줄바꿈 방지)을 이 요소에서만 완화. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .cm-likes {
   color: var(--color-like);
@@ -214,7 +221,36 @@
 .cm-del:hover {
   color: var(--color-like);
 }
+/* 빈 상태 — 텍스트 한 줄 대신 아이콘+2단 위계 카드(목업 느낌 제거). */
 .cm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 2.25rem 1.25rem;
+  background: var(--color-sunk);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.cm-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-wash);
+  color: var(--color-accent);
+}
+.cm-empty-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.cm-empty-sub {
+  font-size: 0.88rem;
   color: var(--color-ink-faint);
 }
 /* 비로그인 댓글 유도 — 텍스트 아닌 디자인된 카드+버튼 */
