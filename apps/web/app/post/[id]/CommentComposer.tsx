@@ -1,17 +1,23 @@
 'use client';
 
 /**
- * 댓글 작성 — 로그인 시 입력, 비로그인은 로그인 유도. 작성 후 router.refresh 로 목록 갱신.
+ * 댓글 작성 — 로그인 시 입력, 비로그인은 로그인 유도.
+ * 작성 성공 시 onAdded 로 부모에 즉시 반영(낙관적, router.refresh 왕복 제거).
  */
 import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/providers';
+import type { Comment } from '@vibelab/core/types';
 import { addCommentAction } from '@/app/(write)/actions';
 
 const COMMENT_MAX = 1000;
 
-export function CommentComposer({ postId }: { postId: string }) {
-  const router = useRouter();
+export function CommentComposer({
+  postId,
+  onAdded,
+}: {
+  postId: string;
+  onAdded?: (c: Comment) => void;
+}) {
   const { user } = useAuth();
   const [body, setBody] = useState('');
   const [error, setError] = useState('');
@@ -35,10 +41,10 @@ export function CommentComposer({ postId }: { postId: string }) {
     if (!text) return;
     startTransition(async () => {
       const res = await addCommentAction(postId, text);
-      if (res.ok) {
+      if (res.ok && res.data) {
         setBody('');
-        router.refresh(); // 서버 컴포넌트 댓글 목록 재조회
-      } else {
+        onAdded?.(res.data); // 서버가 반환한 실제 댓글을 즉시 목록에 반영
+      } else if (!res.ok) {
         setError(res.error);
       }
     });

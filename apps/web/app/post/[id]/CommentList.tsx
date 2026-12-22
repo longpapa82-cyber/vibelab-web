@@ -18,10 +18,12 @@ function CommentRow({
   c,
   postId,
   likedInit,
+  onDeleted,
 }: {
   c: Comment;
   postId: string;
   likedInit: boolean;
+  onDeleted?: (id: string) => void;
 }) {
   const router = useRouter();
   const { user } = useAuth();
@@ -61,7 +63,7 @@ function CommentRow({
     if (!confirm('댓글을 삭제할까요?')) return;
     startTransition(async () => {
       const res = await deleteCommentAction(c.id, postId);
-      if (res.ok) router.refresh();
+      if (res.ok) onDeleted?.(c.id); // 즉시 목록에서 제거(router.refresh 왕복 제거)
     });
   }
 
@@ -108,10 +110,12 @@ export function CommentList({
   comments,
   postId,
   likedIds,
+  onDeleted,
 }: {
   comments: Comment[];
   postId: string;
   likedIds: string[];
+  onDeleted?: (id: string) => void;
 }) {
   const likedSet = new Set(likedIds);
   if (comments.length === 0) {
@@ -120,7 +124,13 @@ export function CommentList({
   return (
     <ul className="cm-list">
       {comments.map((c) => (
-        <CommentRow key={c.id} c={c} postId={postId} likedInit={likedSet.has(c.id)} />
+        <CommentRow
+          key={c.id}
+          c={c}
+          postId={postId}
+          likedInit={likedSet.has(c.id)}
+          onDeleted={onDeleted}
+        />
       ))}
     </ul>
   );

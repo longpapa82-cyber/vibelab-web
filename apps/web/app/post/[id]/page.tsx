@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { ORIGIN, APP_STORE_ID, FALLBACK_OG } from '@/lib/site';
+import { ORIGIN, FALLBACK_OG } from '@/lib/site';
 import { getById, votedSet, savedSet, likedCommentSet } from '@vibelab/core/postService';
 import { listComments } from '@vibelab/core/commentService';
 import { clip, safeUrl, safeJsonLd } from '@vibelab/core/seo';
-import { CommentList } from './CommentList';
+import { CommentsSection } from './CommentsSection';
 import { PostActions } from './PostActions';
-import { CommentComposer } from './CommentComposer';
 import { PostMenu } from './PostMenu';
 import './post.css';
 import './post-actions.css';
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `${ORIGIN}/post/${post.id}`,
     },
     twitter: { card: 'summary_large_image', title: post.title, description: desc, images: [ogImg] },
-    other: { 'apple-itunes-app': `app-id=${APP_STORE_ID}` }, // Smart App Banner
+    // Smart App Banner(apple-itunes-app) 제거 — 웹에서 그대로 이용(앱 유도 배너 X).
     alternates: { canonical: `${ORIGIN}/post/${post.id}` },
   };
 }
@@ -125,9 +124,11 @@ export default async function PostPage({ params }: Params) {
       </article>
 
       <section className="pd-comments" aria-label="댓글">
-        <h2 className="pd-comments-title">댓글 {comments.length}</h2>
-        <CommentComposer postId={post.id} />
-        <CommentList comments={comments} postId={post.id} likedIds={likedCommentIds} />
+        <CommentsSection
+          postId={post.id}
+          initialComments={comments}
+          likedIds={likedCommentIds}
+        />
       </section>
     </main>
   );
