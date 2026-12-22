@@ -115,31 +115,20 @@
 }
 /* 고정 상태 — 스크롤 추측 없이 레이아웃으로 키보드 위에 붙여, 가려짐/과한 간격 양극단을 원천 제거.
    bottom 은 JS 가 visualViewport 로 구한 키보드 높이로 인라인 지정. */
+/* 바를 화면 맨 아래(bottom:0)에 붙이고 배경이 바닥까지 꽉 차게 한다.
+   키보드 높이는 JS 가 padding-bottom 인라인으로 적용해 입력 내용만 키보드 위로 올림.
+   → 배경이 항상 바닥까지 불투명이라 스크롤로 아래 틈이 생기지 않음(::after 방식의 어긋남 제거). */
 .cm-composer--pinned {
   position: fixed;
   left: 0;
   right: 0;
+  bottom: 0;
   z-index: 50;
   margin: 0;
-  /* 입력창 위아래를 넉넉히 덮어 뒤 콘텐츠(제목·태그)가 바 주변으로 비치지 않게. */
-  padding: 14px var(--space-gutter) calc(12px + env(safe-area-inset-bottom));
-  /* 불투명 배경(변수 미해석 등 대비해 흰색 직접 지정) — 뒤 비침 방지. */
+  padding: 14px var(--space-gutter) 12px;
   background: #ffffff;
   border-top: 1px solid var(--color-border);
-  /* 위쪽으로 그림자를 넓게 줘 바와 콘텐츠 경계를 명확히(비침 느낌 제거). */
   box-shadow: 0 -10px 30px -8px rgb(15 18 25 / 0.18);
-}
-/* 고정 바 바로 아래(키보드 전까지) 틈이 보이지 않게 — 바 하단에서 화면 끝까지 흰색 연장.
-   bottom:bottomOffset 로 바가 키보드 윗면에 떠 있을 때 그 아래 좁은 띠의 뒤 콘텐츠를 가린다. */
-.cm-composer--pinned::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 100vh;
-  background: #ffffff;
-  pointer-events: none;
 }
 .cm-input {
   width: 100%;

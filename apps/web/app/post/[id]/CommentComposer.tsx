@@ -122,7 +122,9 @@ export function CommentComposer({
         ref={formRef}
         onSubmit={submit}
         className={pinned ? 'cm-composer cm-composer--pinned' : 'cm-composer'}
-        style={pinned ? { bottom: bottomOffset } : undefined}
+        // 바는 bottom:0(배경 바닥까지 꽉 참), 키보드 높이는 padding-bottom 으로 내용만 위로.
+        // CSS 기본 padding-bottom 12px + 키보드 높이(bottomOffset).
+        style={pinned ? { paddingBottom: 12 + bottomOffset } : undefined}
       >
         <textarea
           ref={taRef}
