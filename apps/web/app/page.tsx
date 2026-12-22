@@ -5,12 +5,12 @@
  */
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { listPage, listFollowing } from '@vibelab/core/postService';
 import { Feed } from '@/components/Feed';
 import { MasonryGrid } from '@/components/MasonryGrid';
 import { FeedTabs } from '@/components/home/FeedTabs';
+import { FeedHeader } from '@/components/home/FeedHeader';
 import { EmptyState } from '@/components/EmptyState';
 import { Landing } from '@/components/home/Landing';
 import { Footer } from '@/components/home/Sections';
@@ -48,30 +48,7 @@ export default async function Home({
       <>
         <main style={{ maxWidth: 1100, margin: '0 auto', padding: 'var(--space-gutter)' }}>
           <AppInstallBanner />
-          <header style={{ margin: '0.5rem 0 1.25rem' }}>
-            <h1
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'var(--text-headline)',
-                letterSpacing: '-0.02em',
-                margin: 0,
-              }}
-            >
-              {isFollowing ? '팔로잉' : '오늘의 작품'}
-            </h1>
-            <p style={{ color: 'var(--color-ink-soft)', margin: '0.3em 0 0' }}>
-              {isFollowing ? (
-                '내가 팔로우한 메이커들의 새 작품이에요.'
-              ) : (
-                <>
-                  새 작품을 구경하고, 마음에 들면 응원해주세요.{' '}
-                  <Link href="/submit" style={{ color: 'var(--color-accent)', fontWeight: 600 }}>
-                    내 작품 올리기 →
-                  </Link>
-                </>
-              )}
-            </p>
-          </header>
+          <FeedHeader isFollowing={isFollowing} />
 
           {/* useSearchParams 사용 — Next 15 prerender 시 CSR bailout 을 Suspense 로 경계화(공식 권고) */}
           <Suspense fallback={<div className="feed-tabs-skeleton" aria-hidden />}>
