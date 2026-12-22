@@ -11,6 +11,10 @@ html {
   /* 스크롤바 유무와 무관하게 항상 공간 예약 — 페이지 이동 시 가운데정렬 콘텐츠가
      좌우로 점프하는 레이아웃 시프트 방지(짧은 폼 페이지↔긴 피드 페이지). */
   scrollbar-gutter: stable;
+  /* 가로 스크롤 원천 차단 — full-width 입력의 포커스 outline(outline-offset)이
+     뷰포트를 살짝 넘겨 iOS 하단에 가로 스크롤바가 뜨던 문제 제거.
+     clip 은 hidden 과 달리 스크롤 컨테이너를 만들지 않아 position:sticky 를 깨지 않음. */
+  overflow-x: clip;
 }
 
 body {

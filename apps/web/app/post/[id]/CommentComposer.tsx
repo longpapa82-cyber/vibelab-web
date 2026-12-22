@@ -134,6 +134,9 @@ export function CommentComposer({
           borderRadius: 'var(--radius)',
           resize: 'vertical',
           letterSpacing: 0,
+          // 포커스 outline 을 요소 안쪽에 그려 full-width 입력이 뷰포트를 넘기지 않게
+          // (전역 :focus-visible 의 outline-offset:3px 가 가로 overflow 를 유발하던 문제).
+          outlineOffset: '-2px',
         }}
       />
       {error ? <p className="auth-error">{error}</p> : null}
