@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { useRef } from 'react';
 import type { Post } from '@vibelab/core/types';
 import './featured.css';
 
@@ -6,10 +9,45 @@ function initial(name: string): string {
   return (name.trim()[0] ?? '?').toUpperCase();
 }
 
-/** 대표 작품 대형 카드 — 그라데이션 scrim + 제목 오버레이(앱 featured 재현). */
+const MAX_DEG = 5; // 최대 기울임(과하지 않게)
+
+/** 대표 작품 대형 카드 — scrim+제목 오버레이 + 마우스 추적 3D 틸트(촉각 깊이). */
 export function FeaturedCard({ post }: { post: Post }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const raf = useRef<number | null>(null);
+
+  function onMove(e: React.PointerEvent<HTMLAnchorElement>) {
+    if (e.pointerType !== 'mouse') return; // 터치 제외
+    const el = ref.current;
+    if (!el) return;
+    if (raf.current) cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', `${px * MAX_DEG}deg`);
+      el.style.setProperty('--rx', `${-py * MAX_DEG}deg`);
+      el.style.setProperty('--s', '1.012');
+    });
+  }
+
+  function reset() {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--s', '1');
+  }
+
   return (
-    <Link href={`/post/${post.id}`} className="fc" aria-label={post.title}>
+    <Link
+      ref={ref}
+      href={`/post/${post.id}`}
+      className="fc"
+      aria-label={post.title}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+    >
       <div className="fc-media">
         {post.img ? (
           // eslint-disable-next-line @next/next/no-img-element

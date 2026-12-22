@@ -15,12 +15,15 @@
     border-color var(--duration-fast) var(--ease-out-expo);
 }
 .pc:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-e2);
+  transform: translateY(-5px);
+  box-shadow:
+    0 2px 6px rgba(16, 24, 40, 0.06),
+    0 18px 40px -12px rgba(16, 24, 40, 0.18);
   border-color: var(--color-border-hi);
 }
 .pc:active {
-  transform: translateY(-1px) scale(0.995);
+  transform: translateY(-2px) scale(0.993);
+  transition-duration: 80ms;
 }
 
 .pc-thumb {
@@ -34,6 +37,34 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.5s var(--ease-out-expo); /* 이미지 줌 */
+}
+.pc:hover .pc-thumb img {
+  transform: scale(1.06);
+}
+.pc-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    color-mix(in oklab, var(--color-ink) 20%, transparent)
+  );
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out-expo);
+  pointer-events: none;
+}
+.pc:hover .pc-thumb::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-thumb img {
+    transition: none;
+  }
+  .pc:hover .pc-thumb img {
+    transform: none;
+  }
 }
 /* 썸네일 없을 때 브랜드 플레이스홀더(가짜 사진 금지) */
 .pc-ph {

@@ -8,22 +8,45 @@
   color: inherit;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-e2);
-  transition: transform var(--duration-fast) var(--ease-out-expo), box-shadow var(--duration-fast);
+  /* 3D 틸트 — JS 훅이 --rx/--ry/--s 를 설정(마우스 추적). 기본값은 평면. */
+  --rx: 0deg;
+  --ry: 0deg;
+  --s: 1;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease-out-expo), box-shadow var(--duration-normal);
+  will-change: transform;
 }
 .fc:hover {
-  transform: translateY(-3px);
   box-shadow: var(--shadow-e3);
 }
 .fc-media {
   position: relative;
   aspect-ratio: 16 / 9;
   background: var(--color-sunk);
+  overflow: hidden; /* 이미지 줌 클립(CLS 0) */
 }
 .fc-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.fc:hover .fc-media img {
+  transform: scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc {
+    transform: none !important;
+    transition: box-shadow var(--duration-normal);
+  }
+  .fc-media img {
+    transition: none;
+  }
+  .fc:hover .fc-media img {
+    transform: none;
+  }
 }
 .fc-ph {
   width: 100%;

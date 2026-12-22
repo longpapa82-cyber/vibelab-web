@@ -42,12 +42,16 @@
   }
 }
 .mt:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-e2);
+  transform: translateY(-5px);
+  /* 다층 섀도 — 깊이감(가까운 선명 + 먼 확산) */
+  box-shadow:
+    0 2px 6px rgba(16, 24, 40, 0.06),
+    0 18px 40px -12px rgba(16, 24, 40, 0.18);
   border-color: var(--color-border-hi);
 }
 .mt:active {
-  transform: translateY(-1px) scale(0.995);
+  transform: translateY(-2px) scale(0.993);
+  transition-duration: 80ms;
 }
 @keyframes mt-in {
   from {
@@ -77,6 +81,36 @@
   height: 100%;
   object-fit: cover; /* 비율 넘침은 크롭 */
   display: block;
+  /* 이미지 줌 — overflow:hidden 프레임 내 확대(그리드 시프트 없음, CLS 0) */
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.mt:hover .mt-thumb img {
+  transform: scale(1.06);
+}
+/* 호버 틴트 — 썸네일 위 미세 그라데이션 페이드인(깊이) */
+.mt-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    color-mix(in oklab, var(--color-ink) 22%, transparent)
+  );
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out-expo);
+  pointer-events: none;
+}
+.mt:hover .mt-thumb::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-thumb img {
+    transition: none;
+  }
+  .mt:hover .mt-thumb img {
+    transform: none;
+  }
 }
 .mt-ph {
   width: 100%;
