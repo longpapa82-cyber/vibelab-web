@@ -30,6 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="ko">
       <body>
+        <div className="scroll-progress" aria-hidden />
         <AuthProvider initialUser={user}>
           <NavBar />
           {children}

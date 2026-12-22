@@ -122,3 +122,40 @@ p {
     animation-duration: 1.4s;
   }
 }
+
+/* 스크롤 진행 바 — 페이지 상단, 스크롤에 따라 차오름.
+   CSS scroll-driven(animation-timeline: scroll()) = JS 0. 미지원 브라우저는 숨김. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-violet, #8b5cf6));
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress-grow linear;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+/* 미지원 브라우저·reduced-motion 에선 바를 숨김(없어도 무방한 장식) */
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}

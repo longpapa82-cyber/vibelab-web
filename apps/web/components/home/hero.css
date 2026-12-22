@@ -4,6 +4,17 @@
   padding: clamp(3.5rem, 2.5rem + 9vw, 8rem) var(--space-gutter) clamp(3rem, 2rem + 5vw, 6rem);
   background: var(--color-bg);
 }
+/* 필름 그레인 — SVG noise 로 인쇄물 질감(미세). 외부 이미지 없음. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 /* 스크롤 쇼케이스 켜지면 보조 글로우 제거(배경이 이미 풍부) */
 .hero-showcase-on::after {
   display: none;
