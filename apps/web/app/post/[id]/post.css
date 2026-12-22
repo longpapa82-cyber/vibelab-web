@@ -109,6 +109,58 @@
   font-size: 1.2rem;
   margin: 0 0 1rem;
 }
+/* 댓글 작성 폼 — 기본은 흐름 배치, 포커스(키보드 등장) 시 키보드 바로 위에 고정. */
+.cm-composer {
+  margin-bottom: 1.25rem;
+}
+/* 고정 상태 — 스크롤 추측 없이 레이아웃으로 키보드 위에 붙여, 가려짐/과한 간격 양극단을 원천 제거.
+   bottom 은 JS 가 visualViewport 로 구한 키보드 높이로 인라인 지정. */
+.cm-composer--pinned {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 10px var(--space-gutter) calc(10px + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -6px 20px -12px rgb(0 0 0 / 0.25);
+}
+.cm-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-hi);
+  border-radius: var(--radius);
+  resize: vertical;
+  letter-spacing: 0;
+  /* 포커스 outline 을 안쪽에 그려 full-width 입력이 뷰포트를 넘기지 않게(가로 overflow 방지). */
+  outline-offset: -2px;
+}
+/* 고정 상태에선 textarea 높이를 1줄로 낮춰(resize 금지) 작은 화면서도 키보드 위에 깔끔히. */
+.cm-composer--pinned .cm-input {
+  resize: none;
+}
+.cm-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.cm-submit {
+  background: var(--color-solid-btn);
+  color: var(--color-white);
+  font-weight: 600;
+  padding: 9px 18px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.cm-submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .cm-list {
   list-style: none;
   padding: 0;

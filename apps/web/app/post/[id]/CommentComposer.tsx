@@ -11,10 +11,8 @@ import { addCommentAction } from '@/app/(write)/actions';
 
 const COMMENT_MAX = 1000;
 
-// 키보드가 떴다고 판단하는 최소 뷰포트 축소량(px).
-// 주소창 접힘/스크롤로 인한 작은 변화와 키보드 등장을 구분한다.
+// 키보드가 떴다고 판단하는 최소 뷰포트 축소량(px) — 주소창 접힘 등 작은 변화와 구분.
 const KEYBOARD_MIN_SHRINK = 150;
-
 
 export function CommentComposer({
   postId,
@@ -28,46 +26,41 @@ export function CommentComposer({
   const [error, setError] = useState('');
   const [pending, startTransition] = useTransition();
   const taRef = useRef<HTMLTextAreaElement>(null);
-  // 포커스 당시의 레이아웃 뷰포트 높이 — 키보드 등장으로 얼마나 줄었는지 비교 기준.
-  const baseHeightRef = useRef(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  // 입력 영역이 차지하던 높이 — 고정(fixed) 전환 시 그 자리에 placeholder 공간을 둬 레이아웃 점프 방지.
+  const [pinnedHeight, setPinnedHeight] = useState(0);
+  // 키보드 위 고정 여부 + 키보드 높이(bottom 오프셋). 스크롤 추측 대신 레이아웃으로 위치 제어.
+  const [pinned, setPinned] = useState(false);
+  const [kbHeight, setKbHeight] = useState(0);
 
-  // visualViewport 리스너는 언마운트 시 반드시 해제(중복 등록·누수 방지).
+  // visualViewport resize → 키보드 높이 계산해 form 을 키보드 바로 위에 고정.
+  // 스크롤을 전혀 건드리지 않으므로 iOS 자동스크롤·내 스크롤이 충돌해 생기던 '가려짐/과한 간격' 양극단 제거.
   useEffect(() => {
     const vv = typeof window !== 'undefined' ? window.visualViewport : null;
     if (!vv) return;
-    return () => vv.removeEventListener('resize', onViewportResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    function onResize() {
+      if (!vv) return;
+      // 키보드 높이 = 레이아웃 뷰포트 - (보이는 영역 하단). 작으면 키보드 없음으로 간주.
+      const kb = window.innerHeight - (vv.height + vv.offsetTop);
+      if (kb >= KEYBOARD_MIN_SHRINK) {
+        setKbHeight(kb);
+        setPinned((prev) => {
+          if (!prev && formRef.current) setPinnedHeight(formRef.current.offsetHeight);
+          return true;
+        });
+      } else {
+        setPinned(false);
+        setKbHeight(0);
+      }
+    }
+    vv.addEventListener('resize', onResize);
+    return () => vv.removeEventListener('resize', onResize);
   }, []);
 
-  function onViewportResize() {
-    const vv = window.visualViewport;
-    const ta = taRef.current;
-    if (!vv || !ta) return;
-    // 키보드 등장 판별: 포커스 기준 높이 대비 의미있게 줄었는가.
-    const shrink = baseHeightRef.current - vv.height;
-    if (shrink < KEYBOARD_MIN_SHRINK) return;
-
-    // scrollIntoView(block:'nearest') = 요소가 보이도록 '최소한만' 스크롤.
-    // 이미 보이면 안 움직이고, 키보드에 가려졌으면 딱 보일 만큼만 올려 입력창이
-    // 키보드 바로 위에 붙게 한다(과한 스크롤로 화면 상단까지 올라가던 문제 제거).
-    ta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  // 모바일 키보드가 올라올 때 입력창이 가려지지 않게 —
-  // 포커스 시점 뷰포트 높이를 기준으로 잡고, 키보드 등장(resize)을 감지해 스크롤.
-  function onFocus() {
-    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
-    if (!vv) {
-      // visualViewport 미지원(구형 브라우저) 폴백: 기존 방식 유지.
-      setTimeout(() => {
-        taRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 300);
-      return;
-    }
-    baseHeightRef.current = vv.height;
-    // 리스너를 중복 없이 한 번만 등록(제거 후 재등록).
-    vv.removeEventListener('resize', onViewportResize);
-    vv.addEventListener('resize', onViewportResize);
+  function onBlur() {
+    // 포커스 해제 시 고정 해제(키보드 내려감). resize 로도 처리되지만 즉시 복귀 보장.
+    setPinned(false);
+    setKbHeight(0);
   }
 
   if (!user) {
@@ -98,49 +91,33 @@ export function CommentComposer({
   }
 
   return (
-    <form onSubmit={submit} style={{ marginBottom: '1.25rem' }}>
-      <textarea
-        ref={taRef}
-        value={body}
-        onChange={(e) => setBody(e.target.value)}
-        onFocus={onFocus}
-        maxLength={COMMENT_MAX}
-        rows={2}
-        placeholder="댓글을 남겨보세요"
-        aria-label="댓글 입력"
-        style={{
-          width: '100%',
-          fontFamily: 'var(--font-body)',
-          fontSize: '0.95rem',
-          padding: '10px 12px',
-          border: '1px solid var(--color-border-hi)',
-          borderRadius: 'var(--radius)',
-          resize: 'vertical',
-          letterSpacing: 0,
-          // 포커스 outline 을 요소 안쪽에 그려 full-width 입력이 뷰포트를 넘기지 않게
-          // (전역 :focus-visible 의 outline-offset:3px 가 가로 overflow 를 유발하던 문제).
-          outlineOffset: '-2px',
-        }}
-      />
-      {error ? <p className="auth-error">{error}</p> : null}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
-        <button
-          type="submit"
-          disabled={pending || !body.trim()}
-          style={{
-            background: 'var(--color-solid-btn)',
-            color: 'var(--color-white)',
-            fontWeight: 600,
-            padding: '9px 18px',
-            border: 'none',
-            borderRadius: 'var(--radius)',
-            cursor: 'pointer',
-            opacity: pending || !body.trim() ? 0.5 : 1,
-          }}
-        >
-          {pending ? '작성 중…' : '댓글 작성'}
-        </button>
-      </div>
-    </form>
+    <>
+      {/* 고정 전환 시 원래 자리에 같은 높이의 빈 공간을 둬 콘텐츠가 위로 점프하지 않게. */}
+      {pinned ? <div aria-hidden style={{ height: pinnedHeight }} /> : null}
+      <form
+        ref={formRef}
+        onSubmit={submit}
+        className={pinned ? 'cm-composer cm-composer--pinned' : 'cm-composer'}
+        style={pinned ? { bottom: kbHeight } : undefined}
+      >
+        <textarea
+          ref={taRef}
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+          onBlur={onBlur}
+          maxLength={COMMENT_MAX}
+          rows={2}
+          placeholder="댓글을 남겨보세요"
+          aria-label="댓글 입력"
+          className="cm-input"
+        />
+        {error ? <p className="auth-error">{error}</p> : null}
+        <div className="cm-submit-row">
+          <button type="submit" disabled={pending || !body.trim()} className="cm-submit">
+            {pending ? '작성 중…' : '댓글 작성'}
+          </button>
+        </div>
+      </form>
+    </>
   );
 }
