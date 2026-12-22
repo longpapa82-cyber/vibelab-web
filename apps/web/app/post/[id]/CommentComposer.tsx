@@ -4,7 +4,7 @@
  * 댓글 작성 — 로그인 시 입력, 비로그인은 로그인 유도.
  * 작성 성공 시 onAdded 로 부모에 즉시 반영(낙관적, router.refresh 왕복 제거).
  */
-import { useState, useRef, useTransition, useEffect } from 'react';
+import { useState, useRef, useTransition } from 'react';
 import { useAuth } from '@/app/providers';
 import type { Comment } from '@vibelab/core/types';
 import { addCommentAction } from '@/app/(write)/actions';
@@ -23,71 +23,11 @@ export function CommentComposer({
   const [error, setError] = useState('');
   const [pending, startTransition] = useTransition();
   const taRef = useRef<HTMLTextAreaElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const focusedRef = useRef(false);
-  // 고정 여부 + 보이는 영역 하단 오프셋(키보드 윗면까지의 높이).
-  const [pinned, setPinned] = useState(false);
-  const [bottomOffset, setBottomOffset] = useState(0);
 
-  // 포커스되면 form 을 '보이는 영역(visual viewport) 하단'에 고정한다.
-  //   - '키보드 열림 감지'(innerHeight vs vv.height)를 쓰지 않는다: iOS 버전에 따라
-  //     innerHeight 가 키보드만큼 줄어 감지가 항상 거짓이 되는 기기가 있어 고정이 트리거되지 않았음.
-  //     포커스 자체를 트리거로 삼아 확실히 고정한다.
-  //   - 위치는 bottom = innerHeight - (offsetTop + vv.height). vv.resize/scroll + window
-  //     이벤트를 모두 구독해 뷰포트가 움직여도 bottom 을 매 프레임 최신화(stale 제거).
-  useEffect(() => {
-    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
-    if (!vv) return;
-    let raf = 0;
-
-    const update = () => {
-      raf = 0;
-      if (!focusedRef.current) {
-        setPinned(false);
-        return;
-      }
-      setBottomOffset(Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)));
-      setPinned(true);
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    vv.addEventListener('resize', schedule);
-    vv.addEventListener('scroll', schedule);
-    window.addEventListener('resize', schedule);
-    window.addEventListener('scroll', schedule, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      vv.removeEventListener('resize', schedule);
-      vv.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      window.removeEventListener('scroll', schedule);
-    };
-  }, []);
-
-  function recompute() {
-    const vv = window.visualViewport;
-    if (!vv || !focusedRef.current) return;
-    setBottomOffset(Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)));
-    setPinned(true);
-  }
-
-  function onFocus() {
-    focusedRef.current = true;
-    // 키보드 애니메이션 동안 여러 번 재평가(키보드가 올라오며 offsetTop/height 가 변함).
-    requestAnimationFrame(recompute);
-    const t1 = setTimeout(recompute, 150);
-    const t2 = setTimeout(recompute, 350);
-    // 정리는 blur 가 아니라 다음 포커스/언마운트에 맡기지 않도록 즉시 ref 에 보관 불필요(짧은 타이머).
-    void t1;
-    void t2;
-  }
-
-  function onBlur() {
-    focusedRef.current = false;
-    setPinned(false);
-  }
+  // 입력창은 문서 흐름 그대로 둔다(position:fixed 미사용).
+  //   fixed 로 키보드 위에 띄우면 iOS keyboard panning 중 바와 문서가 다른 속도로 움직여
+  //   바 아래/주변으로 뒤 콘텐츠가 비치는 문제가 구조적으로 발생했음(여러 방식 모두 실패).
+  //   흐름 배치로 두면 포커스 시 iOS 가 입력창을 자동으로 보이게 스크롤 → 비침/틈 원천 없음.
 
   if (!user) {
     return (
@@ -117,42 +57,28 @@ export function CommentComposer({
   }
 
   return (
-    <>
-      <form
-        ref={formRef}
-        onSubmit={submit}
-        className={pinned ? 'cm-composer cm-composer--pinned' : 'cm-composer'}
-        // 바는 bottom:0(배경 바닥까지 꽉 참), 키보드 높이는 padding-bottom 으로 내용만 위로.
-        // CSS 기본 padding-bottom 12px + 키보드 높이(bottomOffset).
-        style={pinned ? { paddingBottom: 12 + bottomOffset } : undefined}
-      >
-        <textarea
-          ref={taRef}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          maxLength={COMMENT_MAX}
-          rows={2}
-          placeholder="댓글을 남겨보세요"
-          aria-label="댓글 입력"
-          className="cm-input"
-          name="comment"
-          // iOS 가 이 입력을 비밀번호/카드/주소로 오해해 QuickType 자동완성 바(열쇠·카드·
-          // 위치 아이콘)를 띄우는 것을 줄이기 위한 힌트 — '일반 자유 텍스트'임을 명시.
-          // (iOS 는 힌트를 제안으로만 취급하므로 완전 제거는 보장 못 하나 오해를 줄인다.)
-          autoComplete="off"
-          autoCorrect="on"
-          autoCapitalize="sentences"
-          spellCheck
-        />
-        {error ? <p className="auth-error">{error}</p> : null}
-        <div className="cm-submit-row">
-          <button type="submit" disabled={pending || !body.trim()} className="cm-submit">
-            {pending ? '작성 중…' : '댓글 작성'}
-          </button>
-        </div>
-      </form>
-    </>
+    <form onSubmit={submit} className="cm-composer">
+      <textarea
+        ref={taRef}
+        value={body}
+        onChange={(e) => setBody(e.target.value)}
+        maxLength={COMMENT_MAX}
+        rows={2}
+        placeholder="댓글을 남겨보세요"
+        aria-label="댓글 입력"
+        className="cm-input"
+        name="comment"
+        autoComplete="off"
+        autoCorrect="on"
+        autoCapitalize="sentences"
+        spellCheck
+      />
+      {error ? <p className="auth-error">{error}</p> : null}
+      <div className="cm-submit-row">
+        <button type="submit" disabled={pending || !body.trim()} className="cm-submit">
+          {pending ? '작성 중…' : '댓글 작성'}
+        </button>
+      </div>
+    </form>
   );
 }
