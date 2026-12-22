@@ -120,6 +120,27 @@
 .cm {
   display: flex;
   gap: 12px;
+  border-radius: var(--radius);
+  transition: background 0.4s var(--ease-out-expo);
+}
+/* 새로 등록된 댓글 하이라이트(등록 확인 쉽게) */
+.cm-flash {
+  animation: cm-flash-anim 1.6s var(--ease-out-expo);
+}
+@keyframes cm-flash-anim {
+  0% {
+    background: var(--color-accent-wash);
+    box-shadow: 0 0 0 8px var(--color-accent-wash);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-flash {
+    animation: none;
+  }
 }
 .cm-avatar {
   flex-shrink: 0;
@@ -227,4 +248,38 @@
 }
 .cm-login-btn:hover {
   transform: translateY(-1px);
+}
+
+/* 상세 로딩 스켈레톤 */
+.pd-skel {
+  background: linear-gradient(
+    90deg,
+    var(--color-sunk) 0%,
+    color-mix(in oklab, var(--color-sunk) 60%, var(--color-surface)) 50%,
+    var(--color-sunk) 100%
+  );
+  background-size: 200% 100%;
+  animation: pd-shimmer 1.3s ease-in-out infinite;
+  border-radius: var(--radius);
+}
+.pd-skel-hero {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.pd-skel-line {
+  border-radius: var(--radius-sm);
+}
+@keyframes pd-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-skel {
+    animation: none;
+  }
 }

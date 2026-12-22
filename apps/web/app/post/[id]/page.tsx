@@ -44,16 +44,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function PostPage({ params }: Params) {
   const { id } = await params;
   const db = await createClient();
-  const post = await getById(db, id);
+
+  // 작품·댓글·세션을 병렬 조회(직렬 대기 제거 → 로딩 체감 개선)
+  const [post, comments, { data: { user } }] = await Promise.all([
+    getById(db, id),
+    listComments(db, id),
+    db.auth.getUser(),
+  ]);
   if (!post) notFound(); // non-active/없음 → 404 (삭제·숨김 즉시 반영, 설계 C2)
 
-  const comments = await listComments(db, id);
   const linkHref = safeUrl(post.link); // UGC 링크 스킴 검증
 
   // viewer 오버레이 — 로그인 시 내 좋아요·저장 상태(비로그인은 조회 생략)
-  const {
-    data: { user },
-  } = await db.auth.getUser();
   let liked = false;
   let saved = false;
   let likedCommentIds: string[] = [];

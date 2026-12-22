@@ -19,11 +19,13 @@ function CommentRow({
   postId,
   likedInit,
   onDeleted,
+  flash,
 }: {
   c: Comment;
   postId: string;
   likedInit: boolean;
   onDeleted?: (id: string) => void;
+  flash?: boolean;
 }) {
   const router = useRouter();
   const { user } = useAuth();
@@ -68,7 +70,7 @@ function CommentRow({
   }
 
   return (
-    <li className="cm">
+    <li id={`cm-${c.id}`} className={`cm${flash ? ' cm-flash' : ''}`}>
       <span className="cm-avatar" aria-hidden>
         {c.userImg ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -111,11 +113,13 @@ export function CommentList({
   postId,
   likedIds,
   onDeleted,
+  flashId,
 }: {
   comments: Comment[];
   postId: string;
   likedIds: string[];
   onDeleted?: (id: string) => void;
+  flashId?: string | null;
 }) {
   const likedSet = new Set(likedIds);
   if (comments.length === 0) {
@@ -130,6 +134,7 @@ export function CommentList({
           postId={postId}
           likedInit={likedSet.has(c.id)}
           onDeleted={onDeleted}
+          flash={flashId === c.id}
         />
       ))}
     </ul>
