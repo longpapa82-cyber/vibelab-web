@@ -11,9 +11,6 @@ import { addCommentAction } from '@/app/(write)/actions';
 
 const COMMENT_MAX = 1000;
 
-// 키보드가 떴다고 판단하는 최소 뷰포트 축소량(px) — 주소창 접힘 등 작은 변화와 구분.
-const KEYBOARD_MIN_SHRINK = 150;
-
 export function CommentComposer({
   postId,
   onAdded,
@@ -28,17 +25,18 @@ export function CommentComposer({
   const taRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const focusedRef = useRef(false);
-  // 입력 영역이 차지하던 높이 — 고정(fixed) 전환 시 그 자리에 placeholder 공간을 둬 레이아웃 점프 방지.
+  // 입력 영역이 차지하던 높이 — 고정 전환 시 그 자리에 placeholder 공간을 둬 레이아웃 점프 방지.
   const [pinnedHeight, setPinnedHeight] = useState(0);
-  // 키보드 위 고정 여부 + 보이는 영역 하단 오프셋(= 키보드 윗면까지의 높이).
+  // 고정 여부 + 보이는 영역 하단 오프셋(키보드 윗면까지의 높이).
   const [pinned, setPinned] = useState(false);
   const [bottomOffset, setBottomOffset] = useState(0);
 
-  // visualViewport 로 form 을 '보이는 영역 하단(키보드 윗면)'에 고정.
-  // 핵심 교정(codex 진단): offsetTop 은 resize 뿐 아니라 scroll/pan 으로도 바뀌므로
-  //   vv.scroll + window scroll/resize 까지 구독해야 bottom 값이 stale 해지지 않는다.
-  //   (resize 만 듣던 탓에 뷰포트가 움직이면 입력창이 뜨거나 가려지던 양극단 발생.)
-  //   또 '키보드 열림' 판정(innerHeight vs vv.height)과 '위치' 계산(offsetTop+height)을 분리.
+  // 포커스되면 form 을 '보이는 영역(visual viewport) 하단'에 고정한다.
+  //   - '키보드 열림 감지'(innerHeight vs vv.height)를 쓰지 않는다: iOS 버전에 따라
+  //     innerHeight 가 키보드만큼 줄어 감지가 항상 거짓이 되는 기기가 있어 고정이 트리거되지 않았음.
+  //     포커스 자체를 트리거로 삼아 확실히 고정한다.
+  //   - 위치는 bottom = innerHeight - (offsetTop + vv.height). vv.resize/scroll + window
+  //     이벤트를 모두 구독해 뷰포트가 움직여도 bottom 을 매 프레임 최신화(stale 제거).
   useEffect(() => {
     const vv = typeof window !== 'undefined' ? window.visualViewport : null;
     if (!vv) return;
@@ -46,24 +44,18 @@ export function CommentComposer({
 
     const update = () => {
       raf = 0;
-      // 키보드 열림 = 레이아웃 높이가 보이는 높이보다 의미있게 큼(offsetTop 무관하게 판정).
-      const keyboardOpen = window.innerHeight - vv.height >= KEYBOARD_MIN_SHRINK;
-      // 이 입력창에 포커스가 있고 키보드가 열렸을 때만 고정(다른 입력 키보드 오반응 방지).
-      if (focusedRef.current && keyboardOpen) {
-        if (formRef.current) setPinnedHeight(formRef.current.offsetHeight);
-        // 고정 form 의 bottom = 레이아웃 뷰포트 하단에서 '보이는 영역 하단'까지의 거리.
-        // 매 이벤트 재계산하므로 scroll/pan 으로 offsetTop 이 변해도 항상 최신값.
-        setBottomOffset(window.innerHeight - (vv.offsetTop + vv.height));
-        setPinned(true);
-      } else {
+      if (!focusedRef.current) {
         setPinned(false);
+        return;
       }
+      if (formRef.current) setPinnedHeight(formRef.current.offsetHeight);
+      setBottomOffset(Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)));
+      setPinned(true);
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
 
-    update(); // 초기 측정(이미 키보드가 열린 채 진입한 경우 대비).
     vv.addEventListener('resize', schedule);
     vv.addEventListener('scroll', schedule);
     window.addEventListener('resize', schedule);
@@ -77,18 +69,23 @@ export function CommentComposer({
     };
   }, []);
 
+  function recompute() {
+    const vv = window.visualViewport;
+    if (!vv || !focusedRef.current) return;
+    if (formRef.current) setPinnedHeight(formRef.current.offsetHeight);
+    setBottomOffset(Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)));
+    setPinned(true);
+  }
+
   function onFocus() {
     focusedRef.current = true;
-    // 포커스 직후 키보드가 뜨기 전일 수 있으니 다음 프레임에 한 번 재평가.
-    requestAnimationFrame(() => {
-      const vv = window.visualViewport;
-      if (!vv || !focusedRef.current) return;
-      if (window.innerHeight - vv.height >= KEYBOARD_MIN_SHRINK) {
-        if (formRef.current) setPinnedHeight(formRef.current.offsetHeight);
-        setBottomOffset(window.innerHeight - (vv.offsetTop + vv.height));
-        setPinned(true);
-      }
-    });
+    // 키보드 애니메이션 동안 여러 번 재평가(키보드가 올라오며 offsetTop/height 가 변함).
+    requestAnimationFrame(recompute);
+    const t1 = setTimeout(recompute, 150);
+    const t2 = setTimeout(recompute, 350);
+    // 정리는 blur 가 아니라 다음 포커스/언마운트에 맡기지 않도록 즉시 ref 에 보관 불필요(짧은 타이머).
+    void t1;
+    void t2;
   }
 
   function onBlur() {
