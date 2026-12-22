@@ -3,7 +3,7 @@
 /**
  * 댓글 목록 — 상대시각(클라), 좋아요 토글, 본인 댓글 삭제. Phase 3 상호작용.
  */
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Comment } from '@vibelab/core/types';
 import { useAgo } from '@/lib/usePostDisplay';
@@ -18,13 +18,13 @@ function CommentRow({
   c,
   postId,
   likedInit,
-  onDeleted,
+  onDelete,
   flash,
 }: {
   c: Comment;
   postId: string;
   likedInit: boolean;
-  onDeleted?: (id: string) => void;
+  onDelete?: (id: string, run: () => Promise<{ ok: boolean }>) => void;
   flash?: boolean;
 }) {
   const router = useRouter();
@@ -33,7 +33,6 @@ function CommentRow({
   const [liked, setLiked] = useState(likedInit);
   const [likes, setLikes] = useState(c.likes);
   const [likePending, setLikePending] = useState(false);
-  const [pending, startTransition] = useTransition();
 
   const isOwner = user?.id === c.authorId;
 
@@ -61,12 +60,13 @@ function CommentRow({
     }
   }
 
-  function onDelete() {
-    if (!confirm('댓글을 삭제할까요?')) return;
-    startTransition(async () => {
-      const res = await deleteCommentAction(c.id, postId);
-      if (res.ok) onDeleted?.(c.id); // 즉시 목록에서 제거(router.refresh 왕복 제거)
-    });
+  function handleDelete() {
+    // confirm 은 지원 시에만(모바일 인앱 브라우저서 무시될 수 있어 삭제를 막지 않음)
+    if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
+      if (!window.confirm('댓글을 삭제할까요?')) return;
+    }
+    // 부모가 낙관적으로 즉시 제거 + 서버 실패 시 복원(모바일 반응성 확보)
+    onDelete?.(c.id, () => deleteCommentAction(c.id, postId));
   }
 
   return (
@@ -98,7 +98,7 @@ function CommentRow({
             ♥ {likes > 0 ? likes : ''}
           </button>
           {isOwner ? (
-            <button type="button" className="cm-del" onClick={onDelete} disabled={pending}>
+            <button type="button" className="cm-del" onClick={handleDelete}>
               삭제
             </button>
           ) : null}
@@ -112,13 +112,13 @@ export function CommentList({
   comments,
   postId,
   likedIds,
-  onDeleted,
+  onDelete,
   flashId,
 }: {
   comments: Comment[];
   postId: string;
   likedIds: string[];
-  onDeleted?: (id: string) => void;
+  onDelete?: (id: string, run: () => Promise<{ ok: boolean }>) => void;
   flashId?: string | null;
 }) {
   const likedSet = new Set(likedIds);
@@ -133,7 +133,7 @@ export function CommentList({
           c={c}
           postId={postId}
           likedInit={likedSet.has(c.id)}
-          onDeleted={onDeleted}
+          onDelete={onDelete}
           flash={flashId === c.id}
         />
       ))}

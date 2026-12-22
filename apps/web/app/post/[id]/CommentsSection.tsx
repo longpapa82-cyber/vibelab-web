@@ -33,11 +33,19 @@ export function CommentsSection({
   }, [flashId]);
 
   function onAdded(c: Comment) {
-    setComments((prev) => [...prev, c]);
+    // 서버 정렬(최신순)과 일치하도록 맨 위에 추가(재진입 시 순서 일관)
+    setComments((prev) => [c, ...prev]);
     setFlashId(c.id); // 스크롤·하이라이트 트리거
   }
-  function onDeleted(id: string) {
+
+  // 낙관적 삭제 — 즉시 제거, 서버 액션 실행, 실패 시 원위치 복원.
+  // confirm 의존·서버 왕복 대기를 없애 모바일 무반응 해소.
+  function onDelete(id: string, run: () => Promise<{ ok: boolean }>) {
+    const snapshot = comments;
     setComments((prev) => prev.filter((c) => c.id !== id));
+    run().then((res) => {
+      if (!res.ok) setComments(snapshot); // 실패 시 복원
+    });
   }
 
   return (
@@ -48,7 +56,7 @@ export function CommentsSection({
         comments={comments}
         postId={postId}
         likedIds={likedIds}
-        onDeleted={onDeleted}
+        onDelete={onDelete}
         flashId={flashId}
       />
     </div>
