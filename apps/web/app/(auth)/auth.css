@@ -82,6 +82,13 @@
   background: #1a1a1a;
   border-color: #1a1a1a;
 }
+/* 모바일·터치(iOS 앱 설치 가능)에선 Apple 버튼 숨김 — 앱 전환 문제 회피.
+   데스크톱 마우스 환경에선 유지. */
+@media (max-width: 768px), (pointer: coarse) {
+  .apple-btn {
+    display: none;
+  }
+}
 .auth-title {
   font-family: var(--font-display);
   font-size: 1.5rem;
