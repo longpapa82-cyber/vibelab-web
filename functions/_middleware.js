@@ -6,17 +6,13 @@
 //       미들웨어에서 코드로 직접 응답하면 업로드 제외/폴백과 무관하게 항상 올바른 JSON을 준다.
 
 // iOS Universal Links (appID = TeamID.BundleID)
+// 유니버설 링크 비활성화 — applinks.details=[] 로 어떤 경로도 앱으로 보내지 않는다.
+// (현재 Vercel 라우트 app/.well-known/.../route.ts 와 동일 정책. 이 CF 파일은 배포
+//  경로가 Cloudflare 로 바뀌었을 때 옛 /post·/u 규칙이 부활하지 않도록 통일해 둔 것.)
+// 앱이 안정화되면 양쪽(여기 + Vercel 라우트)에 details 를 다시 채운다.
 const AASA = {
   applinks: {
-    details: [
-      {
-        appIDs: ['VC5L9S5QPX.com.hoonjaepark.vibelab'],
-        components: [
-          { '/': '/post/*', comment: '작품 상세 딥링크' },
-          { '/': '/u/*', comment: '메이커 프로필 딥링크' },
-        ],
-      },
-    ],
+    details: [],
   },
   webcredentials: {
     apps: ['VC5L9S5QPX.com.hoonjaepark.vibelab'],
