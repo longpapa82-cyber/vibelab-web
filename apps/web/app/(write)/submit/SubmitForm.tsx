@@ -149,16 +149,29 @@ export function SubmitForm({ initial }: { initial?: SubmitInitial }) {
           placeholder="react ai 사이드프로젝트"
         />
       </label>
-      <label className="auth-field">
+      <div className="auth-field">
         <span className="auth-label">썸네일 (선택)</span>
-        <input
-          className="auth-input"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={onFile}
-        />
+        <label className="file-drop">
+          <input
+            className="file-drop-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={onFile}
+          />
+          <span className="file-drop-icon" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </span>
+          <span className="file-drop-text">
+            {file ? file.name : '이미지 선택'}
+          </span>
+          <span className="file-drop-cta">{file ? '변경' : '찾아보기'}</span>
+        </label>
         <p className="auth-hint">JPG·PNG·WebP, 8MB 이하. (아이폰 HEIC는 JPG로 변환 후 올려주세요)</p>
-      </label>
+      </div>
       {preview ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
