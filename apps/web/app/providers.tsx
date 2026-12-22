@@ -7,7 +7,6 @@
  */
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { createClient } from '@/lib/supabase/client';
 
 interface AuthState {
   user: User | null;
@@ -31,17 +30,29 @@ export function AuthProvider({
     setUser(initialUser);
   }, [initialUser]);
 
+  // supabase 클라이언트(@supabase/ssr, ~197KB)를 dynamic import 로 지연 로드(성능).
+  //   첫 페인트는 서버 주입 initialUser 로 정확하므로(깜빡임 없음), 세션 구독은 마운트 후
+  //   백그라운드로 로드 → 초기 First Load JS 에서 supabase 번들을 분리한다.
   useEffect(() => {
-    const supabase = createClient();
-    // 마운트 시 현재 세션 1회 재확인(쿠키 기준) — 서버액션 로그인 직후 보강.
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) setUser(data.user);
+    let unsub: (() => void) | null = null;
+    let active = true;
+    import('@/lib/supabase/client').then(({ createClient }) => {
+      if (!active) return;
+      const supabase = createClient();
+      // 마운트 시 현재 세션 1회 재확인(쿠키 기준) — 서버액션 로그인 직후 보강.
+      supabase.auth.getUser().then(({ data }) => {
+        if (active && data.user) setUser(data.user);
+      });
+      // 루트 1회 구독 — 클라 로그인(OAuth 등)·로그아웃 즉시 반영.
+      const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+        setUser(session?.user ?? null);
+      });
+      unsub = () => sub.subscription.unsubscribe();
     });
-    // 루트 1회 구독 — 클라 로그인(OAuth 등)·로그아웃 즉시 반영.
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      active = false;
+      unsub?.();
+    };
   }, []);
 
   return <AuthCtx.Provider value={{ user }}>{children}</AuthCtx.Provider>;
