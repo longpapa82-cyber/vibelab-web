@@ -77,7 +77,10 @@ export function PostActions({ postId, initialVotes, initialLiked, initialSaved }
         disabled={likePending}
         aria-pressed={liked}
       >
-        ♥ <span>{votes}</span>
+        <span className="pa-heart" aria-hidden>
+          ♥
+        </span>
+        <span>{votes}</span>
       </button>
       <button
         type="button"
