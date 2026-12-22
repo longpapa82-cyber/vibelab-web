@@ -85,8 +85,7 @@ export async function deletePostAction(postId: string): Promise<Result> {
     const { db, user } = await requireAuth();
     if (!user) return { ok: false, error: '로그인이 필요해요.' };
     await deletePost(db, postId);
-    revalidatePath('/');
-    revalidatePath(`/post/${postId}`); // 삭제된 작품 ISR 캐시 즉시 무효화(검증 HIGH)
+    revalidatePath('/'); // 홈 피드에서 삭제된 작품 제거(필요). /post/{id} 는 삭제 후 404 라 재검증 불필요.
     return { ok: true };
   } catch (e) {
     return { ok: false, error: msg(e, '작품 삭제에 실패했어요.') };
@@ -120,7 +119,8 @@ export async function addCommentAction(postId: string, body: string): Promise<Re
     const { db, user } = await requireAuth();
     if (!user) return { ok: false, error: '로그인이 필요해요.' };
     const comment = await addComment(db, postId, body);
-    revalidatePath(`/post/${postId}`);
+    // revalidatePath 제거(성능): CommentsSection 이 서버 반환 댓글을 낙관적으로 즉시 반영하고,
+    // 상세 페이지는 ISR revalidate=60 으로 주기 갱신되므로 동기 재생성 대기가 불필요.
     return { ok: true, data: comment };
   } catch (e) {
     return { ok: false, error: msg(e, '댓글 작성에 실패했어요.') };
@@ -128,11 +128,12 @@ export async function addCommentAction(postId: string, body: string): Promise<Re
 }
 
 export async function deleteCommentAction(commentId: string, postId: string): Promise<Result> {
+  // postId 는 호출부 시그니처 유지를 위해 받되, revalidate 는 하지 않음(낙관적 삭제 + ISR 60s).
+  void postId;
   try {
     const { db, user } = await requireAuth();
     if (!user) return { ok: false, error: '로그인이 필요해요.' };
     await deleteComment(db, commentId);
-    revalidatePath(`/post/${postId}`);
     return { ok: true };
   } catch (e) {
     return { ok: false, error: msg(e, '댓글 삭제에 실패했어요.') };
