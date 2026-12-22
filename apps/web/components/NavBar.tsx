@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/app/providers';
-import { createClient } from '@/lib/supabase/client';
 import './nav.css';
 
 // 전체화면 폼 페이지는 GNB 숨김(나머지 모든 페이지는 노출).
@@ -45,6 +44,8 @@ export function NavBar() {
   // browser client 가 쿠키 세션 클리어 → onAuthStateChange 로 UI 즉시 반영 + 서버 재검증.
   async function onSignOut() {
     close();
+    // supabase 클라이언트를 로그아웃 시점에만 dynamic import(초기 번들에서 분리 — 성능).
+    const { createClient } = await import('@/lib/supabase/client');
     const supabase = createClient();
     await supabase.auth.signOut({ scope: 'local' });
     router.push('/');

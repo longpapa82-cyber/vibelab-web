@@ -25,8 +25,6 @@ export function CommentComposer({
   const taRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const focusedRef = useRef(false);
-  // 입력 영역이 차지하던 높이 — 고정 전환 시 그 자리에 placeholder 공간을 둬 레이아웃 점프 방지.
-  const [pinnedHeight, setPinnedHeight] = useState(0);
   // 고정 여부 + 보이는 영역 하단 오프셋(키보드 윗면까지의 높이).
   const [pinned, setPinned] = useState(false);
   const [bottomOffset, setBottomOffset] = useState(0);
@@ -48,7 +46,6 @@ export function CommentComposer({
         setPinned(false);
         return;
       }
-      if (formRef.current) setPinnedHeight(formRef.current.offsetHeight);
       setBottomOffset(Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)));
       setPinned(true);
     };
@@ -72,7 +69,6 @@ export function CommentComposer({
   function recompute() {
     const vv = window.visualViewport;
     if (!vv || !focusedRef.current) return;
-    if (formRef.current) setPinnedHeight(formRef.current.offsetHeight);
     setBottomOffset(Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)));
     setPinned(true);
   }
@@ -122,8 +118,6 @@ export function CommentComposer({
 
   return (
     <>
-      {/* 고정 전환 시 원래 자리에 같은 높이의 빈 공간을 둬 콘텐츠가 위로 점프하지 않게. */}
-      {pinned ? <div aria-hidden style={{ height: pinnedHeight }} /> : null}
       <form
         ref={formRef}
         onSubmit={submit}
