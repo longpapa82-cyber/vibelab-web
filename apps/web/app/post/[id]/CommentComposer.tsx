@@ -141,6 +141,14 @@ export function CommentComposer({
           placeholder="댓글을 남겨보세요"
           aria-label="댓글 입력"
           className="cm-input"
+          name="comment"
+          // iOS 가 이 입력을 비밀번호/카드/주소로 오해해 QuickType 자동완성 바(열쇠·카드·
+          // 위치 아이콘)를 띄우는 것을 줄이기 위한 힌트 — '일반 자유 텍스트'임을 명시.
+          // (iOS 는 힌트를 제안으로만 취급하므로 완전 제거는 보장 못 하나 오해를 줄인다.)
+          autoComplete="off"
+          autoCorrect="on"
+          autoCapitalize="sentences"
+          spellCheck
         />
         {error ? <p className="auth-error">{error}</p> : null}
         <div className="cm-submit-row">
