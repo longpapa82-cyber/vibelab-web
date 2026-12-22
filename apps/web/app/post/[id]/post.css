@@ -140,6 +140,20 @@
   /* 포커스 outline 을 안쪽에 그려 full-width 입력이 뷰포트를 넘기지 않게(가로 overflow 방지). */
   outline-offset: -2px;
 }
+/* iOS Safari 자동완성 버튼(열쇠·카드·연락처) 숨김 — WebKit 전용 가상요소.
+   입력 필드에 붙는 autofill 버튼을 렌더링 자체에서 제거. autocomplete 힌트(제안)보다 강함.
+   ※ 필드 내부 버튼용이라 키보드 상단 QuickType 바까지 없앤다는 보장은 없으나 무해하게 시도. */
+.cm-input::-webkit-contacts-auto-fill-button,
+.cm-input::-webkit-credentials-auto-fill-button,
+.cm-input::-webkit-caps-lock-indicator {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  height: 0;
+  width: 0;
+  margin: 0;
+}
+
 /* 고정 상태에선 textarea 높이를 1줄로 낮춰(resize 금지) 작은 화면서도 키보드 위에 깔끔히. */
 .cm-composer--pinned .cm-input {
   resize: none;
