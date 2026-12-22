@@ -11,12 +11,21 @@
   box-shadow: var(--shadow-e2);
   overflow: hidden;
 }
+/* 상세 이미지 — 작품 비율 다양(정사각·세로·가로). 상한 내 전체 표시(세로 과다 방지).
+   contain + max-height 로 세로 긴 이미지도 화면을 뒤덮지 않고, 가로 이미지도 잘림 없이. */
 .pd-hero {
   width: 100%;
-  aspect-ratio: 1200 / 630;
-  object-fit: cover;
+  height: auto; /* HTML width/height 속성 비율 무시, 실제 이미지 비율 따름 */
+  max-height: 68vh;
+  object-fit: contain;
   display: block;
   background: var(--color-sunk);
+}
+/* 모바일 — 세로 공간 더 제한(화면 뒤덮음 방지) */
+@media (max-width: 640px) {
+  .pd-hero {
+    max-height: 56vh;
+  }
 }
 .pd-head {
   padding: clamp(1.25rem, 1rem + 1.5vw, 2rem) clamp(1.25rem, 1rem + 1.5vw, 2rem) 0;
