@@ -1,0 +1,213 @@
+/* 작품 그리드 — 균일 높이 정렬(정돈된 느낌). 썸네일 고정 비율 크롭.
+   모바일 2 / 태블릿 3 / 데스크톱 4열. 카드 하단 정렬 일치. */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.6rem, 0.4rem + 1vw, 1.1rem);
+  /* align-items: stretch(기본) — 같은 행 카드가 가장 높은 것에 맞춰 늘어남(행 단위 균일) */
+}
+@media (min-width: 680px) {
+  .masonry {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1040px) {
+  .masonry {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.mt {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* grid 셀 꽉 채움 → 같은 행 카드 동일 높이 */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-e1);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+}
+/* 스크롤 진입 시 등장(scroll-driven, JS 불필요) */
+@supports (animation-timeline: view()) {
+  .mt {
+    animation: mt-in 0.7s var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+.mt:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-e2);
+  border-color: var(--color-border-hi);
+}
+.mt:active {
+  transform: translateY(-1px) scale(0.995);
+}
+@keyframes mt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt {
+    animation: none;
+  }
+}
+
+.mt-thumb {
+  position: relative;
+  background: var(--color-sunk);
+  line-height: 0;
+  aspect-ratio: 4 / 3; /* 고정 비율 크롭 = 카드 균일 정렬 */
+  overflow: hidden;
+}
+.mt-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 비율 넘침은 크롭 */
+  display: block;
+}
+.mt-ph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-c));
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+.mt-type {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-full);
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+.mt-trend {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  background: rgba(229, 72, 77, 0.92);
+  color: #fff;
+  line-height: 1.4;
+}
+
+.mt-body {
+  padding: 11px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1; /* 카드 높이 채움 → 메타 하단 정렬 */
+}
+/* 제목 — 항상 2줄 높이 확보(1줄이어도 동일 높이 → 카드 균일) */
+.mt-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(0.98rem * 1.3 * 2); /* 2줄 분량 고정 */
+}
+/* 설명 — 항상 2줄 높이 확보 */
+.mt-tagline {
+  color: var(--color-ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(0.84rem * 1.45 * 2); /* 2줄 분량 고정 */
+}
+/* 태그 1줄 고정 — 넘치면 숨김(카드 높이 균일 유지). */
+.mt-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  height: 22px;
+}
+.mt-tag {
+  font-size: 0.68rem;
+  color: var(--color-accent);
+  background: var(--color-accent-wash);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.mt-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto; /* 하단 고정 → 카드마다 메타 위치 일치 */
+  padding-top: 4px;
+  font-size: 0.78rem;
+  color: var(--color-ink-faint);
+}
+.mt-maker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-ink-soft);
+  font-weight: 500;
+  min-width: 0;
+}
+.mt-maker > span:last-child,
+.mt-maker {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mt-avatar {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--color-accent-wash);
+  display: grid;
+  place-items: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.mt-stats {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}

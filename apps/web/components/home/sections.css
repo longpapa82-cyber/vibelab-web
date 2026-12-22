@@ -1,0 +1,315 @@
+.sec {
+  padding: clamp(3rem, 2.5rem + 4vw, 6rem) var(--space-gutter);
+}
+.sec-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0 0 2.5rem;
+}
+.sec-accent {
+  color: var(--color-accent);
+}
+.land-more {
+  display: inline-block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hi);
+  color: var(--color-ink);
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+.land-more:hover {
+  transform: translateY(-2px);
+}
+
+/* 섹션 배경 교차(구역감) */
+.sec-features {
+  background: var(--color-surface);
+}
+.sec-how {
+  background: var(--color-bg);
+}
+
+/* 기능 카드 */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+.feat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.9rem 1.6rem;
+  box-shadow: var(--shadow-e1);
+  transition: transform var(--duration-fast) var(--ease-out-expo), box-shadow var(--duration-fast),
+    border-color var(--duration-fast);
+  /* 스크롤 진입 시 등장(최신 CSS scroll-driven, JS 불필요). 미지원 브라우저는 기본 표시. */
+  opacity: 1;
+}
+@supports (animation-timeline: view()) {
+  .feat-card {
+    animation: feat-rise 0.8s var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@keyframes feat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feat-card {
+    animation: none;
+    opacity: 1;
+  }
+}
+.feat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-e2);
+  border-color: var(--color-border-hi);
+}
+/* 아이콘 — 이모지 아님. 악센트 틴트 컨테이너 + 라인 아이콘. */
+.feat-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius);
+  background: var(--color-accent-wash);
+  color: var(--color-accent);
+  margin-bottom: 1.1rem;
+}
+.feat-icon-svg {
+  width: 24px;
+  height: 24px;
+}
+.feat-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+.feat-card-body {
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* 사용법 */
+.how-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  counter-reset: how;
+}
+.how-item {
+  position: relative;
+  padding-top: 0.5rem;
+}
+@supports (animation-timeline: view()) {
+  .how-item {
+    animation: feat-rise 0.8s var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-item {
+    animation: none;
+  }
+}
+.how-step {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent-wash);
+  -webkit-text-stroke: 1px var(--color-accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.how-item-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
+}
+.how-item-body {
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 최종 CTA */
+.sec-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(140deg, var(--color-ink) 0%, #161b33 55%, #1e1a42 100%);
+  color: var(--color-white);
+}
+/* 그라데이션 메시 글로우 — 다크 배경 깊이(인디고·바이올렛·민트) */
+.sec-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 50% 60% at 18% 20%,
+      color-mix(in oklab, var(--color-accent) 45%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 45% 55% at 85% 85%,
+      color-mix(in oklab, var(--color-violet, #8b5cf6) 40%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 40% 45% at 70% 10%,
+      color-mix(in oklab, var(--color-mint, #34d399) 22%, transparent),
+      transparent 60%
+    );
+  filter: blur(8px);
+  opacity: 0.55;
+}
+/* 미세 도트 텍스처 — 밋밋함 제거(atmosphere) */
+.sec-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 75%);
+}
+/* 거대 브랜드 워드마크 — 다크 배경 각인. 반듯한 정중앙 정렬(차분·당당). */
+.cta-wordmark {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 18vw, 20rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.03)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  user-select: none;
+}
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 680px;
+}
+.cta-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 1.3rem + 2vw, 2.8rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+.cta-sub {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+.cta-actions {
+  margin-bottom: 1.5rem;
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+}
+.cta-stores {
+  display: flex;
+  justify-content: center;
+}
+
+/* 푸터 */
+.ft {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: clamp(2rem, 1.5rem + 2vw, 3rem) var(--space-gutter);
+}
+.ft-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.ft-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+}
+.ft-tagline {
+  color: var(--color-ink-faint);
+  font-size: 0.85rem;
+  margin: 2px 0 0;
+}
+.ft-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-left: auto;
+}
+.ft-links a {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.ft-links a:hover {
+  color: var(--color-accent);
+}
+.ft-copy {
+  width: 100%;
+  color: var(--color-ink-faint);
+  font-size: 0.8rem;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}

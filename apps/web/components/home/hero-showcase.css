@@ -1,0 +1,110 @@
+/* 히어로 배경 스크롤 쇼케이스 — 3열 무한 스크롤 + 3D 원근 깊이. */
+.hs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 2.2vw, 24px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.88; /* 작품이 선명히 식별되게(0.6→0.88). 중앙 텍스트 가독성은 scrim 이 담당 */
+  /* 3D 원근 — 열이 살짝 기울어 깊이감(에디토리얼) */
+  perspective: 1400px;
+  transform: rotateX(7deg) rotate(-3deg) scale(1.18);
+  transform-origin: center 42%;
+}
+/* 4방향 페이드 — 상하좌우 가장자리가 부드럽게 사라져 '잘림' 느낌 제거.
+   radial 로 중앙은 선명, 가장자리는 투명(mask 는 transform 영향 없는 별도 레이어). */
+.hs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 82% 78% at 50% 45%,
+    transparent 0%,
+    transparent 58%,
+    var(--color-bg) 98%
+  );
+}
+.hs-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.2vw, 24px);
+  width: clamp(130px, 22vw, 240px);
+  flex-shrink: 0;
+  will-change: transform;
+}
+/* 열마다 다른 속도·방향 — 생동감. 2배 반복이라 -50% 에서 루프. */
+.hs-col-a {
+  animation: hs-up 38s linear infinite;
+}
+.hs-col-b {
+  animation: hs-down 46s linear infinite;
+}
+.hs-col-c {
+  animation: hs-up 52s linear infinite;
+}
+/* 모바일은 가운데 1~2열만 보이도록(가장자리 열 숨김은 아래) */
+@media (max-width: 560px) {
+  .hs-col-c {
+    display: none;
+  }
+}
+
+@keyframes hs-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes hs-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-col-a,
+  .hs-col-b,
+  .hs-col-c {
+    animation: none;
+  }
+}
+
+/* 🔑 카드 비율은 컨테이너(.hs-thumb)에 고정 — flex column 수축·img height:auto 충돌을 모두 회피.
+   aspect-ratio 를 부모에 두고 자식 img 는 height:100% 로 꽉 채워야 '줄'로 눌리지 않음. */
+.hs-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex: 0 0 auto; /* flex column 에서 수축 금지(납작해짐 방지) */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-sunk);
+  border: 1px solid var(--glass-border);
+  line-height: 0;
+  box-shadow: var(--shadow-e2);
+}
+.hs-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hs-ph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-c));
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+}

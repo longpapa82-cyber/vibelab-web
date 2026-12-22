@@ -1,0 +1,153 @@
+/* PostCard — 쿨화이트 미니멀: hairline 보더 + 옅은 그림자 + 글래스 표면. 템플릿 탈피. */
+.pc {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-e1);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+}
+.pc:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-e2);
+  border-color: var(--color-border-hi);
+}
+.pc:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.pc-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-sunk);
+  overflow: hidden;
+}
+.pc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 썸네일 없을 때 브랜드 플레이스홀더(가짜 사진 금지) */
+.pc-ph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-c));
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.pc-type {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-full);
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--color-ink);
+}
+
+.pc-body {
+  padding: 12px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.pc-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.01em;
+  /* 2줄 제한(제목 길어도 카드 일정) */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pc-tagline {
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .pc-body {
+    padding: 14px 16px 16px;
+    gap: 8px;
+  }
+  .pc-title {
+    font-size: 1.05rem;
+  }
+  .pc-tagline {
+    font-size: 0.9rem;
+  }
+}
+.pc-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--color-ink-faint);
+}
+.pc-maker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink-soft);
+  font-weight: 500;
+}
+.pc-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--color-accent-wash);
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.pc-stats {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* 반응형 그리드 — 모바일 2열부터(조밀하게), 넓어질수록 자동 증가(3~5열).
+   minmax 하향(260→168px)으로 ~390px 모바일에서도 2열, 1줄 1개 과대 해소. */
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: clamp(0.6rem, 0.4rem + 1vw, 1.1rem);
+}
+@media (min-width: 640px) {
+  .pc-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}

@@ -1,0 +1,31 @@
+.ex-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+  padding: 4px;
+  background: var(--color-sunk);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+.ex-tab {
+  border: 1px solid transparent; /* 활성 전환 시 1px 시프트 방지 */
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 7px 18px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo);
+}
+.ex-tab:hover {
+  color: var(--color-ink);
+}
+.ex-tab-on {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-e1);
+}

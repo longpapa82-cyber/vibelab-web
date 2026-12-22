@@ -3,4 +3,24 @@ dist/
 dist-ssr/
 *.log
 .env
+.env.local
+.env.*.local
 .DS_Store
+
+# Next.js (apps/web)
+.next/
+next-env.d.ts
+.vercel
+
+# monorepo
+packages/*/node_modules/
+apps/*/node_modules/
+
+# Playwright E2E
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.last-run.json
+# 저장된 로그인 세션(토큰 포함 — 절대 커밋 금지)
+apps/web/tests/.auth/

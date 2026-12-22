@@ -1,0 +1,189 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--color-border);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px var(--space-gutter);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-right {
+  margin-left: auto;
+}
+.nav-links a {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap; /* 2줄 쪼개짐 방지 */
+}
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+.nav-signout {
+  background: none;
+  border: none;
+  color: var(--color-ink-soft);
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+.nav-signout:hover {
+  color: var(--color-like);
+}
+.nav-login {
+  color: var(--color-ink-soft) !important;
+  font-weight: 500;
+}
+.nav-login:hover {
+  color: var(--color-accent) !important;
+}
+/* 특이성 높여 nav-links a 의 색을 확실히 덮음 */
+.nav-links a.nav-cta,
+a.nav-cta {
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    background var(--duration-fast) var(--ease-out-expo);
+}
+.nav-links a.nav-cta:hover,
+a.nav-cta:hover {
+  transform: translateY(-1px);
+  background: #5457e0;
+  color: #ffffff;
+}
+
+/* 햄버거 — 기본 숨김(데스크톱) */
+.nav-burger {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius);
+}
+.nav-burger:hover {
+  background: var(--color-sunk);
+}
+.nav-burger-icon {
+  display: grid;
+  gap: 4px;
+  width: 20px;
+}
+.nav-burger-icon span {
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: 2px;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    opacity var(--duration-fast) var(--ease-out-expo);
+}
+.nav-burger-open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav-burger-open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-burger-open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* 모바일 드롭다운 패널 */
+.nav-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px var(--space-gutter) 14px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.nav-panel a {
+  display: block;
+  padding: 12px 10px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+  color: var(--color-ink) !important; /* 전역 a 색·밑줄 덮음 */
+  text-decoration: none !important;
+  transition: background var(--duration-fast) var(--ease-out-expo);
+}
+.nav-panel a:hover {
+  background: var(--color-sunk);
+  color: var(--color-accent) !important;
+}
+.nav-panel .nav-signout {
+  display: block;
+  padding: 12px 10px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  text-align: left;
+  width: 100%;
+  color: var(--color-like);
+}
+.nav-panel .nav-signout:hover {
+  background: var(--color-sunk);
+}
+/* 가입하기 CTA 는 패널에서도 버튼 스타일 유지 */
+.nav-panel a.nav-cta {
+  text-align: center;
+  color: #fff !important;
+  margin-top: 4px;
+}
+.nav-panel a.nav-login {
+  color: var(--color-ink) !important;
+}
+.nav-panel-div {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 6px 0;
+}
+
+/* ───────── 반응형: 870px 이하 햄버거 ───────── */
+@media (max-width: 870px) {
+  .nav-desktop {
+    display: none;
+  }
+  .nav-burger {
+    display: block;
+  }
+}
+
+/* 데스크톱(> 870px)에서는 모바일 패널 절대 노출 금지
+   — open state 가 리사이즈 직후 남아도 CSS 로 차단(데스크톱 GNB 와 중복 방지). */
+@media (min-width: 871px) {
+  .nav-panel {
+    display: none;
+  }
+}

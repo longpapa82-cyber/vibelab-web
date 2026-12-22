@@ -1,0 +1,39 @@
+.pa {
+  display: flex;
+  gap: 10px;
+  padding: 1.25rem clamp(1.25rem, 1rem + 1.5vw, 2rem) 1.5rem;
+}
+.pa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-sunk);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+.pa-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.pa-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.pa-liked {
+  background: var(--color-like);
+  border-color: var(--color-like);
+  color: var(--color-white);
+}
+.pa-saved {
+  background: var(--color-accent-wash);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

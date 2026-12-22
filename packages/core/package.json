@@ -1,0 +1,27 @@
+{
+  "name": "@vibelab/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./postService": "./src/postService.ts",
+    "./commentService": "./src/commentService.ts",
+    "./profileService": "./src/profileService.ts",
+    "./authService": "./src/authService.ts",
+    "./uploadService": "./src/uploadService.ts",
+    "./followService": "./src/followService.ts",
+    "./moderationService": "./src/moderationService.ts",
+    "./notificationService": "./src/notificationService.ts",
+    "./adminService": "./src/adminService.ts",
+    "./legal": "./src/legal.ts",
+    "./seo": "./src/seo.ts",
+    "./types": "./src/types.ts",
+    "./validation": "./src/validation.ts",
+    "./mappers": "./src/mappers.ts",
+    "./select": "./src/select.ts"
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2"
+  }
+}

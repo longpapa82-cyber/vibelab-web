@@ -1,0 +1,33 @@
+.legal {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 1.5rem + 3vw, 4rem) var(--space-gutter);
+}
+.legal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-headline);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.3em;
+}
+.legal-updated {
+  color: var(--color-ink-faint);
+  font-size: 0.85rem;
+  margin: 0 0 2rem;
+}
+.legal-sec {
+  margin-bottom: 1.75rem;
+}
+.legal-h {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--color-ink);
+}
+.legal-body {
+  color: var(--color-ink-soft);
+  line-height: 1.75;
+  font-size: 0.95rem;
+  margin: 0;
+  white-space: pre-line; /* \n 줄바꿈 보존 */
+}

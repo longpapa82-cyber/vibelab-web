@@ -1,0 +1,59 @@
+/* 스토어 배지 — Apple/Google 공식 락업 형식(검은 배지). 커스텀 버튼 느낌 배제. */
+.sb-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  min-height: 48px;
+  border-radius: 11px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid #000;
+  transition: opacity var(--duration-fast) var(--ease-out-expo);
+}
+.sb-badge:hover {
+  opacity: 0.85;
+}
+.sb-logo {
+  flex-shrink: 0;
+}
+.sb-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.sb-small {
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+.sb-big {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1px;
+}
+.sb-lg .sb-badge {
+  padding: 11px 20px;
+  min-height: 54px;
+}
+.sb-lg .sb-big {
+  font-size: 1.2rem;
+}
+
+/* 출시 예정 — 비활성(검정 유지하되 흐리게) */
+.sb-soon {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  opacity: 0.4;
+  cursor: default;
+}
+.sb-soon:hover {
+  opacity: 0.4;
+}

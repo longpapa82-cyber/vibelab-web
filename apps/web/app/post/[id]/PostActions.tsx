@@ -1,0 +1,93 @@
+'use client';
+
+/**
+ * 작품 상호작용 — 좋아요·저장 (낙관적 업데이트 + 더블클릭 가드 + 비로그인 유도).
+ */
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/app/providers';
+import { toggleLikeAction, toggleSaveAction } from '@/app/(write)/actions';
+import './post-actions.css';
+
+interface Props {
+  postId: string;
+  initialVotes: number;
+  initialLiked: boolean;
+  initialSaved: boolean;
+}
+
+export function PostActions({ postId, initialVotes, initialLiked, initialSaved }: Props) {
+  const router = useRouter();
+  const { user } = useAuth();
+  const [liked, setLiked] = useState(initialLiked);
+  const [votes, setVotes] = useState(initialVotes);
+  const [saved, setSaved] = useState(initialSaved);
+  const [likePending, setLikePending] = useState(false);
+  const [savePending, setSavePending] = useState(false);
+
+  function requireLogin(): boolean {
+    if (!user) {
+      router.push(`/login?next=/post/${postId}`);
+      return false;
+    }
+    return true;
+  }
+
+  async function onLike() {
+    if (!requireLogin() || likePending) return;
+    const prev = { liked, votes };
+    setLikePending(true);
+    setLiked(!liked);
+    setVotes(votes + (liked ? -1 : 1));
+    try {
+      const res = await toggleLikeAction(postId, prev.liked);
+      if (!res.ok) {
+        setLiked(prev.liked);
+        setVotes(prev.votes);
+      }
+    } catch {
+      setLiked(prev.liked); // 전송 오류(네트워크/서버) 시에도 롤백
+      setVotes(prev.votes);
+    } finally {
+      setLikePending(false);
+    }
+  }
+
+  async function onSave() {
+    if (!requireLogin() || savePending) return;
+    const prev = saved;
+    setSavePending(true);
+    setSaved(!saved);
+    try {
+      const res = await toggleSaveAction(postId, prev);
+      if (!res.ok) setSaved(prev);
+    } catch {
+      setSaved(prev); // 전송 오류 시 롤백
+    } finally {
+      setSavePending(false);
+    }
+  }
+
+  return (
+    <div className="pa">
+      <button
+        type="button"
+        className={`pa-btn${liked ? ' pa-liked' : ''}`}
+        onClick={onLike}
+        disabled={likePending}
+        aria-pressed={liked}
+      >
+        ♥ <span>{votes}</span>
+      </button>
+      <button
+        type="button"
+        className={`pa-btn${saved ? ' pa-saved' : ''}`}
+        onClick={onSave}
+        disabled={savePending}
+        aria-pressed={saved}
+      >
+        {saved ? '★ 저장됨' : '☆ 저장'}
+      </button>
+    </div>
+  );
+}

@@ -1,0 +1,147 @@
+.adm-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+  padding: 4px;
+  background: var(--color-sunk);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+.adm-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  padding: 7px 18px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+.adm-tab:hover {
+  color: var(--color-ink);
+}
+.adm-tab-on {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-e1);
+}
+
+/* 현황 카드 */
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.adm-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1.25rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e1);
+}
+.adm-stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.adm-stat-label {
+  font-size: 0.82rem;
+  color: var(--color-ink-faint);
+}
+.adm-stat-danger {
+  border-color: color-mix(in oklab, var(--color-like) 35%, var(--color-border));
+}
+.adm-stat-danger .adm-stat-value {
+  color: var(--color-like);
+}
+
+/* 신고 */
+.adm-msg {
+  color: var(--color-ink-soft);
+  font-size: 0.88rem;
+  margin: 0 0 1rem;
+}
+.adm-empty {
+  color: var(--color-ink-faint);
+  text-align: center;
+  padding: 3rem 0;
+}
+.adm-report-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.adm-report {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-e1);
+}
+.adm-report-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.adm-report-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+  background: var(--color-accent-wash);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+}
+.adm-report-date {
+  font-size: 0.78rem;
+  color: var(--color-ink-faint);
+}
+.adm-report-reason {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 12px;
+  white-space: pre-line;
+}
+.adm-report-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.adm-btn-ghost {
+  background: var(--color-sunk);
+  border: none;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.adm-btn-danger {
+  background: var(--color-like);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.adm-btn-ghost:disabled,
+.adm-btn-danger:disabled {
+  opacity: 0.5;
+}

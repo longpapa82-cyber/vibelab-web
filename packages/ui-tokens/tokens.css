@@ -1,0 +1,80 @@
+/**
+ * @vibelab/ui-tokens — 디자인 토큰 SSOT
+ * 출처: 앱 preview/src/theme.tsx 의 `light` 팔레트 (2026-12-22 SSOT 확정).
+ * 쿨화이트 미니멀: near-monochrome + 인디고 악센트 하나 + hairline 보더 (Stripe/Linear 방식).
+ * ⚠️ 구 vibelab-web/src/styles/tokens.css 와 색이 divergent — 이 파일이 최신 앱 기준.
+ */
+:root {
+  /* ── 표면 ── */
+  --color-bg: #FCFCFD;
+  --color-surface: #FFFFFF;
+  --color-sunk: #F2F4F7;
+
+  /* ── 텍스트(잉크) ── */
+  --color-ink: #0B1220;        /* 딥네이비 헤딩 */
+  --color-ink-soft: #667085;   /* theme.dim */
+  --color-ink-faint: #98A2B3;  /* theme.faint */
+
+  /* ── 악센트(인디고 하나) ── */
+  --color-accent: #6366F1;
+  --color-accent-wash: #EEF0FE;
+  --color-violet: #8B5CF6;
+  --color-mint: #34D399;
+  --color-like: #E5484D;
+
+  /* ── 보더(hairline) ── */
+  --color-border: #EAECF0;
+  --color-border-hi: #D0D5DD;
+  --color-white: #FFFFFF;
+
+  /* ── 버튼/스크림 ── */
+  --color-solid-btn: #0B1220;  /* 항상 어두운 버튼 배경(흰 글씨용) */
+  --color-scrim: rgba(255, 255, 255, 0.85);
+
+  /* ── 글래스(에디토리얼 × 글래스) ── */
+  --glass-tint: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(11, 18, 32, 0.06);
+  --glass-blur: 20px;
+  --grain-opacity: 0;          /* 라이트: 그레인 제거(깔끔한 신뢰감) */
+
+  /* ── 시그니처 그라데이션 3색 ── */
+  --grad-a: #818CF8;
+  --grad-b: #A78BFA;
+  --grad-c: #C4B5FD;
+
+  /* ── 랭크 위계(절제된 톤) ── */
+  --rank-1: #B88A1E;
+  --rank-2: #8A93A3;
+  --rank-3: #A66A3A;
+
+  /* ── 고도(elevation) — hairline 우선, 그림자 옅게 ── */
+  --shadow-e1: 0 1px 6px rgba(11, 18, 32, 0.03);
+  --shadow-e2: 0 4px 12px rgba(11, 18, 32, 0.05);
+  --shadow-e3: 0 8px 20px rgba(11, 18, 32, 0.08);
+
+  /* ── 반경 ── */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* ── 타이포(fluid clamp) ──
+     @fontsource 로컬 self-host 폰트명 직접 참조(네트워크 의존 0). 한글은 시스템 폴백. */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-hero: clamp(2.8rem, 1.3rem + 4.2vw, 4.5rem);
+  --text-headline: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+  --text-body: 1.0625rem;
+  --text-eyebrow: 0.6875rem;
+
+  /* ── 스페이싱 ── */
+  --space-section: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+  --space-gutter: clamp(1.25rem, 1rem + 2vw, 2rem);
+
+  /* ── 모션 ── */
+  --duration-fast: 150ms;
+  --duration: 300ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

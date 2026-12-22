@@ -1,0 +1,93 @@
+.nt-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nt-link {
+  text-decoration: none;
+  color: inherit;
+}
+.nt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  transition: background var(--duration-fast) var(--ease-out-expo);
+}
+.nt:hover {
+  background: var(--color-sunk);
+}
+.nt-unread {
+  background: var(--color-accent-wash);
+}
+.nt-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-sunk);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.nt-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nt-kind {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  border-radius: var(--radius-full);
+}
+.nt-kind-like {
+  background: #fdecee;
+  color: var(--color-like);
+}
+.nt-kind-comment {
+  background: var(--color-accent-wash);
+}
+.nt-kind-follow {
+  background: #e7f8f0;
+  color: var(--color-mint);
+  font-weight: 700;
+}
+.nt-kind-ranking {
+  background: #fdf3e0;
+}
+.nt-body {
+  flex: 1;
+  min-width: 0;
+}
+.nt-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.nt-text b {
+  font-weight: 700;
+}
+.nt-ago {
+  font-size: 0.78rem;
+  color: var(--color-ink-faint);
+}
+.nt-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.nt-empty {
+  color: var(--color-ink-faint);
+  text-align: center;
+  padding: 3rem 0;
+}

@@ -1,0 +1,25 @@
+.sb-input {
+  width: 100%;
+  font-size: 1.05rem;
+  font-family: var(--font-body);
+  padding: 14px 18px;
+  border: 1px solid var(--color-border-hi);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  letter-spacing: 0; /* RN 자간 버그 교훈 — 명시 */
+  transition: border-color var(--duration-fast) var(--ease-out-expo);
+}
+.sb-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+.sb-input::placeholder {
+  color: var(--color-ink-faint);
+  letter-spacing: 0;
+}
+.sb-status {
+  color: var(--color-ink-faint);
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
