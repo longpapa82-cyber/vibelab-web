@@ -13,7 +13,7 @@
   /* ── 텍스트(잉크) ── */
   --color-ink: #0B1220;        /* 딥네이비 헤딩 */
   --color-ink-soft: #667085;   /* theme.dim */
-  --color-ink-faint: #98A2B3;  /* theme.faint */
+  --color-ink-faint: #767F91;  /* theme.faint — WCAG: 모든 배경 3:1↑(큰텍스트·UI AA), 흰 4:1 */
 
   /* ── 악센트(인디고 하나) ── */
   --color-accent: #6366F1;
