@@ -84,17 +84,23 @@ export default async function Home({
 }
 
 /**
- * "지금 뜨는 작품" 데이터 — daily 랭킹 우선, 비면 weekly 폴백.
+ * "지금 뜨는 작품" 데이터 — daily → weekly → all 폴백.
+ * 신선한 랭킹(daily/weekly) 우선, 둘 다 비면(초기엔 작품이 오래돼 시간랭킹 0일 수 있음)
+ * 전체 인기작(all)으로 폴백 → 사용자가 항상 "인기작"을 본다.
  * TrendingStrip 이 MIN_ITEMS 미만이면 자체적으로 null 렌더(조건부 노출).
  * 랭킹 조회 실패가 홈 전체를 깨지 않도록 격리(발견 기능은 보조).
  */
 async function TrendingSection({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
   try {
-    let period: 'daily' | 'weekly' = 'daily';
+    let period: 'daily' | 'weekly' | 'all' = 'daily';
     let posts = await rankings(db, 'daily');
     if (posts.length < 4) {
       period = 'weekly';
       posts = await rankings(db, 'weekly');
+    }
+    if (posts.length < 4) {
+      period = 'all';
+      posts = await rankings(db, 'all');
     }
     return <TrendingStrip posts={posts} period={period} />;
   } catch {
