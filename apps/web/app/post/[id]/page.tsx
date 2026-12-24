@@ -125,6 +125,7 @@ export default async function PostPage({ params }: Params) {
         </div>
         <PostActions
           postId={post.id}
+          title={post.title}
           initialVotes={post.votes}
           initialLiked={liked}
           initialSaved={saved}
