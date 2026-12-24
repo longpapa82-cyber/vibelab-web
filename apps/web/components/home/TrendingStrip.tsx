@@ -15,9 +15,10 @@ import './trending-strip.css';
 const MIN_ITEMS = 4; // 이보다 적으면 "랭킹"의 의미가 없어 숨김(전체 목록과 동일해짐)
 const MAX_ITEMS = 10;
 
-const TITLES: Record<'daily' | 'weekly' | 'all', string> = {
+const TITLES: Record<'daily' | 'weekly' | 'monthly' | 'all', string> = {
   daily: '오늘 뜨는 작품',
   weekly: '이번 주 인기 작품',
+  monthly: '이번 달 인기 작품',
   all: '인기 작품',
 };
 
@@ -26,7 +27,7 @@ export function TrendingStrip({
   period = 'daily',
 }: {
   posts: Post[];
-  period?: 'daily' | 'weekly' | 'all';
+  period?: 'daily' | 'weekly' | 'monthly' | 'all';
 }) {
   if (posts.length < MIN_ITEMS) return null;
   const items = posts.slice(0, MAX_ITEMS);

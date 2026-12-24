@@ -13,7 +13,9 @@ export async function loadMorePosts(cursor: string | null): Promise<PostPage> {
   return listPage(db, cursor);
 }
 
-export async function fetchRankings(period: 'daily' | 'weekly' | 'all'): Promise<Post[]> {
+export async function fetchRankings(
+  period: 'daily' | 'weekly' | 'monthly' | 'all',
+): Promise<Post[]> {
   const db = await createClient();
   return rankings(db, period);
 }

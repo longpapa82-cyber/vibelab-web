@@ -7,11 +7,12 @@ import { MasonryGrid } from '@/components/MasonryGrid';
 import { EmptyState } from '@/components/EmptyState';
 import './explore.css';
 
-type Tab = 'latest' | 'daily' | 'weekly' | 'all';
+type Tab = 'latest' | 'daily' | 'weekly' | 'monthly' | 'all';
 const TABS: { key: Tab; label: string }[] = [
   { key: 'latest', label: '최신' },
   { key: 'daily', label: '오늘' },
   { key: 'weekly', label: '이번 주' },
+  { key: 'monthly', label: '이번 달' },
   { key: 'all', label: '전체' },
 ];
 
@@ -21,6 +22,7 @@ export function ExploreTabs({ initialLatest }: { initialLatest: Post[] }) {
     latest: initialLatest,
     daily: undefined,
     weekly: undefined,
+    monthly: undefined,
     all: undefined,
   });
   const [loading, setLoading] = useState(false);

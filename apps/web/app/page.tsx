@@ -92,11 +92,15 @@ export default async function Home({
  */
 async function TrendingSection({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
   try {
-    let period: 'daily' | 'weekly' | 'all' = 'daily';
+    let period: 'daily' | 'weekly' | 'monthly' | 'all' = 'daily';
     let posts = await rankings(db, 'daily');
     if (posts.length < 4) {
       period = 'weekly';
       posts = await rankings(db, 'weekly');
+    }
+    if (posts.length < 4) {
+      period = 'monthly';
+      posts = await rankings(db, 'monthly');
     }
     if (posts.length < 4) {
       period = 'all';

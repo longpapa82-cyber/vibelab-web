@@ -398,7 +398,7 @@ export const LIST_CAP = 200;
  */
 export async function rankings(
   db: SupabaseClient,
-  period: 'daily' | 'weekly' | 'all',
+  period: 'daily' | 'weekly' | 'monthly' | 'all',
 ): Promise<Post[]> {
   const { data, error } = await db
     .from('rankings')
