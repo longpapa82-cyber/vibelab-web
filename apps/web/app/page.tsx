@@ -12,6 +12,7 @@ import { MasonryGrid } from '@/components/MasonryGrid';
 import { FeedTabs } from '@/components/home/FeedTabs';
 import { FeedHeader } from '@/components/home/FeedHeader';
 import { TrendingStrip } from '@/components/home/TrendingStrip';
+import { BuildOfTheWeek } from '@/components/home/BuildOfTheWeek';
 import { EmptyState } from '@/components/EmptyState';
 import { Landing } from '@/components/home/Landing';
 import { Footer } from '@/components/home/Sections';
@@ -50,9 +51,9 @@ export default async function Home({
         <main style={{ maxWidth: 1100, margin: '0 auto', padding: 'var(--space-gutter)' }}>
           <AppInstallBanner />
 
-          {/* "지금 뜨는 작품" — 랭킹 전면화(P0-2). 피드와 독립 스트리밍(Suspense)이라 느려도 피드 먼저. */}
+          {/* 발견: Build of the Week(1위 수상) + 트렌딩 스트립. 피드와 독립 스트리밍(느려도 피드 먼저). */}
           <Suspense fallback={null}>
-            <TrendingSection db={db} />
+            <DiscoverySection db={db} />
           </Suspense>
 
           <FeedHeader isFollowing={isFollowing} />
@@ -84,29 +85,49 @@ export default async function Home({
 }
 
 /**
- * "지금 뜨는 작품" 데이터 — daily → weekly → all 폴백.
- * 신선한 랭킹(daily/weekly) 우선, 둘 다 비면(초기엔 작품이 오래돼 시간랭킹 0일 수 있음)
- * 전체 인기작(all)으로 폴백 → 사용자가 항상 "인기작"을 본다.
- * TrendingStrip 이 MIN_ITEMS 미만이면 자체적으로 null 렌더(조건부 노출).
+ * 발견 섹션 통합 — Build of the Week(1위 수상) + 트렌딩 스트립(여러 인기작).
+ * 랭킹을 period별로 한 번만 조회해 공유(중복 쿼리 방지) + Build 작품을 스트립에서 제외(중복 노출 방지).
+ *  - Build: weekly 1위 우선, 없으면 monthly 1위(빈 화면 방지).
+ *  - 스트립: daily→weekly→monthly→all 중 4개 이상 첫 기간.
  * 랭킹 조회 실패가 홈 전체를 깨지 않도록 격리(발견 기능은 보조).
  */
-async function TrendingSection({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
+async function DiscoverySection({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
   try {
-    let period: 'daily' | 'weekly' | 'monthly' | 'all' = 'daily';
-    let posts = await rankings(db, 'daily');
-    if (posts.length < 4) {
-      period = 'weekly';
-      posts = await rankings(db, 'weekly');
+    // period별 랭킹 1회 조회 캐시(Build·스트립이 공유).
+    const cache = new Map<'daily' | 'weekly' | 'monthly' | 'all', Post[]>();
+    const get = async (p: 'daily' | 'weekly' | 'monthly' | 'all') => {
+      if (!cache.has(p)) cache.set(p, await rankings(db, p));
+      return cache.get(p)!;
+    };
+
+    // Build: weekly 1위 → monthly 1위 폴백.
+    let build: { post: Post; period: 'weekly' | 'monthly' } | null = null;
+    for (const p of ['weekly', 'monthly'] as const) {
+      const ranked = await get(p);
+      if (ranked[0]) {
+        build = { post: ranked[0], period: p };
+        break;
+      }
     }
-    if (posts.length < 4) {
-      period = 'monthly';
-      posts = await rankings(db, 'monthly');
+
+    // 스트립: 4개 이상인 첫 기간.
+    let stripPeriod: 'daily' | 'weekly' | 'monthly' | 'all' = 'daily';
+    let stripPosts: Post[] = [];
+    for (const p of ['daily', 'weekly', 'monthly', 'all'] as const) {
+      const ranked = await get(p);
+      if (ranked.length >= 4) {
+        stripPeriod = p;
+        stripPosts = ranked;
+        break;
+      }
     }
-    if (posts.length < 4) {
-      period = 'all';
-      posts = await rankings(db, 'all');
-    }
-    return <TrendingStrip posts={posts} period={period} />;
+
+    return (
+      <>
+        {build ? <BuildOfTheWeek post={build.post} period={build.period} /> : null}
+        <TrendingStrip posts={stripPosts} period={stripPeriod} excludeId={build?.post.id} />
+      </>
+    );
   } catch {
     return null; // 랭킹 미산출/오류 시 조용히 생략 — 피드는 정상 동작
   }

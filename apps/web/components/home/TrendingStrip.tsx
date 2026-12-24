@@ -25,12 +25,16 @@ const TITLES: Record<'daily' | 'weekly' | 'monthly' | 'all', string> = {
 export function TrendingStrip({
   posts,
   period = 'daily',
+  excludeId,
 }: {
   posts: Post[];
   period?: 'daily' | 'weekly' | 'monthly' | 'all';
+  /** Build of the Week 로 이미 전면 노출된 작품 — 스트립에서 제외(중복 방지). */
+  excludeId?: string;
 }) {
-  if (posts.length < MIN_ITEMS) return null;
-  const items = posts.slice(0, MAX_ITEMS);
+  const filtered = excludeId ? posts.filter((p) => p.id !== excludeId) : posts;
+  if (filtered.length < MIN_ITEMS) return null;
+  const items = filtered.slice(0, MAX_ITEMS);
   const title = TITLES[period];
 
   return (

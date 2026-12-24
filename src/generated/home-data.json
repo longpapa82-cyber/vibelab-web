@@ -1,150 +1,143 @@
 {
   "featured": {
-    "id": "ab6e9ac8-ff0e-4a54-b6b4-53b5cdb53b73",
-    "title": "Voice Buddy - 말하면 실시간 음성 통역/여행 회화",
-    "tagline": "말만하면 실시간으로 통역해 주는 서비스",
-    "maker": "longpapa82",
-    "votes": 3,
-    "comments": 1,
+    "title": "PixelForge",
+    "tagline": "텍스트로 픽셀 아트를 생성하는 캔버스",
+    "maker": "dev_bear",
+    "votes": 412,
+    "comments": 67,
     "tags": [
-      "통역,해외여행,실시간",
-      "통역,실시간"
+      "게임",
+      "Canvas"
     ],
-    "type": "app",
+    "type": "web",
     "cover": "a",
-    "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796806952921-6mciu9.jpg",
-    "isSample": false
+    "img": "1550745165-9bc0b252726f",
+    "works": 7,
+    "followers": 1240,
+    "isSample": true
   },
   "works": [
     {
-      "id": "88c40f2c-33d8-4ad0-9830-8c312e2c3168",
-      "title": "AI 플래너",
-      "tagline": "크크",
-      "maker": "longpapa82",
-      "votes": 3,
-      "comments": 3,
+      "title": "Flowboard",
+      "tagline": "칸반 + AI 자동 분류 태스크 보드",
+      "maker": "yuna.codes",
+      "votes": 341,
+      "comments": 51,
       "tags": [
-        "man"
+        "AI",
+        "Next"
       ],
-      "type": "app",
+      "type": "web",
       "cover": "b",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796805356881-2yrtmw.jpg",
-      "isSample": false
+      "img": "1611224923853-80b023f02d71",
+      "isSample": true
     },
     {
-      "id": "c07da1be-8ec5-414a-b38d-353656ca54a9",
-      "title": "도란도란 - AI 친구 상담",
-      "tagline": "마음을 나누는 나만의 AI 친구",
-      "maker": "longpapa82",
-      "votes": 2,
-      "comments": 5,
+      "title": "Prism UI",
+      "tagline": "복붙하는 그라데이션 컴포넌트 킷",
+      "maker": "leo.design",
+      "votes": 298,
+      "comments": 45,
       "tags": [
-        "ai",
-        "친구,온라인"
+        "디자인",
+        "CSS"
       ],
-      "type": "app",
+      "type": "web",
       "cover": "c",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796807232475-5gckhw.jpg",
-      "isSample": false
+      "img": "1618005182384-a83a8bd57fbe",
+      "isSample": true
     },
     {
-      "id": "6a3d2716-2605-4011-92d2-b49c915c0642",
-      "title": "FitSnap - AI 가상 피팅",
-      "tagline": "옷 사기 전, 가상으로 미리 입은 모습을 보여주는 서비스",
-      "maker": "longpapa82",
-      "votes": 2,
-      "comments": 1,
+      "title": "Lumina",
+      "tagline": "AI 레시피 추천 — 냉장고 재료로 요리 완성",
+      "maker": "jiwon.dev",
+      "votes": 284,
+      "comments": 42,
       "tags": [
-        "가상",
-        "피팅,ai"
+        "AI",
+        "React"
       ],
-      "type": "app",
+      "type": "web",
       "cover": "d",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796807102939-6qfm98.jpg",
-      "isSample": false
+      "img": "1495195134817-aeb325a55b65",
+      "wide": true,
+      "isSample": true
     },
     {
-      "id": "8a8a8614-8fdc-4ff0-b886-3cfdd77c8054",
-      "title": "AI Music Studio - 나만의 음악 만들기",
-      "tagline": "텍스트 한 줄로 AI 작곡과 보컬까지 만들어주는 서비스",
-      "maker": "longpapa82",
-      "votes": 2,
-      "comments": 0,
+      "title": "Breathe",
+      "tagline": "호흡 애니메이션 명상 타이머",
+      "maker": "minho",
+      "votes": 224,
+      "comments": 29,
       "tags": [
-        "ai",
-        "노래"
+        "웰니스"
       ],
       "type": "app",
       "cover": "e",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796805169782-9rcnic.jpg",
-      "isSample": false
+      "img": "1506126613408-eca07ce68773",
+      "isSample": true
     },
     {
-      "id": "49e3a3ac-6aab-4d7d-84a5-f5c9efee7f76",
-      "title": "숏킷",
-      "tagline": "유튜브 긴 영상, 30초 핵심 요약 서비스",
-      "maker": "longpapa82",
-      "votes": 1,
-      "comments": 1,
+      "title": "Habitual",
+      "tagline": "스트릭 시각화 습관 추적기",
+      "maker": "dana_w",
+      "votes": 203,
+      "comments": 27,
       "tags": [
-        "유튜브",
-        "요약,영상"
+        "생산성"
       ],
       "type": "app",
       "cover": "f",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796807395907-5g5j4o.jpg",
-      "isSample": false
+      "img": "1484480974693-6ca0a78fb36b",
+      "isSample": true
     },
     {
-      "id": "d0d3ae0d-5ecc-46c8-b5ae-4d0feec64770",
-      "title": "로픽 - AI 계약서 분석",
-      "tagline": "사진으로 찍으면 AI 계약서를 분석해 주는 서비스",
-      "maker": "longpapa82",
-      "votes": 1,
-      "comments": 0,
+      "title": "Moodwave",
+      "tagline": "감정 기반 음악 큐레이션 플레이어",
+      "maker": "sora_kim",
+      "votes": 198,
+      "comments": 23,
       "tags": [
-        "계약서",
-        "검토,계약"
+        "음악",
+        "RN"
       ],
       "type": "app",
       "cover": "g",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796805826612-g0krie.jpg",
-      "isSample": false
+      "img": "1511379938547-c1f69419868d",
+      "wide": true,
+      "isSample": true
     },
     {
-      "id": "3ec81a89-c50d-4e4f-96a3-64197fe4315e",
-      "title": "myToday - 마음 습관 다이어리",
-      "tagline": "오늘의 기분 체크, 할일 관리로 새싹처럼 자라나는 습관",
-      "maker": "longpapa82",
-      "votes": 1,
-      "comments": 0,
+      "title": "Snaplytics",
+      "tagline": "한 줄 코드로 붙이는 실시간 분석",
+      "maker": "alex_p",
+      "votes": 189,
+      "comments": 34,
       "tags": [
-        "할일,기분관리,투두리스트,습관,기분체크,채움"
-      ],
-      "type": "app",
-      "cover": "h",
-      "thumb": "https://ugnidrddovpsykhenczb.supabase.co/storage/v1/object/public/thumbnails/abf6521d-43a3-4172-905f-0868522e7db1/1796805574294-6ewirt.jpg",
-      "isSample": false
-    },
-    {
-      "title": "PixelForge",
-      "tagline": "텍스트로 픽셀 아트를 생성하는 캔버스",
-      "maker": "dev_bear",
-      "votes": 412,
-      "comments": 67,
-      "tags": [
-        "게임",
-        "Canvas"
+        "데이터",
+        "JS"
       ],
       "type": "web",
-      "cover": "a",
-      "img": "1550745165-9bc0b252726f",
-      "works": 7,
-      "followers": 1240,
+      "cover": "h",
+      "img": "1551288049-bebda4e38f71",
+      "isSample": true
+    },
+    {
+      "title": "Daily",
+      "tagline": "3초 만에 기록하는 미니멀 가계부",
+      "maker": "coin_fox",
+      "votes": 156,
+      "comments": 18,
+      "tags": [
+        "생산성"
+      ],
+      "type": "app",
+      "cover": "i",
+      "img": "1554224155-6726b3ff858f",
       "isSample": true
     }
   ],
   "hasSample": true,
-  "realCount": 8,
+  "realCount": 0,
   "generatedHint": "build-time snapshot"
 }
