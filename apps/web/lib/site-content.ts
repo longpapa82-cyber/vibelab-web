@@ -58,7 +58,7 @@ export const FEATURES: { title: string; body: string; icon: FeatureIcon }[] = [
   },
   {
     title: '오늘 밤 1위에 도전',
-    body: '최신 작품에 가중치를 주는 실시간 랭킹 — 어제의 1위도 오늘은 도전자예요.',
+    body: '최신 작품에 가중치를 주는 랭킹이 매일 갱신돼요 — 어제의 1위도 오늘은 도전자예요.',
     icon: 'trophy',
   },
   {

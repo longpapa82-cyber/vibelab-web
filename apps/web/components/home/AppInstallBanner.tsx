@@ -14,7 +14,7 @@ export function AppInstallBanner() {
       <div className="aib-copy">
         <p className="aib-eyebrow">VIBELAB APP</p>
         <p className="aib-head">
-          VibeLab의 모든 기능, 앱에서도 그대로.
+          웹에서 하던 작업, 앱에서도 그대로 이어가세요.
           {!androidLive ? <span className="aib-note"> Android는 곧 출시됩니다.</span> : null}
         </p>
       </div>

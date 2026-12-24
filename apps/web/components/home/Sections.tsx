@@ -96,7 +96,7 @@ export function FinalCTA() {
           앱으로 이어가세요
         </h2>
         <p className="cta-sub">
-          작품 공유·탐색·좋아요·댓글·팔로우 — VibeLab의 모든 기능을 웹과 앱 어디서나 그대로.
+          작품 공유·탐색·좋아요·댓글·팔로우 — 웹과 앱 어디서나 그대로 이어집니다.
         </p>
         <div className="cta-actions">
           <Link href="/signup" className="cta-btn">
