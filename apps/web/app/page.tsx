@@ -6,11 +6,12 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { createClient } from '@/lib/supabase/server';
-import { listPage, listFollowing } from '@vibelab/core/postService';
+import { listPage, listFollowing, rankings } from '@vibelab/core/postService';
 import { Feed } from '@/components/Feed';
 import { MasonryGrid } from '@/components/MasonryGrid';
 import { FeedTabs } from '@/components/home/FeedTabs';
 import { FeedHeader } from '@/components/home/FeedHeader';
+import { TrendingStrip } from '@/components/home/TrendingStrip';
 import { EmptyState } from '@/components/EmptyState';
 import { Landing } from '@/components/home/Landing';
 import { Footer } from '@/components/home/Sections';
@@ -48,6 +49,12 @@ export default async function Home({
       <>
         <main style={{ maxWidth: 1100, margin: '0 auto', padding: 'var(--space-gutter)' }}>
           <AppInstallBanner />
+
+          {/* "지금 뜨는 작품" — 랭킹 전면화(P0-2). 피드와 독립 스트리밍(Suspense)이라 느려도 피드 먼저. */}
+          <Suspense fallback={null}>
+            <TrendingSection db={db} />
+          </Suspense>
+
           <FeedHeader isFollowing={isFollowing} />
 
           {/* useSearchParams 사용 — Next 15 prerender 시 CSR bailout 을 Suspense 로 경계화(공식 권고) */}
@@ -74,6 +81,21 @@ export default async function Home({
       <Footer />
     </>
   );
+}
+
+/**
+ * "지금 뜨는 작품" 데이터 — daily 랭킹 우선, 비면 weekly 폴백.
+ * TrendingStrip 이 MIN_ITEMS 미만이면 자체적으로 null 렌더(조건부 노출).
+ * 랭킹 조회 실패가 홈 전체를 깨지 않도록 격리(발견 기능은 보조).
+ */
+async function TrendingSection({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
+  try {
+    let posts = await rankings(db, 'daily');
+    if (posts.length < 4) posts = await rankings(db, 'weekly');
+    return <TrendingStrip posts={posts} />;
+  } catch {
+    return null; // 랭킹 미산출/오류 시 조용히 생략 — 피드는 정상 동작
+  }
 }
 
 /** 전체 피드 — 무한스크롤(커서). */

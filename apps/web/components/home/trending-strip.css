@@ -1,0 +1,149 @@
+/* "지금 뜨는 작품" 스트립 — 발견·인기작 고도화 P0-2 */
+
+.ts {
+  margin: 0 0 clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.ts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.ts-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.ts-more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+.ts-more:hover {
+  color: var(--color-accent);
+}
+
+/* 가로 스크롤 레일 — 스냅 + 숨은 스크롤바 */
+.ts-rail {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0 0 0.4rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.ts-rail::-webkit-scrollbar {
+  height: 6px;
+}
+.ts-rail::-webkit-scrollbar-thumb {
+  background: var(--color-border-hi);
+  border-radius: var(--radius-full);
+}
+
+.ts-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.ts-card {
+  position: relative;
+  display: block;
+  width: 190px;
+  text-decoration: none;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+}
+.ts-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-e3);
+  border-color: var(--color-border-hi);
+}
+
+/* 순위 번호 — 썸네일 좌상단 오버레이, editorial 대형 숫자 */
+.ts-rank {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-white);
+  text-shadow: 0 1px 6px rgba(11, 18, 32, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-sunk);
+  overflow: hidden;
+}
+.ts-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ts-ph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-ink-faint);
+  background: linear-gradient(135deg, var(--color-sunk), var(--color-accent-wash));
+}
+
+.ts-body {
+  padding: 0.6rem 0.7rem 0.7rem;
+}
+.ts-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin: 0 0 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ts-stats {
+  display: flex;
+  gap: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-card {
+    transition: none;
+  }
+  .ts-card:hover {
+    transform: none;
+  }
+}
