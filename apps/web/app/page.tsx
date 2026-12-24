@@ -6,7 +6,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { createClient } from '@/lib/supabase/server';
-import { listPage, listFollowing, rankings } from '@vibelab/core/postService';
+import { listPage, listFollowing, rankings, rankBadges } from '@vibelab/core/postService';
 import { Feed } from '@/components/Feed';
 import { MasonryGrid } from '@/components/MasonryGrid';
 import { FeedTabs } from '@/components/home/FeedTabs';
@@ -90,18 +90,31 @@ export default async function Home({
  */
 async function TrendingSection({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
   try {
+    let period: 'daily' | 'weekly' = 'daily';
     let posts = await rankings(db, 'daily');
-    if (posts.length < 4) posts = await rankings(db, 'weekly');
-    return <TrendingStrip posts={posts} />;
+    if (posts.length < 4) {
+      period = 'weekly';
+      posts = await rankings(db, 'weekly');
+    }
+    return <TrendingStrip posts={posts} period={period} />;
   } catch {
     return null; // 랭킹 미산출/오류 시 조용히 생략 — 피드는 정상 동작
   }
 }
 
-/** 전체 피드 — 무한스크롤(커서). */
+/** 전체 피드 — 무한스크롤(커서). 첫 작품(featured)의 실제 랭킹 배지 조회해 주입(P1-2). */
 async function AllFeed({ db }: { db: Awaited<ReturnType<typeof createClient>> }) {
   const { items, nextCursor } = await listPage(db);
-  return <Feed initialPosts={items} initialCursor={nextCursor} />;
+  let featuredBadge;
+  if (items[0]) {
+    try {
+      const badges = await rankBadges(db, [items[0].id]);
+      featuredBadge = badges[items[0].id];
+    } catch {
+      /* 배지 조회 실패는 무시 — 피드는 정상 */
+    }
+  }
+  return <Feed initialPosts={items} initialCursor={nextCursor} featuredBadge={featuredBadge} />;
 }
 
 /** 팔로잉 피드 — 팔로우한 작성자 작품(최신). 비면 탐색 유도. */

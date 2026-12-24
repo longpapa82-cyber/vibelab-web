@@ -415,6 +415,50 @@ export async function rankings(
     .map(toPost);
 }
 
+/** 랭킹 배지 — 작품이 daily/weekly Top N 에 들면 부여하는 라벨(발견·고도화 P1-2). */
+export type RankBadge = { period: 'daily' | 'weekly'; rank: number; label: string };
+
+/** 배지 부여 상한: Top N 까지만 "자랑할 만한" 순위로 인정. */
+export const BADGE_TOP_N = 10;
+
+function badgeLabel(period: 'daily' | 'weekly', rank: number): string {
+  const when = period === 'daily' ? '오늘' : '이번 주';
+  return rank === 1 ? `${when} 1위` : `${when} ${rank}위`;
+}
+
+/**
+ * 여러 작품의 랭킹 배지를 한 번에 조회(N+1 방지). post_id → RankBadge 맵.
+ * daily·weekly 중 "더 자랑스러운" 것 우선: daily > weekly, 같은 period면 낮은 rank.
+ * Top N 밖이거나 랭킹 없으면 맵에 없음(= 배지 없음, 정직).
+ */
+export async function rankBadges(
+  db: SupabaseClient,
+  postIds: string[],
+): Promise<Record<string, RankBadge>> {
+  if (postIds.length === 0) return {};
+  const { data, error } = await db
+    .from('rankings')
+    .select('post_id, period, rank')
+    .in('post_id', postIds)
+    .in('period', ['daily', 'weekly'])
+    .lte('rank', BADGE_TOP_N);
+  if (error) throw error;
+  const rows = (data ?? []) as { post_id: string; period: 'daily' | 'weekly'; rank: number }[];
+
+  const out: Record<string, RankBadge> = {};
+  // 우선순위 점수: 낮을수록 좋음. 더 높은 성취(낮은 rank) 우선, 동순위면 daily(더 신선) 우선.
+  // 예: weekly 1위(1.0) < daily 8위(8.?) → "이번 주 1위"가 더 자랑스러운 트로피.
+  const priority = (r: { period: 'daily' | 'weekly'; rank: number }) =>
+    r.rank * 10 + (r.period === 'daily' ? 0 : 1);
+  for (const r of rows) {
+    const cur = out[r.post_id];
+    if (!cur || priority(r) < priority(cur)) {
+      out[r.post_id] = { period: r.period, rank: r.rank, label: badgeLabel(r.period, r.rank) };
+    }
+  }
+  return out;
+}
+
 /** 특정 작성자의 작품 목록(최신순, LIST_CAP 상한). 앱 postService.ts:207 계승. */
 export async function listByAuthor(db: SupabaseClient, authorId: string): Promise<Post[]> {
   const { data, error } = await db

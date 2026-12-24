@@ -90,13 +90,15 @@
   background: rgba(255, 255, 255, 0.9);
   color: var(--color-ink);
 }
-.fc-feat {
+/* 랭킹 배지 — 실제 daily/weekly Top N 진입 작품에만(P1-2). 금색으로 트로피 강조. */
+.fc-rank {
   font-size: 0.65rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
-  color: #fff;
+  background: linear-gradient(135deg, #f5c84b, #e0a92e);
+  color: #3a2a06;
+  white-space: nowrap;
 }
 .fc-title {
   font-family: var(--font-display);

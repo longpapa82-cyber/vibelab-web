@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import type { Post } from '@vibelab/core/types';
+import type { RankBadge } from '@vibelab/core/postService';
 import './featured.css';
 
 function initial(name: string): string {
@@ -12,7 +13,7 @@ function initial(name: string): string {
 const MAX_DEG = 5; // 최대 기울임(과하지 않게)
 
 /** 대표 작품 대형 카드 — scrim+제목 오버레이 + 마우스 추적 3D 틸트(촉각 깊이). */
-export function FeaturedCard({ post }: { post: Post }) {
+export function FeaturedCard({ post, badge }: { post: Post; badge?: RankBadge }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const raf = useRef<number | null>(null);
 
@@ -61,7 +62,8 @@ export function FeaturedCard({ post }: { post: Post }) {
         <div className="fc-overlay">
           <div className="fc-badges">
             <span className="fc-type">{post.type}</span>
-            <span className="fc-feat">오늘의 추천</span>
+            {/* 실제 랭킹 기반 배지만 노출(없으면 생략) — 가짜 '오늘의 추천' 하드코딩 제거(P1-2) */}
+            {badge ? <span className="fc-rank">🏆 {badge.label}</span> : null}
           </div>
           <h2 className="fc-title">{post.title}</h2>
           {post.tagline ? <p className="fc-tagline">{post.tagline}</p> : null}

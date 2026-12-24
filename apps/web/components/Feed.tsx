@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Post } from '@vibelab/core/types';
+import type { RankBadge } from '@vibelab/core/postService';
 import { loadMorePosts } from '@/app/actions';
 import { MasonryGrid } from './MasonryGrid';
 import { FeaturedCard } from './FeaturedCard';
@@ -15,9 +16,11 @@ interface FeedProps {
   initialCursor: string | null;
   /** 상단 대형 featured 카드 노출(피드 첫 작품). 기본 true. */
   featured?: boolean;
+  /** featured 작품의 실제 랭킹 배지(서버 조회, 없으면 배지 미표시). */
+  featuredBadge?: RankBadge;
 }
 
-export function Feed({ initialPosts, initialCursor, featured = true }: FeedProps) {
+export function Feed({ initialPosts, initialCursor, featured = true, featuredBadge }: FeedProps) {
   const [posts, setPosts] = useState(initialPosts);
   const [cursor, setCursor] = useState(initialCursor);
   const [loading, setLoading] = useState(false);
@@ -59,7 +62,7 @@ export function Feed({ initialPosts, initialCursor, featured = true }: FeedProps
 
   return (
     <>
-      {feat ? <FeaturedCard post={feat} /> : null}
+      {feat ? <FeaturedCard post={feat} badge={featuredBadge} /> : null}
       <MasonryGrid posts={rest} />
       {cursor !== null ? (
         <div ref={sentinel}>
