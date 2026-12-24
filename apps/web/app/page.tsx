@@ -5,6 +5,7 @@
  */
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import type { Post } from '@vibelab/core/types';
 import { createClient } from '@/lib/supabase/server';
 import { listPage, listFollowing, rankings, rankBadges } from '@vibelab/core/postService';
 import { Feed } from '@/components/Feed';
