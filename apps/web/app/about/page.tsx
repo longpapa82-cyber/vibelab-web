@@ -22,10 +22,11 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const db = await createClient();
-  const { items } = await listPage(db);
+  // 로그인 여부로 랜딩 CTA 분기(P0): 로그인 사용자에겐 '가입' 대신 '작품 올리기' 유도.
+  const [{ items }, { data: { user } }] = await Promise.all([listPage(db), db.auth.getUser()]);
   return (
     <>
-      <Landing posts={items} />
+      <Landing posts={items} isAuthed={!!user} />
       <Footer />
     </>
   );

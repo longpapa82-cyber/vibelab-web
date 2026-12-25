@@ -9,11 +9,11 @@ import './sections.css';
  * 서비스 랜딩 — 홈(비로그인)과 /about 에서 공유. 히어로(배경 작품 스크롤)·기능·사용법·쇼케이스·CTA.
  * posts: 히어로 배경 + 쇼케이스 그리드용 작품. 비면 그라데이션 폴백.
  */
-export function Landing({ posts = [] }: { posts?: Post[] }) {
+export function Landing({ posts = [], isAuthed = false }: { posts?: Post[]; isAuthed?: boolean }) {
   const showcase = posts.slice(0, 8);
   return (
     <>
-      <Hero posts={posts} />
+      <Hero posts={posts} isAuthed={isAuthed} />
       <Features />
       <HowItWorks />
       {showcase.length > 0 ? (
@@ -29,7 +29,7 @@ export function Landing({ posts = [] }: { posts?: Post[] }) {
           </div>
         </section>
       ) : null}
-      <FinalCTA />
+      <FinalCTA isAuthed={isAuthed} />
     </>
   );
 }

@@ -78,7 +78,7 @@ export function HowItWorks() {
 }
 
 /** 최종 앱 설치 유도 CTA. */
-export function FinalCTA() {
+export function FinalCTA({ isAuthed = false }: { isAuthed?: boolean }) {
   return (
     <section className="sec sec-cta" aria-labelledby="cta-title">
       {/* 거대 브랜드 워드마크 — 배경 각인(히어로와 일관) */}
@@ -88,19 +88,30 @@ export function FinalCTA() {
       <div className="sec-inner cta-inner">
         <p className="cta-eyebrow">
           <span className="cta-eyebrow-rule" aria-hidden />
-          START NOW
+          {isAuthed ? 'KEEP BUILDING' : 'START NOW'}
         </p>
+        {/* 로그인 사용자에겐 가입 설득 대신 '작품 공유' 행동 유도(소개 페이지 로그인 분기, P0) */}
         <h2 id="cta-title" className="cta-title">
-          웹에서 시작하고,
-          <br />
-          앱으로 이어가세요
+          {isAuthed ? (
+            <>
+              만든 작품을
+              <br />
+              공유해보세요
+            </>
+          ) : (
+            <>
+              웹에서 시작하고,
+              <br />
+              앱으로 이어가세요
+            </>
+          )}
         </h2>
         <p className="cta-sub">
           작품 공유·탐색·좋아요·댓글·팔로우 — 웹과 앱 어디서나 그대로 이어집니다.
         </p>
         <div className="cta-actions">
-          <Link href="/signup" className="cta-btn">
-            웹에서 바로 시작
+          <Link href={isAuthed ? '/submit' : '/signup'} className="cta-btn">
+            {isAuthed ? '작품 올리기' : '웹에서 바로 시작'}
           </Link>
         </div>
         <div className="cta-stores">

@@ -9,7 +9,7 @@ import './hero.css';
  * 히어로 — 에디토리얼 좌측 비대칭. 거대 타이포가 레이아웃을 지배.
  * 배경: 작품 쇼케이스(우측 집중) + 워드마크 각인. 우측 메타에 라이브 지표.
  */
-export function Hero({ posts = [] }: { posts?: Post[] }) {
+export function Hero({ posts = [], isAuthed = false }: { posts?: Post[]; isAuthed?: boolean }) {
   const hasShowcase = posts.length >= 3;
   const workCount = posts.length;
 
@@ -49,8 +49,9 @@ export function Hero({ posts = [] }: { posts?: Post[] }) {
               →
             </span>
           </Link>
-          <Link href="/signup" className="hero-btn hero-btn-text">
-            지금 시작하기
+          {/* 로그인 사용자에겐 가입 대신 '작품 올리기'(소개 페이지의 로그인 분기, P0) */}
+          <Link href={isAuthed ? '/submit' : '/signup'} className="hero-btn hero-btn-text">
+            {isAuthed ? '작품 올리기' : '지금 시작하기'}
           </Link>
         </div>
 
