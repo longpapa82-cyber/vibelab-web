@@ -4,13 +4,15 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 18px 20px;
+  padding: 20px 24px;
   margin-bottom: 1.5rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  /* 옅은 인디고 워시 — "특별한 배너" 신호(전면 그라데 아닌 좌→우 은은한 틴트). */
+  background: linear-gradient(100deg, var(--color-accent-wash) 0%, var(--color-surface) 46%);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 18%, var(--color-border));
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-e1);
   position: relative;
+  overflow: hidden;
 }
 .aib-copy {
   flex: 1;
@@ -25,9 +27,9 @@
 }
 .aib-head {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
   margin: 0;
   line-height: 1.35;

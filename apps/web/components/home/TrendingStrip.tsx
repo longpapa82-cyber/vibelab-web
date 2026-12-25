@@ -40,9 +40,15 @@ export function TrendingStrip({
   return (
     <section className="ts" aria-labelledby="ts-heading">
       <div className="ts-head">
-        <h2 id="ts-heading" className="ts-title">
-          {title}
-        </h2>
+        <div className="ts-head-text">
+          <p className="ts-eyebrow">
+            <span className="ts-eyebrow-rule" aria-hidden />
+            TRENDING
+          </p>
+          <h2 id="ts-heading" className="ts-title">
+            {title}
+          </h2>
+        </div>
         <Link href="/explore" className="ts-more">
           전체 랭킹 →
         </Link>
