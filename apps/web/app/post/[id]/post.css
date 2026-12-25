@@ -28,6 +28,7 @@ html:has(main.pd) {
   object-fit: contain;
   display: block;
   background: var(--color-sunk);
+  box-shadow: 0 24px 60px -32px color-mix(in oklab, var(--color-ink) 40%, transparent);
 }
 /* 모바일 — 세로 공간 더 제한(화면 뒤덮음 방지) */
 @media (max-width: 640px) {
@@ -43,18 +44,22 @@ html:has(main.pd) {
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--color-accent);
-  background: var(--color-accent-wash);
-  padding: 3px 10px;
+  background: color-mix(in oklab, var(--color-accent-wash) 70%, transparent);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  padding: 4px 11px;
   border-radius: var(--radius-full);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 18%, transparent);
 }
 .pd-title {
   font-family: var(--font-display);
-  font-size: var(--text-headline);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0.4em 0 0.2em;
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0.4em 0 0.25em;
 }
 .pd-maker {
   color: var(--color-ink-soft);

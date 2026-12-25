@@ -22,6 +22,7 @@ export default async function SavedPage() {
 
   return (
     <main style={{ maxWidth: 1100, margin: '0 auto', padding: 'var(--space-gutter)' }}>
+      <p className="page-kicker">COLLECTION</p>
       <h1 className="page-heading">저장한 작품</h1>
       {posts.length > 0 ? (
         <MasonryGrid posts={posts} />

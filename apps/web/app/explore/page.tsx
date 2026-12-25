@@ -20,6 +20,7 @@ export default async function ExplorePage() {
   return (
     <>
       <main style={{ maxWidth: 1100, margin: '0 auto', padding: 'var(--space-gutter)' }}>
+        <p className="page-kicker">DISCOVER</p>
         <h1 className="page-heading">탐색</h1>
         <ExploreTabs initialLatest={latest} />
       </main>

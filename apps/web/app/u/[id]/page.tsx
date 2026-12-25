@@ -71,6 +71,9 @@ export default async function ProfilePage({ params }: Params) {
           )}
         </span>
         <div style={{ flex: 1 }}>
+          <p className="up-kicker" aria-hidden>
+            MAKER
+          </p>
           <h1 className="up-name">{p.nickname}</h1>
           {p.bio ? <p className="up-bio">{p.bio}</p> : null}
           <div className="up-stats">

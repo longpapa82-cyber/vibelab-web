@@ -19,6 +19,7 @@ export default async function SubmitPage() {
   return (
     <>
       <main style={{ maxWidth: 640, margin: '0 auto', padding: 'var(--space-gutter)' }}>
+        <p className="page-kicker">CREATE</p>
         <h1 className="page-heading">작품 올리기</h1>
         <SubmitForm />
       </main>

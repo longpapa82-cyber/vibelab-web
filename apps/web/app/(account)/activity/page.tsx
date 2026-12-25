@@ -21,6 +21,7 @@ export default async function ActivityPage() {
 
   return (
     <main style={{ maxWidth: 640, margin: '0 auto', padding: 'var(--space-gutter)' }}>
+      <p className="page-kicker">ACTIVITY</p>
       <h1 className="page-heading">활동</h1>
       <NotificationList notifications={notifications} />
     </main>
