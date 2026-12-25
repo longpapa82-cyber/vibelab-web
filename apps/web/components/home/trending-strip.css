@@ -79,19 +79,30 @@
   border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-border-hi));
 }
 
-/* 순위 번호 — 썸네일 좌상단 오버레이, editorial 대형 숫자 */
+/* 순위 번호 — 거대 에디토리얼 숫자(매거진 목차식). "확 멋지게" 임팩트. */
 .ts-rank {
   position: absolute;
-  top: 6px;
-  left: 8px;
+  top: 2px;
+  left: 10px;
   z-index: 2;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 3.2rem;
   font-weight: 700;
   line-height: 1;
   color: var(--color-white);
-  text-shadow: 0 1px 6px rgba(11, 18, 32, 0.45);
+  text-shadow: 0 2px 16px rgba(11, 18, 32, 0.6);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+/* 숫자 가독성 — 썸네일 상단에 짧은 스크림 */
+.ts-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 55%;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(11, 18, 32, 0.5), transparent);
+  pointer-events: none;
 }
 
 .ts-thumb {

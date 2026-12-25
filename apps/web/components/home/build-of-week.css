@@ -24,7 +24,7 @@
 
 .botw-media {
   position: relative;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 8; /* 더 큰 무대 — 매거진 커버 비율 */
   background: var(--color-sunk);
   overflow: hidden;
 }
@@ -36,7 +36,7 @@
   transition: transform var(--duration) var(--ease-out-expo);
 }
 .botw-card:hover .botw-media img {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 .botw-ph {
   width: 100%;
@@ -50,16 +50,24 @@
   background: linear-gradient(135deg, var(--color-accent), var(--color-violet));
 }
 
-/* 아래→위 어둡게 — 텍스트 가독성 */
+/* 극적인 무대 조명 — 아래+좌측 이중 비네팅으로 텍스트가 "그림자 위에 뜬" 매거진 커버 느낌.
+   + 인디고 틴트를 좌하단에 은은하게(컨셉 유지 포인트). */
 .botw-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(11, 18, 32, 0.82) 0%,
-    rgba(11, 18, 32, 0.45) 38%,
-    rgba(11, 18, 32, 0) 70%
-  );
+  background:
+    linear-gradient(
+      105deg,
+      rgba(11, 18, 32, 0.9) 0%,
+      rgba(11, 18, 32, 0.55) 34%,
+      rgba(11, 18, 32, 0.1) 60%,
+      rgba(11, 18, 32, 0) 78%
+    ),
+    radial-gradient(
+      120% 90% at 0% 100%,
+      color-mix(in oklab, var(--color-accent) 32%, transparent) 0%,
+      transparent 55%
+    );
 }
 
 .botw-body {
@@ -67,23 +75,26 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: clamp(1.1rem, 0.8rem + 1.5vw, 2rem);
+  padding: clamp(1.4rem, 1rem + 2.5vw, 3rem);
   color: var(--color-white);
+  max-width: 72%;
 }
 
 .botw-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 5px 12px 5px 10px;
+  padding: 6px 14px 6px 11px;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, #f5c84b, #e0a92e);
+  background: linear-gradient(135deg, #ffd96b, #e0a92e);
   color: #3a2a06;
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.9rem;
+  /* 수상 뱃지 글로우 — 트로피 존재감↑ */
+  box-shadow: 0 2px 16px rgba(224, 169, 46, 0.45);
 }
 .botw-trophy {
   font-size: 0.85rem;
@@ -92,10 +103,12 @@
 .botw-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.4rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.4rem;
+  /* 거대 에디토리얼 타이포 — "매거진 커버" 임팩트(확 멋지게의 핵심) */
+  font-size: clamp(2rem, 1.2rem + 4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.5rem;
+  text-shadow: 0 2px 24px rgba(11, 18, 32, 0.5);
 }
 .botw-tagline {
   font-size: clamp(0.9rem, 0.85rem + 0.3vw, 1.05rem);
