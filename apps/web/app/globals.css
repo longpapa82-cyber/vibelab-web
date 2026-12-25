@@ -36,6 +36,20 @@ body {
   word-break: keep-all;
 }
 
+/* 전역 그레인 질감(디자인 고도화 P1) — 평면 흰 화면에 종이 질감을 더해 "목업 느낌" 탈피.
+   SVG feTurbulence noise 를 data-URI 로 인라인(네트워크 요청 0, 벡터라 모든 해상도 선명).
+   position:fixed 로 스크롤 무관 고정, pointer-events:none 로 클릭 투과. opacity 는 토큰 제어. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity, 0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
 a {
   color: var(--color-accent);
 }
