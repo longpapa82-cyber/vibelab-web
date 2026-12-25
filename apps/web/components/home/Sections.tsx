@@ -126,6 +126,10 @@ export function FinalCTA({ isAuthed = false }: { isAuthed?: boolean }) {
 export function Footer() {
   return (
     <footer className="ft">
+      {/* 거대 반투명 브랜드 워드마크 — 각인(에디토리얼 임팩트). */}
+      <span className="ft-wordmark" aria-hidden>
+        VibeLab
+      </span>
       <div className="ft-inner">
         <div>
           <p className="ft-brand">{SITE.nameEn}</p>

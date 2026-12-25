@@ -418,11 +418,33 @@
 
 /* 푸터 */
 .ft {
+  position: relative;
+  overflow: hidden;
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
-  padding: clamp(2rem, 1.5rem + 2vw, 3rem) var(--space-gutter);
+  padding: clamp(2.5rem, 2rem + 3vw, 4.5rem) var(--space-gutter) clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+/* 거대 반투명 브랜드 워드마크 — 하단 각인(FinalCTA 패턴 일관). */
+.ft-wordmark {
+  position: absolute;
+  left: 50%;
+  bottom: -0.3em;
+  transform: translateX(-50%);
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 20vw, 18rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  opacity: 0.035;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 .ft-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1100px;
   margin: 0 auto;
   display: flex;
