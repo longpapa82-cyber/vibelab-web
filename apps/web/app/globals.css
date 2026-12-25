@@ -185,3 +185,17 @@ p {
     display: none;
   }
 }
+
+/* 글래스 2.0 접근성 폴백(P1): 투명도 민감 사용자·미지원 환경에선 불투명 배경으로 대체.
+   backdrop-filter 미지원(구형)·prefers-reduced-transparency 모두 가독성 유지. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tint: rgba(255, 255, 255, 0.97);
+    --glass-filter: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass-tint: rgba(255, 255, 255, 0.95);
+  }
+}

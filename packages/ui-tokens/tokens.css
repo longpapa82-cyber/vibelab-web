@@ -34,7 +34,10 @@
   /* ── 글래스(에디토리얼 × 글래스) ── */
   --glass-tint: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(11, 18, 32, 0.06);
-  --glass-blur: 20px;
+  --glass-blur: 16px;
+  /* 글래스모피즘 2.0(디자인 고도화 P1): blur 만의 "회색 진흙"을 saturate+brightness 로 보정
+     → 뒤 색이 선명히 비치는 프로스트 유리. 떠있는 레이어(네비바·배지)에만. */
+  --glass-filter: blur(16px) saturate(150%) brightness(1.08);
   --grain-opacity: 0.03;       /* 라이트: 아주 옅은 종이 질감(평면감 제거, 신뢰감 유지) — 디자인 고도화 P1 */
 
   /* ── 시그니처 그라데이션 3색 ── */

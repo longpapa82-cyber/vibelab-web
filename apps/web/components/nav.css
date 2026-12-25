@@ -3,7 +3,9 @@
   top: 0;
   z-index: 50;
   background: var(--glass-tint);
-  backdrop-filter: blur(var(--glass-blur));
+  /* 글래스 2.0(P1): blur+saturate+brightness 로 선명한 프로스트. */
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
   border-bottom: 1px solid var(--color-border);
 }
 .nav-inner {

@@ -92,7 +92,8 @@
   border-radius: var(--radius-full);
   background: var(--glass-tint);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
   color: var(--color-ink);
 }
 
