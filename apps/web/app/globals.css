@@ -92,7 +92,8 @@ p {
 .empty-state-cta {
   display: inline-block;
   margin-top: 0.5rem;
-  background: var(--color-accent);
+  /* 인디고 절제(P0): 액션 버튼은 뉴트럴 딥네이비(hero-btn-primary 일관). 인디고는 강조에만. */
+  background: var(--color-ink);
   color: #fff;
   font-weight: 600;
   font-size: 0.9rem;

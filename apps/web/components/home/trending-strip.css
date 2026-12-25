@@ -75,7 +75,8 @@
 .ts-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-e3);
-  border-color: var(--color-border-hi);
+  /* 디자인 고도화(P0): 호버 보더 옅은 인디고 강조 — PostCard 와 일관. */
+  border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-border-hi));
 }
 
 /* 순위 번호 — 썸네일 좌상단 오버레이, editorial 대형 숫자 */

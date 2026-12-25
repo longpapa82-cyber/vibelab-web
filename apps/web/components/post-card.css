@@ -19,7 +19,8 @@
   box-shadow:
     0 2px 6px rgba(16, 24, 40, 0.06),
     0 18px 40px -12px rgba(16, 24, 40, 0.18);
-  border-color: var(--color-border-hi);
+  /* 디자인 고도화(P0): 호버 보더를 옅은 인디고로 — 작품에 "선택됨" 강조(인디고는 강조에만 규율). */
+  border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-border-hi));
 }
 .pc:active {
   transform: translateY(-2px) scale(0.993);
