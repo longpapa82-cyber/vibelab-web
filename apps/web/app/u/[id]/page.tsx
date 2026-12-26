@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: desc,
     openGraph: { title: p.nickname, description: desc, images: [ogImg], type: 'profile', url: `${ORIGIN}/u/${p.id}` },
     twitter: { card: 'summary_large_image', title: p.nickname, description: desc, images: [ogImg] },
-    other: { 'apple-itunes-app': `app-id=${APP_STORE_ID}` },
+    // iOS Smart App Banner(app-argument로 이 프로필 컨텍스트 전달). Android는 하단 SmartAppBanner가 처리.
+    other: { 'apple-itunes-app': `app-id=${APP_STORE_ID}, app-argument=${ORIGIN}/u/${p.id}` },
     alternates: { canonical: `${ORIGIN}/u/${p.id}` },
   };
 }

@@ -1,0 +1,117 @@
+/* 하단 플로팅 앱 유도 카드 — 모바일 전용, 글래스 미니멀(vibeLab 디자인 토큰 재사용). */
+.sab {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 90;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+
+  background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--color-ink) 45%, transparent);
+
+  animation: sab-rise var(--duration-normal, 300ms) var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@keyframes sab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sab-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-wash);
+}
+.sab-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sab-text {
+  flex: 1;
+  min-width: 0;
+}
+.sab-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.sab-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--color-ink-soft);
+  /* 2줄 넘으면 생략 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sab-cta {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 9px 14px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-accent);
+  color: #fff;
+  text-decoration: none;
+  transition: filter var(--duration-fast, 150ms) var(--ease-out-expo, ease);
+}
+.sab-cta:hover {
+  filter: brightness(1.06);
+}
+.sab-cta:active {
+  filter: brightness(0.96);
+}
+
+.sab-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-faint);
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: var(--radius-full, 999px);
+  display: grid;
+  place-items: center;
+  transition: background var(--duration-fast, 150ms) ease;
+}
+.sab-close:hover {
+  background: var(--color-sunk);
+  color: var(--color-ink-soft);
+}
+
+/* 데스크톱에서는 숨김(모바일 앱 유도 전용) */
+@media (min-width: 768px) {
+  .sab {
+    display: none;
+  }
+}

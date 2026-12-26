@@ -10,6 +10,7 @@ import { clip, safeUrl, safeJsonLd } from '@vibelab/core/seo';
 import { CommentsSection } from './CommentsSection';
 import { PostActions } from './PostActions';
 import { PostMenu } from './PostMenu';
+import { SmartAppBanner } from '@/components/SmartAppBanner';
 import './post.css';
 import './post-actions.css';
 import './post-menu.css';
@@ -40,7 +41,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `${ORIGIN}/post/${post.id}`,
     },
     twitter: { card: 'summary_large_image', title: post.title, description: desc, images: [ogImg] },
-    // Smart App Banner(apple-itunes-app) 제거 — 웹에서 그대로 이용(앱 유도 배너 X).
+    // iOS Smart App Banner — 설치자는 앱, 미설치자는 App Store(app-argument로 이 작품 컨텍스트 전달).
+    // Android는 네이티브 meta 없음 → 하단 SmartAppBanner 컴포넌트가 UA 감지로 Play 분기.
+    other: { 'apple-itunes-app': `app-id=6841915325, app-argument=${ORIGIN}/post/${post.id}` },
     alternates: { canonical: `${ORIGIN}/post/${post.id}` },
   };
 }
@@ -139,6 +142,9 @@ export default async function PostPage({ params }: Params) {
           likedIds={likedCommentIds}
         />
       </section>
+
+      {/* 공유받은 모바일 방문자를 올바른 스토어로(iOS→App Store·Android→Play). 미설치자 유도. */}
+      <SmartAppBanner />
     </main>
   );
 }
