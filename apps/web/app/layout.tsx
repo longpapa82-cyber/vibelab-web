@@ -14,6 +14,7 @@ import './globals.css';
 import { createClient } from '@/lib/supabase/server';
 import { AuthProvider } from './providers';
 import { NavBar } from '@/components/NavBar';
+import { Analytics } from '@/components/Analytics';
 
 export const metadata: Metadata = {
   title: 'VibeLab',
@@ -35,6 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <NavBar />
           {children}
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
