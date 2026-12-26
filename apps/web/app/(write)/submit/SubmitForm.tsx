@@ -21,6 +21,8 @@ export interface SubmitInitial {
   title: string;
   tagline: string;
   link: string;
+  iosLink: string | null;
+  androidLink: string | null;
   tags: string[];
   img: string | null;
 }
@@ -32,6 +34,8 @@ export function SubmitForm({ initial }: { initial?: SubmitInitial }) {
   const [title, setTitle] = useState(initial?.title ?? '');
   const [tagline, setTagline] = useState(initial?.tagline ?? '');
   const [link, setLink] = useState(initial?.link ?? '');
+  const [iosLink, setIosLink] = useState(initial?.iosLink ?? '');
+  const [androidLink, setAndroidLink] = useState(initial?.androidLink ?? '');
   const [tagsRaw, setTagsRaw] = useState(initial?.tags.join(' ') ?? '');
   const [existingImg] = useState<string | null>(initial?.img ?? null);
   const [file, setFile] = useState<File | null>(null);
@@ -53,8 +57,13 @@ export function SubmitForm({ initial }: { initial?: SubmitInitial }) {
       setError('제목을 입력해주세요.');
       return;
     }
-    if (!link.trim()) {
+    // 링크 정책(서버 resolveLinks 와 동일): web=웹 링크 필수, app=스토어 중 최소 1개.
+    if (type === 'web' && !link.trim()) {
       setError('작품 링크를 입력해주세요.');
+      return;
+    }
+    if (type === 'app' && !iosLink.trim() && !androidLink.trim()) {
+      setError('앱 작품은 App Store 또는 Play 스토어 링크 중 하나 이상이 필요해요.');
       return;
     }
     startTransition(async () => {
@@ -77,6 +86,8 @@ export function SubmitForm({ initial }: { initial?: SubmitInitial }) {
           title: title.trim(),
           tagline: tagline.trim(),
           link: link.trim(),
+          iosLink: type === 'app' ? iosLink.trim() : undefined,
+          androidLink: type === 'app' ? androidLink.trim() : undefined,
           tags: parseTags(tagsRaw),
           img: imgUrl,
         };
@@ -128,18 +139,57 @@ export function SubmitForm({ initial }: { initial?: SubmitInitial }) {
           style={{ resize: 'vertical' }}
         />
       </label>
-      <label className="auth-field">
-        <span className="auth-label">작품 링크</span>
-        <input
-          className="auth-input"
-          type="url"
-          inputMode="url"
-          placeholder="https://"
-          value={link}
-          onChange={(e) => setLink(e.target.value)}
-          required
-        />
-      </label>
+      {/* 링크: web=단일 웹 링크, app=iOS/Android 스토어 + 웹(선택). post_type 연동. */}
+      {type === 'web' ? (
+        <label className="auth-field">
+          <span className="auth-label">작품 링크</span>
+          <input
+            className="auth-input"
+            type="url"
+            inputMode="url"
+            placeholder="https://"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            required
+          />
+        </label>
+      ) : (
+        <>
+          <label className="auth-field">
+            <span className="auth-label">App Store 링크 {!androidLink.trim() ? '*' : '(선택)'}</span>
+            <input
+              className="auth-input"
+              type="url"
+              inputMode="url"
+              placeholder="https://apps.apple.com/..."
+              value={iosLink}
+              onChange={(e) => setIosLink(e.target.value)}
+            />
+          </label>
+          <label className="auth-field">
+            <span className="auth-label">Play 스토어 링크 {!iosLink.trim() ? '*' : '(선택)'}</span>
+            <input
+              className="auth-input"
+              type="url"
+              inputMode="url"
+              placeholder="https://play.google.com/store/apps/..."
+              value={androidLink}
+              onChange={(e) => setAndroidLink(e.target.value)}
+            />
+          </label>
+          <label className="auth-field">
+            <span className="auth-label">웹/홈페이지 링크 (선택)</span>
+            <input
+              className="auth-input"
+              type="url"
+              inputMode="url"
+              placeholder="https://"
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+            />
+          </label>
+        </>
+      )}
       <label className="auth-field">
         <span className="auth-label">태그 (공백으로 구분, 최대 6개)</span>
         <input

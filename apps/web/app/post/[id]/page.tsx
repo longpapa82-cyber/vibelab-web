@@ -11,6 +11,7 @@ import { CommentsSection } from './CommentsSection';
 import { PostActions } from './PostActions';
 import { PostMenu } from './PostMenu';
 import { SmartAppBanner } from '@/components/SmartAppBanner';
+import { PostLinks } from './PostLinks';
 import './post.css';
 import './post-actions.css';
 import './post-menu.css';
@@ -61,7 +62,10 @@ export default async function PostPage({ params }: Params) {
   ]);
   if (!post) notFound(); // non-active/없음 → 404 (삭제·숨김 즉시 반영, 설계 C2)
 
-  const linkHref = safeUrl(post.link); // UGC 링크 스킴 검증
+  // UGC 링크 스킴 검증(javascript: 등 차단). app 작품은 iOS/Android 스토어 링크도.
+  const linkHref = safeUrl(post.link);
+  const iosHref = post.iosLink ? safeUrl(post.iosLink) : null;
+  const androidHref = post.androidLink ? safeUrl(post.androidLink) : null;
 
   // viewer 오버레이 — 로그인 시 내 좋아요·저장 상태(비로그인은 조회 생략)
   let liked = false;
@@ -119,13 +123,12 @@ export default async function PostPage({ params }: Params) {
             ))}
           </ul>
         ) : null}
-        <div className="pd-cta">
-          {linkHref ? (
-            <a className="pd-btn" href={linkHref} target="_blank" rel="noopener noreferrer nofollow">
-              작품 보러가기 ↗
-            </a>
-          ) : null}
-        </div>
+        <PostLinks
+          type={post.type}
+          webLink={linkHref}
+          iosLink={iosHref}
+          androidLink={androidHref}
+        />
         <PostActions
           postId={post.id}
           title={post.title}

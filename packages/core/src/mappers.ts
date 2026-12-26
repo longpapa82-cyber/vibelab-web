@@ -28,6 +28,8 @@ export function toPost(raw: RawPost): Post {
     comments: raw.comment_count,
     tags: normalizeTags(raw.tags), // NULL/비문자 방어
     link: raw.link_url,
+    iosLink: raw.ios_link ?? null,
+    androidLink: raw.android_link ?? null,
     authorId: raw.author_id,
     createdAt: raw.created_at, // 정렬·상대시각 파생의 원본
   };

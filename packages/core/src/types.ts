@@ -13,6 +13,8 @@ export interface RawPost {
   title: string;
   description: string | null;
   link_url: string;
+  ios_link: string | null;
+  android_link: string | null;
   thumbnail_url: string | null;
   tags: string[];
   like_count: number;
@@ -35,6 +37,8 @@ export interface Post {
   comments: number;
   tags: string[];
   link: string;
+  iosLink: string | null;
+  androidLink: string | null;
   authorId: string;
   createdAt: string;
 }

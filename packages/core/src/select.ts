@@ -6,7 +6,7 @@
  * 앱 preview/src/lib/postService.ts:84 그대로 — 변경 시 양쪽 동시 반영.
  */
 export const POST_SELECT = `
-  id, author_id, post_type, title, description, link_url, thumbnail_url, tags,
+  id, author_id, post_type, title, description, link_url, ios_link, android_link, thumbnail_url, tags,
   like_count, comment_count, created_at, status,
   author:profiles!posts_author_id_fkey ( nickname, avatar_url )
 ` as const;
@@ -22,7 +22,7 @@ export const COMMENT_SELECT = `
  * bio 는 RLS 로 막힌 게 아니라 조인 SELECT 에 넣어야 나온다(기존 generate-profile-pages.mjs 와 동일).
  */
 export const PROFILE_POST_SELECT = `
-  id, author_id, post_type, title, description, link_url, thumbnail_url, tags,
+  id, author_id, post_type, title, description, link_url, ios_link, android_link, thumbnail_url, tags,
   like_count, comment_count, created_at, status,
   author:profiles!posts_author_id_fkey ( nickname, avatar_url, bio )
 ` as const;

@@ -39,6 +39,8 @@ export default async function EditPostPage({ params }: Params) {
           title: post.title,
           tagline: post.tagline,
           link: post.link,
+          iosLink: post.iosLink,
+          androidLink: post.androidLink,
           tags: post.tags,
           img: post.img,
         }}

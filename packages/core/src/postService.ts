@@ -20,7 +20,9 @@ export interface PostInput {
   type: 'web' | 'app';
   title: string;
   tagline: string;
-  link: string;
+  link: string; // 웹/데모 링크. web 타입 필수, app 타입은 선택(홈페이지 등)
+  iosLink?: string; // app 타입의 App Store 링크(선택)
+  androidLink?: string; // app 타입의 Play Store 링크(선택)
   tags: string[];
   img: string | null; // 업로드된 thumbnail url
 }
@@ -89,6 +91,39 @@ function assertPostInput(input: PostInput): void {
   if (input.tagline.trim().length > LIMITS.description) throw new Error('설명이 너무 길어요.');
 }
 
+/**
+ * 작품 링크 검증·정규화(create/update 공통). post_type 연동 정책:
+ *  - web: link_url(웹/데모) 필수. ios/android 는 무시(null).
+ *  - app: ios/android 중 최소 1개 필수. link_url(홈페이지)·나머지 하나는 선택.
+ * 반환값은 DB insert/update 에 바로 쓸 컬럼 3개. 폼 우회 직접 POST 도 이 서버 검증으로 차단.
+ */
+function resolveLinks(input: PostInput): {
+  link_url: string;
+  ios_link: string | null;
+  android_link: string | null;
+} {
+  const web = input.link?.trim() ? normalizeUrl(input.link) : null;
+  const ios = input.iosLink?.trim() ? normalizeUrl(input.iosLink) : null;
+  const android = input.androidLink?.trim() ? normalizeUrl(input.androidLink) : null;
+
+  // 입력된 링크가 http(s) 로 정규화 안 되면(잘못된 주소) 거부.
+  if (input.link?.trim() && !web) throw new Error('웹 링크는 올바른 http/https 주소여야 해요.');
+  if (input.iosLink?.trim() && !ios) throw new Error('App Store 링크는 올바른 http/https 주소여야 해요.');
+  if (input.androidLink?.trim() && !android)
+    throw new Error('Play 스토어 링크는 올바른 http/https 주소여야 해요.');
+
+  if (input.type === 'app') {
+    // app 작품: 스토어 어디로도 못 보내는 작품 방지 → ios/android 중 최소 1개 필수.
+    if (!ios && !android) throw new Error('앱 작품은 App Store 또는 Play 스토어 링크 중 하나 이상이 필요해요.');
+    // link_url 은 NOT NULL 이라 홈페이지 없으면 대표 스토어 링크로 채움(ios 우선).
+    return { link_url: web ?? ios ?? android!, ios_link: ios, android_link: android };
+  }
+
+  // web 작품: 웹 링크 필수, 스토어 링크는 미사용(null).
+  if (!web) throw new Error('작품 링크는 올바른 http/https 주소여야 해요.');
+  return { link_url: web, ios_link: null, android_link: null };
+}
+
 /** 작품 등록. author_id=auth.uid, status active. 실패 시 호출부가 썸네일 정리. */
 export async function createPost(db: SupabaseClient, input: PostInput): Promise<Post> {
   const {
@@ -96,9 +131,8 @@ export async function createPost(db: SupabaseClient, input: PostInput): Promise<
   } = await db.auth.getUser();
   if (!user) throw new Error('로그인이 필요해요.');
   assertPostInput(input);
-  // 서버측 URL 스킴 검증(javascript:/data: 등 차단) — 폼 우회 직접 POST 방어.
-  const safeLink = normalizeUrl(input.link);
-  if (!safeLink) throw new Error('작품 링크는 올바른 http/https 주소여야 해요.');
+  // 서버측 URL 검증 + post_type별 링크 정책(web=웹 필수, app=스토어 최소1개) — 폼 우회 직접 POST 방어.
+  const links = resolveLinks(input);
   // 썸네일은 '본인 소유' 썸네일 URL 만 허용(IDOR/임의 URL 저장 방어). 없으면 null.
   const safeThumb = isOwnedThumbnailUrl(db, input.img, user.id) ? input.img : null;
   if (input.img && !safeThumb) throw new Error('올바르지 않은 썸네일이에요.');
@@ -109,7 +143,9 @@ export async function createPost(db: SupabaseClient, input: PostInput): Promise<
       post_type: input.type,
       title: input.title,
       description: input.tagline,
-      link_url: safeLink,
+      link_url: links.link_url,
+      ios_link: links.ios_link,
+      android_link: links.android_link,
       tags: normalizeTags(input.tags),
       thumbnail_url: safeThumb,
     })
@@ -153,15 +189,16 @@ export async function updatePost(
   }
 
   assertPostInput(input); // 수정도 생성과 동일 검증(M-03: 설명 길이·enum 누락 수정)
-  const safeLink = normalizeUrl(input.link);
-  if (!safeLink) throw new Error('작품 링크는 올바른 http/https 주소여야 해요.');
+  const links = resolveLinks(input); // post_type별 링크 정책(create 와 동일)
   const { data, error } = await db
     .from('posts')
     .update({
       post_type: input.type,
       title: input.title,
       description: input.tagline,
-      link_url: safeLink,
+      link_url: links.link_url,
+      ios_link: links.ios_link,
+      android_link: links.android_link,
       tags: normalizeTags(input.tags),
       thumbnail_url: nextThumb,
     })
