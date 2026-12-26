@@ -8,6 +8,7 @@ import { isFollowing } from '@vibelab/core/followService';
 import { clip, safeUrl, safeJsonLd } from '@vibelab/core/seo';
 import { PostGrid } from '@/components/PostCard';
 import { FollowButton } from './FollowButton';
+import { SmartAppBanner } from '@/components/SmartAppBanner';
 import './profile.css';
 
 export const revalidate = 60;
@@ -97,6 +98,9 @@ export default async function ProfilePage({ params }: Params) {
       ) : (
         <p className="up-empty">아직 올린 작품이 없어요.</p>
       )}
+
+      {/* 공유받은 모바일 방문자를 올바른 스토어로(iOS→App Store·Android→Play). */}
+      <SmartAppBanner />
     </main>
   );
 }
