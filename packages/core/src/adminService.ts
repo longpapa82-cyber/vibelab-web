@@ -108,14 +108,13 @@ export async function resolveReport(
   report: { id: string; target_type: 'post' | 'comment' | 'user'; target_id: string },
 ): Promise<void> {
   // 대상 콘텐츠 숨김(post/comment). user 는 status 만 갱신(차단은 유저 개별).
+  // 보안(B1-M01): posts/comments 의 status 직접 UPDATE 는 컬럼 권한 회수(최소권한)로 막혀 있다.
+  //   관리자 전용 SECURITY DEFINER RPC(is_admin 가드, 20261205000018)를 호출해야 모더레이션이 동작한다.
   if (report.target_type === 'post') {
-    const { error } = await db.from('posts').update({ status: 'hidden' }).eq('id', report.target_id);
+    const { error } = await db.rpc('admin_set_post_status', { p_id: report.target_id, p_status: 'hidden' });
     if (error) throw error;
   } else if (report.target_type === 'comment') {
-    const { error } = await db
-      .from('comments')
-      .update({ status: 'hidden' })
-      .eq('id', report.target_id);
+    const { error } = await db.rpc('admin_set_comment_status', { p_id: report.target_id, p_status: 'hidden' });
     if (error) throw error;
   }
   const { error } = await db.from('reports').update({ status: 'resolved' }).eq('id', report.id);
