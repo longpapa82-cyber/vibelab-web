@@ -7,8 +7,8 @@ import { MasonryGrid } from '@/components/MasonryGrid';
 import { EmptyState } from '@/components/EmptyState';
 import './search.css';
 
-export function SearchBox() {
-  const [term, setTerm] = useState('');
+export function SearchBox({ initialTerm = '' }: { initialTerm?: string }) {
+  const [term, setTerm] = useState(initialTerm);
   const [results, setResults] = useState<Post[] | null>(null);
   const [loading, setLoading] = useState(false);
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -21,6 +21,19 @@ export function SearchBox() {
       if (debounce.current) clearTimeout(debounce.current);
       seq.current++; // 진행 중 응답 무효화
     };
+  }, []);
+
+  // 초기 검색어(JSON-LD SearchAction /search?q= 또는 공유 링크)가 있으면 마운트 시 1회 자동 검색(B3-L04).
+  useEffect(() => {
+    const q = initialTerm.trim();
+    if (!q) return;
+    const mySeq = ++seq.current;
+    setLoading(true);
+    searchPosts(q)
+      .then((data) => { if (mySeq === seq.current) setResults(data); })
+      .finally(() => { if (mySeq === seq.current) setLoading(false); });
+    // initialTerm 은 서버 전달 1회 값 — 재검색은 사용자 입력(onChange)이 담당.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function onChange(value: string) {

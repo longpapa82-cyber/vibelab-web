@@ -3,10 +3,13 @@
  * 이 한 페이지가 DoD 4개를 동시 증명:
  *   FR-01 SSR 세션 인식 · NFR-01 쿠키 동작 · FR-04 core 주입 · NFR-03 조인 우회.
  */
+import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { listPage } from '@vibelab/core/postService';
 
 export const dynamic = 'force-dynamic'; // 세션 의존 — 캐시 금지
+// 스모크 검증 페이지 — 색인 제외(robots Disallow 외 noindex 심층방어, B3-L06).
+export const metadata: Metadata = { robots: { index: false } };
 
 export default async function Health() {
   const db = await createClient();
