@@ -22,13 +22,36 @@ type Props = {
 
 type Btn = { label: string; href: string };
 
+/** URL 의 hostname 이 허용 도메인(정확히 일치하거나 그 서브도메인)인지. 문자열 포함(우회 가능) 금지. */
+function isHost(url: string, domain: string): boolean {
+  try {
+    const h = new URL(url).hostname.toLowerCase();
+    return h === domain || h.endsWith('.' + domain);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 스토어 버튼 라벨 결정(B2-M01): 호스트가 공식 스토어일 때만 "App Store/Play 받기" 라벨.
+ * 임의 http(s) 주소를 공식 스토어 버튼으로 표시하면 피싱·오인 유도 → 비공식 호스트는 '앱 링크 ↗'.
+ */
+function storeBtn(url: string | null, kind: 'ios' | 'android'): Btn | null {
+  if (!url) return null;
+  const official = kind === 'ios' ? isHost(url, 'apple.com') : isHost(url, 'play.google.com');
+  const label = official
+    ? kind === 'ios' ? 'App Store에서 받기' : 'Play 스토어에서 받기'
+    : '앱 링크 ↗';
+  return { label, href: url };
+}
+
 function buildButtons(platform: Platform, p: Props): Btn[] {
   const web = p.webLink ? [{ label: '작품 보러가기 ↗', href: p.webLink }] : [];
 
   if (p.type === 'web') return web;
 
-  const ios = p.iosLink ? { label: 'App Store에서 받기', href: p.iosLink } : null;
-  const android = p.androidLink ? { label: 'Play 스토어에서 받기', href: p.androidLink } : null;
+  const ios = storeBtn(p.iosLink, 'ios');
+  const android = storeBtn(p.androidLink, 'android');
 
   // 모바일: 해당 플랫폼 우선, 없으면 다른 스토어/웹 폴백(최소 1개는 보장됨).
   if (platform === 'ios') {
