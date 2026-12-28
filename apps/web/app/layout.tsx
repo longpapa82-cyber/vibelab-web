@@ -15,6 +15,7 @@ import { createClient } from '@/lib/supabase/server';
 import { AuthProvider } from './providers';
 import { NavBar } from '@/components/NavBar';
 import { Analytics } from '@/components/Analytics';
+import { SiteJsonLd } from '@/components/SiteJsonLd';
 
 export const metadata: Metadata = {
   title: 'VibeLab',
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="ko">
       <body>
+        <SiteJsonLd />
         <div className="scroll-progress" aria-hidden />
         <AuthProvider initialUser={user}>
           <NavBar />
