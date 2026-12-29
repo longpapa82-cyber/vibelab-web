@@ -54,12 +54,11 @@ export function TrendingStrip({
         </Link>
       </div>
       <ol className="ts-rail" role="list">
-        {items.map((post, i) => (
+        {items.map((post) => (
           <li key={post.id} className="ts-item">
-            <Link href={`/post/${post.id}`} className="ts-card" aria-label={`${i + 1}위 ${post.title}`}>
-              <span className="ts-rank" aria-hidden>
-                {i + 1}
-              </span>
+            {/* 순위 숫자 제거(D1-H02): Build 작품 제외 후 i+1 을 순위로 쓰면 실제 랭킹과 달라
+                거짓 "N위"가 됨. "지금 뜨는 작품"은 인기순 목록이면 충분하므로 순위 주장 제거. */}
+            <Link href={`/post/${post.id}`} className="ts-card" aria-label={post.title}>
               <div className="ts-thumb">
                 {post.img ? (
                   // eslint-disable-next-line @next/next/no-img-element -- UGC 외부 썸네일
