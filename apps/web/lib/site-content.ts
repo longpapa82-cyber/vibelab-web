@@ -32,8 +32,8 @@ export const STORES: { ios: Store; android: Store } = {
     status: 'live',
   },
   android: {
-    url: '',
-    status: 'coming-soon',
+    url: 'https://play.google.com/store/apps/details?id=com.hoonjaepark.vibelab',
+    status: 'live',
   },
 };
 
